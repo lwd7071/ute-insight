@@ -2,7 +2,7 @@
 
 > **Đề tài:** Hệ thống tìm kiếm và phân tích nội dung cộng đồng sinh viên HCMUTE bằng Machine Learning đa nhiệm vụ và đa mô hình.
 >
-> **Phiên bản:** 1.3.1 · **Trạng thái:** Data preparation đã triển khai; huấn luyện và website chưa triển khai
+> **Phiên bản:** 1.3.1 · **Trạng thái:** Data preparation đã triển khai; huấn luyện đang triển khai theo phân công; chưa đánh giá cuối trên Test
 > **Ngày:** 28/12/2026 · **Workspace:** `D:\ML\mlproject`
 
 Tài liệu này là nguồn đặc tả thống nhất cho thiết kế dữ liệu, thực nghiệm Machine Learning, backend, frontend, kiểm thử và báo cáo cuối kỳ. Các thay đổi phạm vi cần được cập nhật tại đây trước khi triển khai. Không tự ý bổ sung thuật toán ngoài danh sách đã chốt.
@@ -16,6 +16,8 @@ Tài liệu này là nguồn đặc tả thống nhất cho thiết kế dữ li
 **Changelog v1.3.0:** Chốt và triển khai plan tiền xử lý dựa trên hai CSV raw thực tế; duplicate review, chia tập theo nhóm, dictionary Train-only, xử lý marker/low signal, đặc trưng phụ, feature artifacts và kiểm định leakage. Không thay đổi sáu model families hoặc 36 model–task.
 
 **Changelog v1.3.1:** Tách liên kết nguồn dữ liệu raw khỏi tài liệu đưa lên GitHub để tránh công bố đường dẫn đến dữ liệu có thể chứa thông tin cá nhân. Nội dung kỹ thuật không thay đổi.
+
+**Cập nhật chính sách chia sẻ snapshot (28/12/2026):** Theo dõi bốn CSV raw/processed trong Git để ba thành viên dùng chung dữ liệu đã khóa; bổ sung `.gitattributes` để bảo toàn SHA-256 qua checkout. Không thay đổi dữ liệu, split, giao thức huấn luyện hoặc phạm vi kỹ thuật v1.3.1.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -65,7 +67,9 @@ Sinh viên thường hỏi đáp, tìm tài liệu, trao đổi thông tin đào
 - Post dataset: `data/raw/post - Sheet1.csv` (Google Sheets export)
 - Comment dataset: `data/raw/comment - Sheet1.csv` (Google Sheets export)
 
-Liên kết nguồn gốc được lưu cục bộ tại `data/raw/SOURCES.local.md`, không đưa lên GitHub. Hai CSV raw, CSV processed và vectorizer artifacts đều được loại khỏi version control theo `.gitignore`.
+Liên kết nguồn gốc được lưu cục bộ tại `data/raw/SOURCES.local.md`, không đưa lên GitHub. Snapshot thu thập từ cộng đồng công khai được theo dõi trong Git theo quyết định của nhóm, gồm đúng hai CSV raw nêu trên và hai CSV processed: `data/processed/posts_processed.csv`, `data/processed/comments_processed.csv`.
+
+Sau khi snapshot được đưa lên remote, các thành viên clone/pull cùng phiên bản dữ liệu, manifest và cấu hình, không tự chia lại tập hoặc chỉnh sửa nhãn. `.gitignore` chỉ mở ngoại lệ cho bốn CSV này trong hai thư mục raw/processed, tiếp tục loại dữ liệu trung gian, ghi chú nguồn và artifacts. `.gitattributes` đặt `-text` cho các CSV raw/processed nhằm giữ nguyên byte khi checkout trên các hệ điều hành. Raw và processed có thể chứa thông tin nhận diện còn sót, nên cần rà soát privacy và quyền truy cập trước khi chia sẻ repository công khai.
 
 Snapshot hiện tại đã được kiểm định từ `data/raw/post - Sheet1.csv` (953 dòng) và `data/raw/comment - Sheet1.csv` (3.234 dòng). Không có ô trống, ID trùng, comment mồ côi, nhãn ngoài schema hoặc ngày giờ không parse được. Số liệu kiểm định thực lưu trong `reports/data_audit.json`; không có metric huấn luyện mô hình ở giai đoạn này. Hai file raw giữ nguyên, được khóa SHA-256 trong `reports/leakage_report.json`.
 
@@ -133,7 +137,7 @@ erDiagram
 - `answer` phản ánh vai trò trả lời, không phải chứng nhận thông tin đúng.
 - Nhãn gốc được lưu nguyên trạng; các chỉnh sửa nhãn được ghi trong phiên bản dữ liệu mới có lý do.
 
-**D-04.** Ẩn danh các thông tin nhận diện như số điện thoại, email, định danh người dùng; giữ token loại đặc trưng (`[PHONE]`, `[EMAIL]`, `[URL]`) khi phù hợp. Dữ liệu thô có thông tin cá nhân chỉ dùng cục bộ có kiểm soát. Website sử dụng dữ liệu đã xử lý, không hiển thị thông tin cá nhân gốc.
+**D-04.** Ẩn danh các thông tin nhận diện như số điện thoại, email, định danh người dùng; giữ token loại đặc trưng (`[PHONE]`, `[EMAIL]`, `[URL]`) khi phù hợp. Snapshot raw được version-control theo mục 2.1 để tái lập thực nghiệm trong nhóm; việc chia sẻ repository phải cân nhắc thông tin cá nhân còn sót. Website sử dụng dữ liệu đã xử lý, không hiển thị thông tin cá nhân gốc.
 
 **D-05.** Lưu manifest mapping `entity_id`, `post_id`, `duplicate_group_id` (nullable), `split_group_id`, `split`, `dataset_version`. Lưu duplicate policy version, edge decisions và lý do rà soát nội bộ; không công bố PII trong report. Report riêng các dòng bị loại, lý do loại, và số mẫu dùng được theo từng task. Không xóa hoặc điền nhãn bằng dự đoán mà không ghi rõ provenance.
 
@@ -840,6 +844,7 @@ mlproject/
 ├── PROJECT_SPEC.md
 ├── README.md
 ├── .gitignore
+├── .gitattributes
 ├── pyproject.toml
 ├── configs/
 │   ├── tasks.yaml
@@ -899,7 +904,7 @@ mlproject/
 └── reports/
 ```
 
-Notebooks trình bày quy trình và kết quả thực nghiệm; không là nơi duy nhất chứa logic. CLI và API dùng chung code trong `ml/`. `.gitignore` không commit dữ liệu thô có thông tin cá nhân, bí mật, model artifacts quá lớn, môi trường ảo hoặc cache. README hướng dẫn cài đặt, chuẩn bị snapshot, training, evaluation và chạy demo.
+Notebooks trình bày quy trình và kết quả thực nghiệm; không là nơi duy nhất chứa logic. CLI và API dùng chung code trong `ml/`. Bốn CSV snapshot tại mục 2.1 được theo dõi trong Git; `.gitignore` giữ các ngoại lệ chính xác và tiếp tục bỏ qua dữ liệu trung gian, ghi chú nguồn, model artifacts, môi trường ảo và cache. Không lưu bí mật vào Git. `.gitattributes` bảo toàn byte snapshot để kiểm chứng checksum. README hướng dẫn cài đặt, sử dụng snapshot, training, evaluation và chạy demo.
 
 ### 10.1. Pipeline commands dự kiến
 

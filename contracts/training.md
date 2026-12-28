@@ -33,7 +33,7 @@ The adapter receives CSR sparse nonnegative feature matrices and **string labels
 
 ## Commands
 
-From the repository root, install `requirements-data.txt` in a compatible Python environment. Obtain the authorized two original CSVs (not on GitHub) and regenerate local data as described in README; the runner verifies SHA-256, manifests, group membership, and dataset version. Do not regenerate the locked split independently or change the snapshots. Existing processed CSVs are sufficient alongside originals and committed manifests/configs; prebuilt sparse files are not used by this runner.
+From the repository root, install `requirements-data.txt` in a compatible Python environment. Pull the shared snapshot (two raw CSVs, two processed CSVs, and locked manifests/configs) once its commits are available on the remote, as described in README. The runner verifies SHA-256, manifests, group membership, and dataset version. Do not regenerate the locked split independently or change the snapshots. Existing processed CSVs are sufficient alongside originals and committed manifests/configs; prebuilt sparse files are not used by this runner.
 
 After the relevant owner supplies adapter and baseline YAML:
 

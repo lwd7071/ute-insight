@@ -1,6 +1,23 @@
 # UTE Insight — Data preparation
 
-Đặc tả: `PROJECT_SPEC.md`. Giai đoạn này thực hiện data audit, duplicate review, locked grouped split, teencode normalization, safe text views, metadata, và sparse feature extraction. **Chưa huấn luyện sáu thuật toán phân loại.**
+Đặc tả: `PROJECT_SPEC.md`. Data preparation đã hoàn thành; nhóm đang triển khai huấn luyện sáu thuật toán phân loại theo phân công trong `TASKS.md`. Đánh giá cuối cùng trên Test chỉ thực hiện sau khi cả nhóm freeze cấu hình.
+
+## Bắt đầu trên máy thành viên
+
+Clone repository hoặc chạy `git pull origin main` trong bản clone hiện có, sau đó cài dependencies:
+
+```powershell
+python -m pip install -r requirements-data.txt
+```
+
+Snapshot dữ liệu dùng chung được theo dõi trong Git gồm đúng bốn CSV:
+
+- `data/raw/post - Sheet1.csv`
+- `data/raw/comment - Sheet1.csv`
+- `data/processed/posts_processed.csv`
+- `data/processed/comments_processed.csv`
+
+Sau khi các commit snapshot có trên remote, thành viên chỉ cần pull để có cả raw, processed, manifest split/CV và cấu hình đã khóa; không cần nhận CSV riêng hay tự chia lại dữ liệu. Shared training runner kiểm tra SHA-256 của raw và tính nhất quán của manifest khi nạp dữ liệu. `.gitattributes` giữ nguyên byte của các CSV giữa các hệ điều hành. Xem `contracts/training.md` để chạy huấn luyện theo model/task được giao.
 
 ## Chạy lại
 
@@ -20,7 +37,7 @@ python -m ml.preprocessing.report
 
 Raw CSV nguyên bản, checksum được xác nhận trong `reports/leakage_report.json`. Không ghi đè raw. Nếu thay đổi dữ liệu nguồn, phải tạo snapshot/version mới, audit và review duplicate lại; các decisions/schema/checksum hiện tại được khóa cho snapshot này.
 
-GitHub chỉ lưu mã nguồn, cấu hình, tài liệu, manifest ID và báo cáo tổng hợp. Hai CSV nguồn, dữ liệu đã xử lý, liên kết nguồn riêng tư và vectorizer artifacts được giữ cục bộ. Để tái lập trên máy khác, người có quyền phải cung cấp đúng hai CSV raw theo tên và checksum đã ghi; không đưa dữ liệu riêng tư vào Git.
+Git theo dõi mã nguồn, cấu hình, tài liệu, manifest ID, báo cáo tổng hợp và bốn CSV snapshot nêu trên. `.gitignore` vẫn loại các file khác trong `data/raw/` và `data/processed/`, `data/interim/`, artifacts, các file `.joblib`, môi trường ảo và cache; `data/raw/SOURCES.local.md` tiếp tục chỉ lưu cục bộ.
 
 ## Outputs
 
@@ -36,7 +53,7 @@ GitHub chỉ lưu mã nguồn, cấu hình, tài liệu, manifest ID và báo c�
 
 - Post sentiment positive chỉ 8 mẫu (Train/Validation/Test: 5/1/2), thiếu độ ổn định; không công bố macro-F1 hoặc khả năng phân loại positive là đáng tin cậy khi chưa có thêm dữ liệu và đánh giá. Comment role có 4 lớp, gồm `thank_you`.
 - Không xóa comment ngắn, không xóa post trùng chỉ dựa text; các substantive duplicates được group cùng split. Ba normalized exact strings xuyên split là template chung/marker sau masking, được ghi exception. Không cam kết mọi dạng paraphrase đều được phát hiện.
-- PII detection sử dụng regex bảo thủ trên phone/email/link/@tag, không bảo đảm bắt hết tên riêng hoặc ngữ cảnh nhận diện. Dữ liệu processed/vocab chỉ dùng cục bộ; review privacy thủ công trước publication. Không upload raw, processed hoặc vectorizer vocabulary ra công khai.
+- PII detection sử dụng regex bảo thủ trên phone/email/link/@tag, không bảo đảm bắt hết tên riêng hoặc ngữ cảnh nhận diện. Snapshot thu thập từ cộng đồng công khai được version-control để tái lập huấn luyện; raw vẫn có thể chứa thông tin nhận diện, vì vậy cần rà soát quyền truy cập và privacy trước khi chia sẻ repository công khai. Website/API/export chỉ sử dụng nội dung đã xử lý, không hiển thị PII gốc; vectorizer vocabulary và artifacts không được đưa vào Git.
 - Tokenizer mặc định là Unicode-aware word/marker/emoji, không phải từ tách ngữ nghĩa chuyên sâu Underthesea. Character TF-IDF giúp với dấu/teencode; không tự suy diễn ý nghĩa. Underthesea là feature experiment tùy chọn.
 
 ## Shared training (G0)
