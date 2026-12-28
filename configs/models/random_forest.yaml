@@ -1,0 +1,17 @@
+model_id: random_forest
+baseline_params:
+  n_estimators: 100
+  criterion: gini
+  max_depth: 20
+  max_features: sqrt
+  min_samples_split: 2
+  min_samples_leaf: 1
+  class_weight: null
+  n_jobs: -1
+search_space:
+  n_estimators: [100, 200]
+  criterion: [gini, entropy]
+  max_depth: [20, 40, null]
+  max_features: [sqrt, log2]
+  min_samples_leaf: [1, 3]
+  class_weight: [null, balanced, balanced_subsample]
