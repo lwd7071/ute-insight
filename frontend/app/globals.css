@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Light palette from Stitch DESIGN.md (ML Tutor AI / UTE Insight) */
+  --color-light-primary: #014AE5;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0039B5;
+  --color-light-on-primary-container: #EFF3FF;
+  --color-light-secondary: #4E4FB7;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E4E5FF;
+  --color-light-on-secondary-container: #242580;
+  --color-light-tertiary: #006948;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #D3F9E6;
+  --color-light-on-tertiary-container: #004D34;
+  --color-light-error: #B41340;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFE8EC;
+  --color-light-on-error-container: #67001F;
+  --color-light-background: #FFFFFF;
+  --color-light-on-background: #162436;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #E2EAF5;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F6FF;
+  --color-light-surface-container: #E8EFFD;
+  --color-light-surface-container-high: #DCE6FA;
+  --color-light-surface-container-highest: #D1DEF7;
+  --color-light-on-surface: #162436;
+  --color-light-surface-variant: #E2EAF5;
+  --color-light-on-surface-variant: #4D5D73;
+  --color-light-outline: #68788F;
+  --color-light-outline-variant: #CBD5E1;
+  --color-light-inverse-surface: #0F172A;
+  --color-light-inverse-on-surface: #F1F5F9;
+  --color-light-inverse-primary: #95AAFF;
+
+  /* Dark palette */
+  --color-dark-primary: #95AAFF;
+  --color-dark-on-primary: #00247D;
+  --color-dark-primary-container: #819BFF;
+  --color-dark-on-primary-container: #001B62;
+  --color-dark-secondary: #9193FF;
+  --color-dark-on-secondary: #0B0079;
+  --color-dark-secondary-container: #3838A0;
+  --color-dark-on-secondary-container: #CCCCFF;
+  --color-dark-tertiary: #9BFFCF;
+  --color-dark-on-tertiary: #006444;
+  --color-dark-tertiary-container: #7FF3BE;
+  --color-dark-on-tertiary-container: #005A3D;
+  --color-dark-error: #FF6E84;
+  --color-dark-on-error: #490013;
+  --color-dark-error-container: #A70138;
+  --color-dark-on-error-container: #FFB2B9;
+  --color-dark-background: #000F21;
+  --color-dark-on-background: #D7E6FF;
+  --color-dark-surface: #000F21;
+  --color-dark-surface-dim: #000F21;
+  --color-dark-surface-bright: #112D4B;
+  --color-dark-surface-container-lowest: #000000;
+  --color-dark-surface-container-low: #011429;
+  --color-dark-surface-container: #041A31;
+  --color-dark-surface-container-high: #07203A;
+  --color-dark-surface-container-highest: #0C2742;
+  --color-dark-on-surface: #D7E6FF;
+  --color-dark-surface-variant: #0C2742;
+  --color-dark-on-surface-variant: #9CACC5;
+  --color-dark-outline: #67778E;
+  --color-dark-outline-variant: #39495E;
+  --color-dark-inverse-surface: #F8F9FF;
+  --color-dark-inverse-on-surface: #46566C;
+  --color-dark-inverse-primary: #0E4EE8;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+body {
+  margin: 0;
+}
