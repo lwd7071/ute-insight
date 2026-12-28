@@ -1,0 +1,7 @@
+model_id: naive_bayes
+baseline_params:
+  alpha: 1.0
+  fit_prior: true
+search_space:
+  alpha: [0.1, 0.5, 1.0, 2.0]
+  fit_prior: [true, false]
