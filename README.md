@@ -38,3 +38,7 @@ GitHub chỉ lưu mã nguồn, cấu hình, tài liệu, manifest ID và báo c�
 - Không xóa comment ngắn, không xóa post trùng chỉ dựa text; các substantive duplicates được group cùng split. Ba normalized exact strings xuyên split là template chung/marker sau masking, được ghi exception. Không cam kết mọi dạng paraphrase đều được phát hiện.
 - PII detection sử dụng regex bảo thủ trên phone/email/link/@tag, không bảo đảm bắt hết tên riêng hoặc ngữ cảnh nhận diện. Dữ liệu processed/vocab chỉ dùng cục bộ; review privacy thủ công trước publication. Không upload raw, processed hoặc vectorizer vocabulary ra công khai.
 - Tokenizer mặc định là Unicode-aware word/marker/emoji, không phải từ tách ngữ nghĩa chuyên sâu Underthesea. Character TF-IDF giúp với dấu/teencode; không tự suy diễn ý nghĩa. Underthesea là feature experiment tùy chọn.
+
+## Shared training (G0)
+
+See [training interface v1](contracts/training.md) for model adapter/config ownership, CLI, grouped CV and artifacts. Six model adapters are implemented independently by their owners. Test evaluation remains disabled pending group freeze.

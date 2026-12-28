@@ -44,6 +44,8 @@ Owner mỗi dòng chịu trách nhiệm mọi run baseline/tuning/final và phâ
 
 Mọi thành viên dùng cùng dataset snapshot, nhãn và manifest. Không tự chia lại, chỉnh nhãn, sửa dictionary hoặc lọc Test. A quản lý thay đổi pipeline/data version có review của B/C nếu phát hiện vấn đề thực tế. Post Sentiment chỉ 8 positive (5/1/2); cần thảo luận độ bất định, không tối ưu để đạt con số Accuracy định trước.
 
+> **G0 implementation:** shared task/model registry, locked data loader, sparse feature fit guards, grouped CV, Validation runner and common metrics are available in `ml/training/` + `ml/evaluation/`. See `contracts/training.md`. All three owners can write and test their own adapters now; review the proposed tuning budget together. Final Test, registry aggregation, inference and owner model training remain pending.
+
 ## 3. G0 — Hợp đồng tối thiểu để ba người bắt đầu cùng lúc
 
 G0 là việc chốt interface ngắn, không phải đợi hoàn thành Training Engine. Ba người cùng xác nhận các contract dưới đây, sau đó mỗi người có thể implement adapter mô hình + workstream hệ thống ngay.

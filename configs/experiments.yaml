@@ -1,0 +1,8 @@
+version: 1
+seed: 42
+dataset_version: csv-77e7dc2e929b
+baseline: {variant: basic, feature_id: tfidf_word, context: false, low_signal: LS01}
+selection_metric: macro_f1
+cv: {folds: 3, dictionary_policy: independent_seed, max_trials_per_model_task: 32}
+validation: {fit_split: train, evaluation_split: validation}
+test: {enabled: false, requires_group_freeze: true}

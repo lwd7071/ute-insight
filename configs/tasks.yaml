@@ -1,0 +1,8 @@
+version: 1
+tasks:
+  post_topic: {entity: post, target: topic, labels: [academic_affairs, study, buying_selling, daily_life, events, other]}
+  post_sentiment: {entity: post, target: sentiment, labels: [negative, neutral, positive]}
+  post_spam: {entity: post, target: is_spam, labels: ['0', '1']}
+  comment_role: {entity: comment, target: comment_role, labels: [answer, follow_up_question, other_opinion, thank_you]}
+  comment_sentiment: {entity: comment, target: sentiment, labels: [negative, neutral, positive]}
+  comment_spam: {entity: comment, target: is_spam, labels: ['0', '1']}

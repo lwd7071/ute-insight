@@ -1,0 +1,8 @@
+version: 1
+models:
+  naive_bayes: {owner: A, module: ml.models.naive_bayes, estimator: MultinomialNB, score_type: probability_uncalibrated}
+  knn: {owner: A, module: ml.models.knn, estimator: KNeighborsClassifier, score_type: probability_uncalibrated}
+  logistic_regression: {owner: B, module: ml.models.logistic_regression, estimator: LogisticRegression, score_type: probability_uncalibrated}
+  svm: {owner: B, module: ml.models.svm, estimator: LinearSVC, score_type: decision_score}
+  decision_tree: {owner: C, module: ml.models.decision_tree, estimator: DecisionTreeClassifier, score_type: probability_uncalibrated}
+  random_forest: {owner: C, module: ml.models.random_forest, estimator: RandomForestClassifier, score_type: probability_uncalibrated}

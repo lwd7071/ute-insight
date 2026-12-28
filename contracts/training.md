@@ -1,0 +1,57 @@
+# Training interface v1
+
+## Start here (all three owners)
+
+One owner per module/config. Implement only your two model adapters; do not edit the shared runner or another owner's model. All model and task IDs and label orders are fixed in `configs/models.yaml` and `configs/tasks.yaml`.
+
+| Owner | Module IDs |
+|---|---|
+| A | `naive_bayes`, `knn` |
+| B | `logistic_regression`, `svm` |
+| C | `decision_tree`, `random_forest` |
+
+For each model create `ml/models/<model_id>.py`:
+
+```python
+MODEL_ID = "your_registered_id"
+
+def build_estimator(params: dict, seed: int):
+    # Return an unfitted sklearn-compatible classifier; factory reads no data.
+    # Apply random_state=seed for stochastic estimators when supported.
+    ...
+```
+
+Create `configs/models/<model_id>.yaml`:
+
+```yaml
+model_id: your_registered_id
+baseline_params: {}
+search_space: {}
+```
+
+The adapter receives CSR sparse nonnegative feature matrices and **string labels** (spam `"0"`, `"1"`). Support `fit`, `predict`, `classes_`, and the score method declared in `configs/models.yaml` (`predict_proba` or `decision_function`). Do not encode labels, densify large matrices without a measured reason, alter the split, fit a transformer, or read CSV in the factory. Write adapter tests on synthetic sparse features; model-specific validation belongs to the owner. `configs/models/` is reserved for these owner configs.
+
+## Commands
+
+From the repository root, install `requirements-data.txt` in a compatible Python environment. Obtain the authorized two original CSVs (not on GitHub) and regenerate local data as described in README; the runner verifies SHA-256, manifests, group membership, and dataset version. Do not regenerate the locked split independently or change the snapshots. Existing processed CSVs are sufficient alongside originals and committed manifests/configs; prebuilt sparse files are not used by this runner.
+
+After the relevant owner supplies adapter and baseline YAML:
+
+```powershell
+python -m ml.training --model logistic_regression --task post_topic
+python -m ml.training --model logistic_regression --task post_topic --mode cv
+python -m ml.training --model decision_tree --task comment_role --context --variant teencode --feature tfidf_hybrid
+```
+
+Default is LS01, basic/teencode OFF + word TF-IDF, seed 42, fit Train and evaluate Validation. `--mode cv` uses the task's three locked group folds within Train; all learned transforms are newly fit in each fold, corpus-reviewed teencode rules excluded. For context, post text is assigned using comment group/fold and processed with the same dictionary, never gold post labels. `--params-json` accepts one explicit candidate; omit to use owner baseline. The 32-trial CV budget proposal in config must be agreed by all owners; this CLI runs one candidate at a time, not a search scheduler. Test evaluation is deliberately disabled until group freeze. No LS02 filtering in this version.
+
+## Result contract
+
+Local artifacts `artifacts/models/<model_id>/<task_id>/<run_id>/` (ignored by Git):
+
+- `metadata.json`: schema v1, identity/owner, versions and checksums, fit mode, labels, parameters, score type, metrics, artifact filename/hash. Completed marker written last. Paths relative to the run directory; no public raw records.
+- `metrics.json`: `validation`, `cv`, `test` keys; unavailable sections are null. Fixed label order, confusion matrices, per-class support, macro/weighted metrics, spam AUC/AP where possible, fit time and batch evaluation time. CV reports each fold and Macro F1 mean/std. Batch timing is not p50/p95 inference benchmark.
+- `predictions.csv`: one row per held-out record (CV exactly one per Train ID), IDs, actual/predicted labels, score type/value, split and optional fold; interim format, not final Parquet contract yet.
+- `pipeline.joblib`: only Validation runs, fitted sparse feature transformer and estimator plus dictionary and labels; CV does not publish a final model. Trusted local files only. Full raw-text inference wrapper and registry aggregation come in later A work.
+
+`probability_uncalibrated` is not calibrated confidence. `decision_score` is a signed margin toward the predicted class, not a percentage. No model or metric is fabricated for unimplemented adapters. B can work against this result contract without waiting for completed artifacts; C can use explicitly marked mock fixtures.
