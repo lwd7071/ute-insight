@@ -1,0 +1,3 @@
+# Preserve dataset snapshot bytes for SHA-256 verification across OSes.
+data/raw/*.csv -text
+data/processed/*.csv -text
