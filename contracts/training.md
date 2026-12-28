@@ -45,6 +45,14 @@ python -m ml.training --model decision_tree --task comment_role --context --vari
 
 Default is LS01, basic/teencode OFF + word TF-IDF, seed 42, fit Train and evaluate Validation. `--mode cv` uses the task's three locked group folds within Train; all learned transforms are newly fit in each fold, corpus-reviewed teencode rules excluded. For context, post text is assigned using comment group/fold and processed with the same dictionary, never gold post labels. `--params-json` accepts one explicit candidate; omit to use owner baseline. The 32-trial CV budget proposal in config must be agreed by all owners; this CLI runs one candidate at a time, not a search scheduler. Test evaluation is deliberately disabled until group freeze. No LS02 filtering in this version.
 
+## Train-only imbalance extension (Owner A)
+
+The runner now accepts `--imbalance none` (default for all models), `--imbalance balanced_sample_weight` (Naive Bayes), or `--imbalance capped_random_oversample` (KNN). Unsupported model/policy combinations are rejected. Class weights and resample indices are computed separately from each fit partition, **after** fitting features on the original fold Train. Held-out data is not modified. The KNN policy samples with replacement only from original Train rows, up to three times the original count for each minority class, capped at the majority count. The resulting votes/probabilities remain uncalibrated.
+
+`prepare_partitions` may be reused only across candidates sharing the exact same fold and feature protocol; never share fitted features across folds. `evaluate_prepared` performs one candidate fit and evaluation on that prepared partition. `metadata.json` includes `imbalance_policy`, and metrics include original/effective training counts and class weight sums. Existing callers without imbalance arguments retain default behavior.
+
+Owner A's batch experiment: `python -m ml.training.tuning_a` uses 16 NB and 32 KNN candidates per task, selects by mean 3-fold Macro F1, records the selections before evaluating each winner on outer Validation, and never evaluates Test. Other owners can use the same shared functions for their own tuning implementation.
+
 ## Result contract
 
 Local artifacts `artifacts/models/<model_id>/<task_id>/<run_id>/` (ignored by Git):
