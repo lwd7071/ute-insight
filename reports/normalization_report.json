@@ -1,0 +1,148 @@
+{
+  "dataset_version": "csv-77e7dc2e929b",
+  "raw_sha256": {
+    "post - Sheet1.csv": "9c17696f67bc3e6a67d09852148078e88f7e932bd0f0bc81ce1afe61fe4e896a",
+    "comment - Sheet1.csv": "f6fbbc6f733bd552fd331578a3c0ceb919a2870c2465ae5a71cd6f2c8ba56861"
+  },
+  "dictionary_version": "1.0.0",
+  "dictionary_sha256": "eb0133451296c9c9946dbcd476f6c388aaadf0c151f9698c3c11a319736c6e58",
+  "preprocess_config_sha256": "93b5926de594c11a11372236d9858802d8b4a8cf697530de3d1e4525cb40cf6e",
+  "entities": {
+    "post": {
+      "rows": 953,
+      "normalized_rows": 387,
+      "low_signal_rows": 1,
+      "has_phone": 20,
+      "has_url": 0,
+      "has_email": 0,
+      "low_signal_by_split": {
+        "train": {
+          "normal": 666,
+          "marker_only": 1
+        },
+        "validation": {
+          "normal": 141
+        },
+        "test": {
+          "normal": 145
+        }
+      },
+      "train_rule_counts": {
+        "token:cmt": 16,
+        "token:ib": 32,
+        "dc_neg_accent": 2,
+        "token:ko": 93,
+        "token:thanks": 2,
+        "token:mng": 26,
+        "token:mn": 79,
+        "e_request": 18,
+        "no_have": 3,
+        "e_ask": 44,
+        "v_where": 3,
+        "hp_payment": 1,
+        "token:đki": 3,
+        "token:gv": 4,
+        "token:khum": 3,
+        "token:ae": 9,
+        "dc_neg_pair": 2,
+        "token:bth": 1,
+        "e_me": 2,
+        "bn_group": 4,
+        "token:sv": 11,
+        "token:lm": 5,
+        "dc_full_k": 2,
+        "token:đky": 2,
+        "token:ctdt": 1,
+        "hp_waiver": 1,
+        "v_what": 1,
+        "full_neg_k": 2,
+        "token:inbox": 4,
+        "mk_request": 1,
+        "token:hok": 1,
+        "token:mik": 7,
+        "mk_cmt": 1,
+        "token:dki": 1,
+        "mk_deal": 3,
+        "dc_ok": 2,
+        "v_why": 1,
+        "dc_received": 1,
+        "dc_neg_pair_accent": 1,
+        "dc_got": 2,
+        "bn_group2": 1,
+        "token:rep": 1
+      }
+    },
+    "comment": {
+      "rows": 3234,
+      "normalized_rows": 591,
+      "low_signal_rows": 344,
+      "has_phone": 139,
+      "has_url": 17,
+      "has_email": 1,
+      "low_signal_by_split": {
+        "train": {
+          "normal": 2042,
+          "marker_only": 105,
+          "punctuation_only": 145,
+          "bump_only": 8
+        },
+        "validation": {
+          "normal": 425,
+          "marker_only": 22,
+          "punctuation_only": 23,
+          "bump_only": 5
+        },
+        "test": {
+          "normal": 423,
+          "marker_only": 22,
+          "punctuation_only": 5,
+          "bump_only": 9
+        }
+      },
+      "train_rule_counts": {
+        "token:ko": 138,
+        "token:ib": 164,
+        "z_why": 1,
+        "token:mik": 21,
+        "ck_exam": 2,
+        "token:gv": 11,
+        "dc_ok": 15,
+        "token:mng": 5,
+        "token:hok": 1,
+        "token:ae": 9,
+        "token:bth": 9,
+        "token:mn": 8,
+        "token:lm": 5,
+        "j_what": 3,
+        "dc_neg_k": 2,
+        "token:cmt": 13,
+        "token:khum": 2,
+        "full_neg_k": 2,
+        "v_why": 1,
+        "token:sv": 33,
+        "token:thanks": 4,
+        "j_what_type": 2,
+        "token:ctdt": 1,
+        "token:đki": 9,
+        "e_thanks": 2,
+        "dc_saved": 2,
+        "j_subject": 1,
+        "dc_full_k": 1,
+        "no_have": 4,
+        "dc_nothing": 2,
+        "e_ask": 1,
+        "e_request": 3,
+        "v_where": 1,
+        "token:dki": 4,
+        "dc_neg_pair_accent": 2,
+        "token:rep": 5,
+        "token:acc": 1,
+        "token:đky": 2,
+        "token:pđt": 1,
+        "v_what": 1
+      }
+    }
+  },
+  "train_only_dictionary_evidence": "reports/train_teencode_candidates.csv",
+  "privacy_limitations": "Automated masking covers phone, email, URLs and explicit @ tags; names embedded in prose and other sensitive identifiers require human review before public release."
+}

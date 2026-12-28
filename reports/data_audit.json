@@ -1,0 +1,111 @@
+{
+  "raw_sha256": {
+    "post - Sheet1.csv": "9c17696f67bc3e6a67d09852148078e88f7e932bd0f0bc81ce1afe61fe4e896a",
+    "comment - Sheet1.csv": "f6fbbc6f733bd552fd331578a3c0ceb919a2870c2465ae5a71cd6f2c8ba56861"
+  },
+  "entities": {
+    "post": {
+      "rows": 953,
+      "missing": {
+        "post_id": 0,
+        "text": 0,
+        "created_at": 0,
+        "sentiment": 0,
+        "is_spam": 0,
+        "topic": 0
+      },
+      "duplicate_ids": 0,
+      "invalid_dates": 0,
+      "invalid_labels": {
+        "topic": {},
+        "sentiment": {},
+        "is_spam": {}
+      },
+      "labels": {
+        "topic": {
+          "buying_selling": 211,
+          "events": 31,
+          "academic_affairs": 282,
+          "study": 283,
+          "daily_life": 124,
+          "other": 22
+        },
+        "sentiment": {
+          "neutral": 864,
+          "negative": 81,
+          "positive": 8
+        },
+        "is_spam": {
+          "0": 825,
+          "1": 128
+        }
+      },
+      "exact_duplicate_groups": 7,
+      "exact_duplicate_extra_rows": 8,
+      "duplicate_groups_label_conflict": 0,
+      "length_chars": {
+        "min": 7,
+        "median": 89.0,
+        "p90": 216.60000000000014,
+        "max": 1214
+      },
+      "low_signal": {
+        "normal": 952,
+        "marker_only": 1
+      }
+    },
+    "comment": {
+      "rows": 3234,
+      "missing": {
+        "comment_id": 0,
+        "post_id": 0,
+        "text": 0,
+        "created_at": 0,
+        "sentiment": 0,
+        "is_spam": 0,
+        "comment_role": 0
+      },
+      "duplicate_ids": 0,
+      "invalid_dates": 0,
+      "invalid_labels": {
+        "comment_role": {},
+        "sentiment": {},
+        "is_spam": {}
+      },
+      "labels": {
+        "comment_role": {
+          "other_opinion": 1892,
+          "answer": 1002,
+          "follow_up_question": 280,
+          "thank_you": 60
+        },
+        "sentiment": {
+          "negative": 223,
+          "positive": 225,
+          "neutral": 2786
+        },
+        "is_spam": {
+          "0": 3032,
+          "1": 202
+        }
+      },
+      "exact_duplicate_groups": 64,
+      "exact_duplicate_extra_rows": 406,
+      "duplicate_groups_label_conflict": 18,
+      "length_chars": {
+        "min": 1,
+        "median": 27.0,
+        "p90": 92.0,
+        "max": 1253
+      },
+      "low_signal": {
+        "normal": 2890,
+        "marker_only": 149,
+        "punctuation_only": 173,
+        "bump_only": 22
+      }
+    }
+  },
+  "orphan_comments": 0,
+  "posts_without_comments": 478
+}

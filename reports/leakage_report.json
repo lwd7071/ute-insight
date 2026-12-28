@@ -1,0 +1,394 @@
+{
+  "raw_unchanged": true,
+  "raw_sha256": {
+    "post - Sheet1.csv": "9c17696f67bc3e6a67d09852148078e88f7e932bd0f0bc81ce1afe61fe4e896a",
+    "comment - Sheet1.csv": "f6fbbc6f733bd552fd331578a3c0ceb919a2870c2465ae5a71cd6f2c8ba56861"
+  },
+  "post_group_overlap": 0,
+  "split_group_overlap": 0,
+  "accepted_duplicate_edge_cross_split": 0,
+  "accepted_duplicate_edges": 31,
+  "rejected_duplicate_links": 2,
+  "all_rows_retained": true,
+  "all_classes_present_in_all_splits": true,
+  "normalized_long_text_cross_split_exceptions": [
+    {
+      "entity_type": "comment",
+      "entity_ids": [
+        "C1078",
+        "C2568"
+      ],
+      "splits": [
+        "train",
+        "validation"
+      ],
+      "reason": "generic gratitude formula, independently occurring in multiple threads"
+    },
+    {
+      "entity_type": "comment",
+      "entity_ids": [
+        "C1111",
+        "C2525",
+        "C2646"
+      ],
+      "splits": [
+        "train",
+        "validation"
+      ],
+      "reason": "masking collapses distinct contact information into a generic contact template"
+    },
+    {
+      "entity_type": "comment",
+      "entity_ids": [
+        "C2308",
+        "C2776"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "reason": "marker-only structure after masking; no substantive text"
+    }
+  ],
+  "cv": {
+    "post": {
+      "topic": {
+        "seed": 42,
+        "n_splits": 3,
+        "class_support": [
+          {
+            "fold": 0,
+            "train": {
+              "buying_selling": 104,
+              "events": 15,
+              "academic_affairs": 128,
+              "daily_life": 53,
+              "study": 134,
+              "other": 10
+            },
+            "validation": {
+              "buying_selling": 53,
+              "study": 68,
+              "daily_life": 26,
+              "events": 7,
+              "other": 5,
+              "academic_affairs": 64
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 1,
+            "train": {
+              "buying_selling": 105,
+              "events": 14,
+              "study": 135,
+              "academic_affairs": 128,
+              "daily_life": 53,
+              "other": 10
+            },
+            "validation": {
+              "buying_selling": 52,
+              "academic_affairs": 64,
+              "study": 67,
+              "daily_life": 26,
+              "events": 8,
+              "other": 5
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 2,
+            "train": {
+              "buying_selling": 105,
+              "study": 135,
+              "academic_affairs": 128,
+              "daily_life": 52,
+              "events": 15,
+              "other": 10
+            },
+            "validation": {
+              "events": 7,
+              "buying_selling": 52,
+              "academic_affairs": 64,
+              "daily_life": 27,
+              "study": 67,
+              "other": 5
+            },
+            "group_overlap": 0
+          }
+        ]
+      },
+      "sentiment": {
+        "seed": 42,
+        "n_splits": 3,
+        "class_support": [
+          {
+            "fold": 0,
+            "train": {
+              "neutral": 404,
+              "negative": 37,
+              "positive": 3
+            },
+            "validation": {
+              "neutral": 203,
+              "positive": 2,
+              "negative": 18
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 1,
+            "train": {
+              "neutral": 405,
+              "negative": 36,
+              "positive": 4
+            },
+            "validation": {
+              "neutral": 202,
+              "negative": 19,
+              "positive": 1
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 2,
+            "train": {
+              "neutral": 405,
+              "positive": 3,
+              "negative": 37
+            },
+            "validation": {
+              "neutral": 202,
+              "negative": 18,
+              "positive": 2
+            },
+            "group_overlap": 0
+          }
+        ]
+      },
+      "is_spam": {
+        "seed": 42,
+        "n_splits": 3,
+        "class_support": [
+          {
+            "fold": 0,
+            "train": {
+              "1": 59,
+              "0": 385
+            },
+            "validation": {
+              "0": 193,
+              "1": 30
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 1,
+            "train": {
+              "0": 385,
+              "1": 60
+            },
+            "validation": {
+              "0": 193,
+              "1": 29
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 2,
+            "train": {
+              "0": 386,
+              "1": 59
+            },
+            "validation": {
+              "1": 30,
+              "0": 192
+            },
+            "group_overlap": 0
+          }
+        ]
+      }
+    },
+    "comment": {
+      "comment_role": {
+        "seed": 42,
+        "n_splits": 3,
+        "class_support": [
+          {
+            "fold": 0,
+            "train": {
+              "other_opinion": 911,
+              "answer": 470,
+              "follow_up_question": 123,
+              "thank_you": 29
+            },
+            "validation": {
+              "answer": 236,
+              "follow_up_question": 61,
+              "other_opinion": 455,
+              "thank_you": 15
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 1,
+            "train": {
+              "other_opinion": 910,
+              "answer": 471,
+              "follow_up_question": 123,
+              "thank_you": 30
+            },
+            "validation": {
+              "other_opinion": 456,
+              "answer": 235,
+              "follow_up_question": 61,
+              "thank_you": 14
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 2,
+            "train": {
+              "answer": 471,
+              "follow_up_question": 122,
+              "other_opinion": 911,
+              "thank_you": 29
+            },
+            "validation": {
+              "other_opinion": 455,
+              "answer": 235,
+              "follow_up_question": 62,
+              "thank_you": 15
+            },
+            "group_overlap": 0
+          }
+        ]
+      },
+      "sentiment": {
+        "seed": 42,
+        "n_splits": 3,
+        "class_support": [
+          {
+            "fold": 0,
+            "train": {
+              "negative": 104,
+              "positive": 102,
+              "neutral": 1327
+            },
+            "validation": {
+              "positive": 51,
+              "neutral": 664,
+              "negative": 52
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 1,
+            "train": {
+              "positive": 102,
+              "neutral": 1327,
+              "negative": 104
+            },
+            "validation": {
+              "negative": 52,
+              "positive": 51,
+              "neutral": 664
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 2,
+            "train": {
+              "negative": 104,
+              "positive": 102,
+              "neutral": 1328
+            },
+            "validation": {
+              "positive": 51,
+              "neutral": 663,
+              "negative": 52
+            },
+            "group_overlap": 0
+          }
+        ]
+      },
+      "is_spam": {
+        "seed": 42,
+        "n_splits": 3,
+        "class_support": [
+          {
+            "fold": 0,
+            "train": {
+              "0": 1438,
+              "1": 96
+            },
+            "validation": {
+              "0": 718,
+              "1": 48
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 1,
+            "train": {
+              "0": 1438,
+              "1": 96
+            },
+            "validation": {
+              "0": 718,
+              "1": 48
+            },
+            "group_overlap": 0
+          },
+          {
+            "fold": 2,
+            "train": {
+              "0": 1436,
+              "1": 96
+            },
+            "validation": {
+              "0": 720,
+              "1": 48
+            },
+            "group_overlap": 0
+          }
+        ]
+      }
+    }
+  },
+  "privacy_scan": {
+    "post": {
+      "phone_pattern": 0,
+      "email_pattern": 0,
+      "url_pattern": 0,
+      "long_digit_sequence": 0
+    },
+    "comment": {
+      "phone_pattern": 0,
+      "email_pattern": 0,
+      "url_pattern": 0,
+      "long_digit_sequence": 0
+    }
+  },
+  "low_signal_ablation": {
+    "post": {
+      "all_valid_baseline": 953,
+      "ls02_train_excluded_sentiment_or_role": 0,
+      "heldout_excluded": 0,
+      "spam_excluded": 0
+    },
+    "comment": {
+      "all_valid_baseline": 3234,
+      "ls02_train_excluded_sentiment_or_role": 153,
+      "heldout_excluded": 0,
+      "spam_excluded": 0
+    }
+  },
+  "notes": [
+    "Shared generic short responses are expected and not a thread leak.",
+    "Masked identifiers can collapse different originals into identical generic marker strings.",
+    "Label proportions were used only for deterministic group stratification; no model metrics were used.",
+    "All processed CSVs include Test for archival/evaluation; fit uses Train only. Test performance has not been evaluated."
+  ],
+  "feature_fit_verified": "Train ID checksums, fit counts, bundle hashes, vocabulary membership, IDF against Train document frequencies, metadata scaler max_abs and 60 sparse matrix shapes/order verified. Validation/Test transform-only."
+}

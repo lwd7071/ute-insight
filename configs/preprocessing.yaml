@@ -1,0 +1,27 @@
+version: 1.0.0
+seed: 42
+split_ratios: [0.70, 0.15, 0.15]
+duplicate_detection:
+  min_comment_chars: 20
+  min_comment_tokens: 5
+  similarity_method: char_trigram_jaccard
+  near_duplicate_similarity: 0.90
+  common_text_review_min_distinct_posts: 5
+  review_cluster_min_posts: 20
+  review_cluster_fraction_of_posts: 0.05
+text_preprocessing:
+  unicode_form: NFC
+  collapse_whitespace: true
+  anonymize: true
+  teencode_enabled: true
+  dictionary_path: configs/teencode.json
+  ambiguous_token_policy: context_or_preserve
+  unknown_token_policy: preserve
+  preserve_negation: true
+  preserve_emoji: true
+  preserve_punctuation_signals: true
+  protect_identifiers_and_amounts: true
+low_signal:
+  default: retain
+  ablation_train_only: true
+  reasons: [punctuation_only, marker_only, bump_only]

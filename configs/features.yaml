@@ -1,0 +1,11 @@
+version: 1.0.0
+feature_sets:
+  bow: {kind: count, analyzer: word, ngram_range: [1, 1]}
+  tfidf_word: {kind: tfidf, analyzer: word, ngram_range: [1, 2]}
+  tfidf_char: {kind: tfidf, analyzer: char, ngram_range: [2, 5]}
+  tfidf_hybrid: {kind: union, members: [tfidf_word, tfidf_char]}
+  tfidf_meta: {kind: union, members: [tfidf_word, tfidf_char, meta]}
+  context: {kind: separate_fields, fields: [post_text, comment_text]}
+fit_policy: train_or_fold_train_only
+meta_nonnegative: true
+exclude_from_features: [post_id, comment_id, split_group_id, duplicate_group_id, split, topic, sentiment, is_spam, comment_role, created_at]

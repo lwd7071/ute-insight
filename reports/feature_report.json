@@ -1,0 +1,336 @@
+{
+  "sklearn_version": "1.9.1",
+  "meta_columns": [
+    "char_count",
+    "word_count",
+    "question_count",
+    "exclamation_count",
+    "emoji_count",
+    "has_price",
+    "has_phone",
+    "phone_count",
+    "has_url",
+    "url_count",
+    "has_email",
+    "tag_count",
+    "has_image",
+    "uppercase_ratio",
+    "elongated_word_count",
+    "teencode_match_count",
+    "negation_count",
+    "has_contact_term"
+  ],
+  "runs": [
+    {
+      "entity": "post",
+      "variant": "basic",
+      "fit_split": "train",
+      "fit_count": 667,
+      "train_ids_checksum": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "bundle": "artifacts\\features\\post\\basic\\vectorizers.joblib",
+      "bundle_sha256": "87c00c072059725333a4acb6c8e23f365d28e6e99a7475e3f6359452bf45561d",
+      "shapes": {
+        "train": {
+          "bow": [
+            667,
+            2197
+          ],
+          "tfidf_word": [
+            667,
+            13531
+          ],
+          "tfidf_char": [
+            667,
+            30000
+          ],
+          "tfidf_hybrid": [
+            667,
+            43531
+          ],
+          "tfidf_meta": [
+            667,
+            43549
+          ]
+        },
+        "validation": {
+          "bow": [
+            141,
+            2197
+          ],
+          "tfidf_word": [
+            141,
+            13531
+          ],
+          "tfidf_char": [
+            141,
+            30000
+          ],
+          "tfidf_hybrid": [
+            141,
+            43531
+          ],
+          "tfidf_meta": [
+            141,
+            43549
+          ]
+        },
+        "test": {
+          "bow": [
+            145,
+            2197
+          ],
+          "tfidf_word": [
+            145,
+            13531
+          ],
+          "tfidf_char": [
+            145,
+            30000
+          ],
+          "tfidf_hybrid": [
+            145,
+            43531
+          ],
+          "tfidf_meta": [
+            145,
+            43549
+          ]
+        }
+      }
+    },
+    {
+      "entity": "post",
+      "variant": "teencode",
+      "fit_split": "train",
+      "fit_count": 667,
+      "train_ids_checksum": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "bundle": "artifacts\\features\\post\\teencode\\vectorizers.joblib",
+      "bundle_sha256": "a9e58da11bb66eb5d1f087b9bcdfa3ea55d44814000d8b8173a5c96e741a4432",
+      "shapes": {
+        "train": {
+          "bow": [
+            667,
+            2176
+          ],
+          "tfidf_word": [
+            667,
+            13382
+          ],
+          "tfidf_char": [
+            667,
+            30000
+          ],
+          "tfidf_hybrid": [
+            667,
+            43382
+          ],
+          "tfidf_meta": [
+            667,
+            43400
+          ]
+        },
+        "validation": {
+          "bow": [
+            141,
+            2176
+          ],
+          "tfidf_word": [
+            141,
+            13382
+          ],
+          "tfidf_char": [
+            141,
+            30000
+          ],
+          "tfidf_hybrid": [
+            141,
+            43382
+          ],
+          "tfidf_meta": [
+            141,
+            43400
+          ]
+        },
+        "test": {
+          "bow": [
+            145,
+            2176
+          ],
+          "tfidf_word": [
+            145,
+            13382
+          ],
+          "tfidf_char": [
+            145,
+            30000
+          ],
+          "tfidf_hybrid": [
+            145,
+            43382
+          ],
+          "tfidf_meta": [
+            145,
+            43400
+          ]
+        }
+      }
+    },
+    {
+      "entity": "comment",
+      "variant": "basic",
+      "fit_split": "train",
+      "fit_count": 2300,
+      "train_ids_checksum": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "bundle": "artifacts\\features\\comment\\basic\\vectorizers.joblib",
+      "bundle_sha256": "8032dee5528bcff81793ff0a7f533a7959c425da7d97ba41f4a70ac557aa1ce0",
+      "shapes": {
+        "train": {
+          "bow": [
+            2300,
+            2579
+          ],
+          "tfidf_word": [
+            2300,
+            17258
+          ],
+          "tfidf_char": [
+            2300,
+            30000
+          ],
+          "tfidf_hybrid": [
+            2300,
+            47258
+          ],
+          "tfidf_meta": [
+            2300,
+            47276
+          ]
+        },
+        "validation": {
+          "bow": [
+            475,
+            2579
+          ],
+          "tfidf_word": [
+            475,
+            17258
+          ],
+          "tfidf_char": [
+            475,
+            30000
+          ],
+          "tfidf_hybrid": [
+            475,
+            47258
+          ],
+          "tfidf_meta": [
+            475,
+            47276
+          ]
+        },
+        "test": {
+          "bow": [
+            459,
+            2579
+          ],
+          "tfidf_word": [
+            459,
+            17258
+          ],
+          "tfidf_char": [
+            459,
+            30000
+          ],
+          "tfidf_hybrid": [
+            459,
+            47258
+          ],
+          "tfidf_meta": [
+            459,
+            47276
+          ]
+        }
+      }
+    },
+    {
+      "entity": "comment",
+      "variant": "teencode",
+      "fit_split": "train",
+      "fit_count": 2300,
+      "train_ids_checksum": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "bundle": "artifacts\\features\\comment\\teencode\\vectorizers.joblib",
+      "bundle_sha256": "cc1080538323a2ab44f4d7744d762eeece6b22665c44c133c4c777723fceb56c",
+      "shapes": {
+        "train": {
+          "bow": [
+            2300,
+            2558
+          ],
+          "tfidf_word": [
+            2300,
+            17117
+          ],
+          "tfidf_char": [
+            2300,
+            30000
+          ],
+          "tfidf_hybrid": [
+            2300,
+            47117
+          ],
+          "tfidf_meta": [
+            2300,
+            47135
+          ]
+        },
+        "validation": {
+          "bow": [
+            475,
+            2558
+          ],
+          "tfidf_word": [
+            475,
+            17117
+          ],
+          "tfidf_char": [
+            475,
+            30000
+          ],
+          "tfidf_hybrid": [
+            475,
+            47117
+          ],
+          "tfidf_meta": [
+            475,
+            47135
+          ]
+        },
+        "test": {
+          "bow": [
+            459,
+            2558
+          ],
+          "tfidf_word": [
+            459,
+            17117
+          ],
+          "tfidf_char": [
+            459,
+            30000
+          ],
+          "tfidf_hybrid": [
+            459,
+            47117
+          ],
+          "tfidf_meta": [
+            459,
+            47135
+          ]
+        }
+      }
+    }
+  ],
+  "fitted_only_on": "train",
+  "validation_test_transform_only": true,
+  "context_features": "Context will be joined by post_id and fitted inside supervised experiment; no label columns in matrix."
+}
