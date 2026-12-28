@@ -14,6 +14,27 @@ export interface ProcessedRecord {
   is_spam: "0" | "1";
 }
 
+export interface NeighborItem {
+  id: string;
+  entity: "post" | "comment";
+  split: string;
+  label: string;
+  sentiment: string;
+  is_spam: "0" | "1";
+  text_clean: string;
+  similarity: number;
+  distance: number;
+}
+
+export interface ModelExtraStats {
+  depth?: number;
+  n_leaves?: number;
+  node_count?: number;
+  n_estimators?: number;
+  mean_depth?: number;
+  top_importances?: Array<{ feature_index: number; feature_name?: string; importance: number }>;
+}
+
 export interface RealModelRun {
   run_id: string;
   model_id: string;
@@ -30,6 +51,7 @@ export interface RealModelRun {
   labels: string[];
   per_class: Record<string, { precision: number; recall: number | null; f1: number | null; support: number }>;
   confusion_matrix: number[][];
+  extra_stats?: ModelExtraStats;
 }
 
 export interface LocalOverviewPayload {
@@ -271,9 +293,107 @@ export function searchLocalCorpus(options: {
   }));
 }
 
+/**
+ * Compute real Top-K nearest Train neighbors (with cosine distance d = 1 - cosine)
+ * for a given query text or Validation entity ID. Used for KNN explainability visualization.
+ */
+export function findNearestNeighbors(options: {
+  query?: string;
+  entity?: "post" | "comment";
+  k?: number;
+}): { query_text: string; neighbors: NeighborItem[] } {
+  ensureSearchIndex();
+  const entity = options.entity ?? "post";
+  const k = Math.min(10, Math.max(1, options.k ?? 5));
+  if (!cachedDocVectors || !cachedIdf || cachedDocVectors.length === 0) {
+    return { query_text: options.query ?? "", neighbors: [] };
+  }
+
+  let queryText = (options.query ?? "").trim();
+  let excludeId: string | null = null;
+  if (!queryText) {
+    const sampleVal = cachedDocVectors.find(
+      (d) => d.record.entity === entity && d.record.split === "validation" && d.record.text_clean.length > 25,
+    );
+    if (sampleVal) {
+      queryText = sampleVal.record.text_clean;
+      excludeId = sampleVal.record.id;
+    }
+  }
+
+  const qTokens = tokenize(queryText);
+  if (qTokens.length === 0) return { query_text: queryText, neighbors: [] };
+  const qTf = new Map<string, number>();
+  for (const t of qTokens) qTf.set(t, (qTf.get(t) ?? 0) + 1);
+  let qSumSq = 0;
+  const qWeights = new Map<string, number>();
+  for (const [t, c] of qTf.entries()) {
+    const w = (1 + Math.log(c)) * (cachedIdf.get(t) ?? 1);
+    qWeights.set(t, w);
+    qSumSq += w * w;
+  }
+  const qNorm = Math.sqrt(qSumSq) || 1;
+
+  const scored: Array<{ record: ProcessedRecord; sim: number }> = [];
+  for (const doc of cachedDocVectors) {
+    const r = doc.record;
+    if (r.entity !== entity || r.split !== "train" || r.id === excludeId) continue;
+    let dot = 0;
+    for (const [t, qw] of qWeights.entries()) {
+      const count = doc.tf.get(t);
+      if (count) {
+        const dw = (1 + Math.log(count)) * (cachedIdf.get(t) ?? 1);
+        dot += qw * dw;
+      }
+    }
+    if (dot <= 0) continue;
+    const sim = Math.min(1, dot / (qNorm * doc.norm));
+    scored.push({ record: r, sim });
+  }
+
+  scored.sort((a, b) => b.sim - a.sim);
+  return {
+    query_text: queryText,
+    neighbors: scored.slice(0, k).map(({ record, sim }) => ({
+      id: record.id,
+      entity: record.entity,
+      split: record.split,
+      label: record.topic ?? record.comment_role ?? "unknown",
+      sentiment: record.sentiment,
+      is_spam: record.is_spam,
+      text_clean: record.text_clean,
+      similarity: Number(sim.toFixed(4)),
+      distance: Number(Math.max(0, 1 - sim).toFixed(4)),
+    })),
+  };
+}
+
+function loadOwnerCExtraStats(root: string): Record<string, Record<string, ModelExtraStats>> {
+  const result: Record<string, Record<string, ModelExtraStats>> = {};
+  for (const [modelId, file, key] of [
+    ["decision_tree", "decision_tree_summary.json", "tree_stats"],
+    ["random_forest", "random_forest_summary.json", "forest_stats"],
+  ] as const) {
+    const p = path.join(root, "reports", "models_c", file);
+    if (!fs.existsSync(p)) continue;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(p, "utf-8"));
+      result[modelId] = {};
+      for (const [taskId, entry] of Object.entries(parsed.selected_runs ?? {})) {
+        const stats = (entry as Record<string, unknown>)[key] as ModelExtraStats | undefined;
+        if (stats) result[modelId][taskId] = stats;
+      }
+    } catch {
+      // Ignore malformed report
+    }
+  }
+  return result;
+}
+
 export function scanRealModelRuns(): Record<string, Record<string, RealModelRun>> {
   const root = resolveRepoRoot();
   const modelsRoot = path.join(root, "artifacts", "models");
+  const extraStats = loadOwnerCExtraStats(root);
   const best: Record<string, Record<string, RealModelRun>> = {};
   if (!fs.existsSync(modelsRoot)) return best;
 
@@ -309,6 +429,7 @@ export function scanRealModelRuns(): Record<string, Record<string, RealModelRun>
             labels: val.labels ?? meta.labels ?? [],
             per_class: val.per_class ?? {},
             confusion_matrix: val.confusion_matrix ?? [],
+            extra_stats: extraStats[modelId]?.[taskId],
           };
 
           best[modelId] = best[modelId] ?? {};
@@ -323,6 +444,131 @@ export function scanRealModelRuns(): Record<string, Record<string, RealModelRun>
     }
   }
   return best;
+}
+
+export interface RunHistoryItem {
+  run_id: string;
+  model_id: string;
+  task_id: string;
+  owner: string;
+  mode: "validation" | "cv";
+  created_at: string;
+  feature_id: string;
+  teencode_enabled: boolean;
+  context_required: boolean;
+  hyperparameters: Record<string, unknown>;
+  macro_f1: number;
+  accuracy: number | null;
+  weighted_f1: number | null;
+  cv_std: number | null;
+  fit_time_ms: number | null;
+  labels: string[];
+  per_class: Record<string, { precision: number; recall: number | null; f1: number | null; support: number }>;
+  confusion_matrix: number[][];
+}
+
+export interface RunErrorSample {
+  entity_id: string;
+  true_label: string;
+  predicted_label: string;
+  score_type: string;
+  score_value: number | null;
+  split: string;
+  text_clean: string;
+}
+
+export function listAllModelRuns(): RunHistoryItem[] {
+  const root = resolveRepoRoot();
+  const modelsRoot = path.join(root, "artifacts", "models");
+  const runs: RunHistoryItem[] = [];
+  if (!fs.existsSync(modelsRoot)) return runs;
+
+  for (const modelId of fs.readdirSync(modelsRoot)) {
+    const modelDir = path.join(modelsRoot, modelId);
+    if (!fs.statSync(modelDir).isDirectory()) continue;
+
+    for (const taskId of fs.readdirSync(modelDir)) {
+      const taskDir = path.join(modelDir, taskId);
+      if (!fs.statSync(taskDir).isDirectory()) continue;
+
+      for (const runId of fs.readdirSync(taskDir)) {
+        const metaPath = path.join(taskDir, runId, "metadata.json");
+        if (!fs.existsSync(metaPath)) continue;
+        try {
+          const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
+          const mode = meta.mode === "cv" ? "cv" : "validation";
+          const val = meta?.metrics?.validation;
+          const cv = meta?.metrics?.cv;
+          const macroF1 = mode === "cv" ? cv?.macro_f1_mean : val?.macro_f1;
+          if (typeof macroF1 !== "number") continue;
+
+          runs.push({
+            run_id: meta.run_id,
+            model_id: meta.model_id,
+            task_id: meta.task_id,
+            owner: meta.owner,
+            mode,
+            created_at: meta.created_at ?? "",
+            feature_id: meta.feature_id ?? "tfidf_word",
+            teencode_enabled: Boolean(meta.teencode_enabled),
+            context_required: Boolean(meta.context_required),
+            hyperparameters: meta.hyperparameters ?? {},
+            macro_f1: macroF1,
+            accuracy: mode === "validation" ? (val?.accuracy ?? null) : null,
+            weighted_f1: mode === "validation" ? (val?.weighted_f1 ?? null) : null,
+            cv_std: mode === "cv" ? (cv?.macro_f1_std ?? null) : null,
+            fit_time_ms: mode === "validation" ? (val?.fit_time_ms ?? null) : null,
+            labels: val?.labels ?? meta.labels ?? [],
+            per_class: val?.per_class ?? {},
+            confusion_matrix: val?.confusion_matrix ?? [],
+          });
+        } catch {
+          // Ignore malformed metadata
+        }
+      }
+    }
+  }
+
+  runs.sort((a, b) => b.macro_f1 - a.macro_f1);
+  return runs;
+}
+
+export function loadRunErrors(
+  modelId: string,
+  taskId: string,
+  runId: string,
+  limit = 20,
+): RunErrorSample[] {
+  const safePart = /^[a-zA-Z0-9_-]+$/;
+  if (!safePart.test(modelId) || !safePart.test(taskId) || !safePart.test(runId)) {
+    return [];
+  }
+  const root = resolveRepoRoot();
+  const predPath = path.join(root, "artifacts", "models", modelId, taskId, runId, "predictions.csv");
+  if (!fs.existsSync(predPath)) return [];
+
+  const textMap = new Map<string, string>();
+  for (const r of loadProcessedRecords()) {
+    if (r.split !== "test") textMap.set(r.id, r.text_clean);
+  }
+
+  const rows = parseCsv(fs.readFileSync(predPath, "utf-8"));
+  const errors: RunErrorSample[] = [];
+  for (const row of rows) {
+    if (row.true_label === row.predicted_label) continue;
+    const scoreNum = row.score_value !== "" ? Number(row.score_value) : null;
+    errors.push({
+      entity_id: row.entity_id,
+      true_label: row.true_label,
+      predicted_label: row.predicted_label,
+      score_type: row.score_type || "unknown",
+      score_value: scoreNum !== null && Number.isFinite(scoreNum) ? scoreNum : null,
+      split: row.split || "validation",
+      text_clean: textMap.get(row.entity_id) ?? "(nội dung ẩn danh không có sẵn)",
+    });
+    if (errors.length >= limit) break;
+  }
+  return errors;
 }
 
 export function loadLocalOverview(): LocalOverviewPayload {
