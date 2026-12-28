@@ -1,0 +1,961 @@
+post_id,text,created_at,sentiment,is_spam,topic
+P0001,em đang cần raspberry pi 3B. Có ace nào pass không ạ?,2026-12-22 11:53,neutral,0,buying_selling
+P0002,"Pass nón sơn chính hãng, new 99% (mất tem với chủ đã ướm thử), 350k, giao dịch tại cổng chính trường, ai quan tâm chấm dưới phần cmt mình tự ib nhen",2026-12-21 23:06,neutral,1,buying_selling
+P0003,Cho em hỏi cuộc thi phát triển sản phẩm ngành cntp năm 1 thi có đc ko ạ? Nếu đc vào chung kết thì mình có đc làm sản phẩm ở phòng lab của trường ko hay sao ạ. Mong đc ac giải đáp ạ. Em cảm ơn ac nhiều ❤️‍🔥🫰🏻,2026-12-21 21:30,neutral,0,events
+P0004,Cho mình hỏi là chứng chỉ anh văn đầu ra là muốn nộp khi nào cũng dc hay phải đợi tới đợt ạ nếu chờ đợt thì tầm tháng mấy có ạ Em cảm ơn!!,2026-12-22 07:35,neutral,0,academic_affairs
+P0005,Ai học toán 3 thầy Nguyễn Điệp rồi cho mình hỏi kiểm tra qua trình thầy đã ra câu nào ạ,2026-12-22 01:07,neutral,0,study
+P0006,Chuyện là bữa tc1 cuối em nghỉ nên không ký tên được thì có rớt môn không ạ huhu,2026-12-22 11:03,negative,0,academic_affairs
+P0007,"Hcm thủ đức Có bạn nào nhận vẽ tay bãn vẽ hộp giảm tốc giấy A0 k ạ, thầy chỉ yêu cầu vẽ phác 2 hình chiếu đứng và bằng, hạn chót hết ngày 23 ai nhận cmt e ib liền ạ, thanks mng",2026-12-21 16:45,neutral,0,buying_selling
+P0008,cho mình xin in4 bạn nam hồi sáng ở căn tin Thành Đạt.,2026-12-22 11:09,neutral,0,daily_life
+P0009,Hủy kết quả là mấy môn học kỳ này tính là rớt hết ha sao ạ mn?,2026-12-22 10:59,neutral,0,academic_affairs
+P0010,"Mn ơi có ai năm trước học lập trình python có đề thi không ạ cho e xin với,em cảm ơn nhiều",2026-12-22 10:53,neutral,0,study
+P0011,TUYỂN THI GPXL LUẬT CŨ A1-A ZALO TƯ VẤN 0708744093,2026-12-22 10:51,neutral,1,buying_selling
+P0012,"Sáng nay học khu D em có mất cái tai nghe này ai nhặt được em xin hậu tạ ạ, em cảm ơn",2026-12-22 10:43,neutral,0,daily_life
+P0013,"Dạ cho e hỏi, trở thành chiến sĩ thường trực xuân tình nguyện là làm những gì vậy ạ? Và thời gian làm như thế nào ạ? E sợ diễn ra lúc e về quê nghỉ Tết r ạ?",2026-12-22 10:42,neutral,0,events
+P0014,"Chứng chỉ quốc phòng có nhận được không nhỉ mng , nếu được thì mình muốn nhờ bạn nào đó t5 nhận giúp , phí 50",2026-12-22 10:42,neutral,1,buying_selling
+P0015,Yêu cầu nvs toà A có thêm vòi xịt đít cái quan trọng của ng vn mà k có,2026-12-22 10:42,negative,0,daily_life
+P0016,"Cho em hỏi về vấn đề tuyển sinh : tại trường câp 3 của em và các trường lân cận trc giờ chưa có lứa học sinh nào từ trường mình về tuyển sinh , tụi em là lứa đầu tiên , nên không đáp ứng đủ điều kiện nhóm trưởng là ng có kinh nghiệm tuyển sinh vậy có được tạo nhóm tham gia không ạ , có thể hỏi điều này ở đâu ạ em đã nt cho pctsv mà ko được hồi đáp",2026-12-22 10:42,neutral,0,academic_affairs
+P0017,Cho e hỏi đi xe buýt cộng điểm ctxh Nếu mình nhờ ng khác thì làm sao bik người đó làm hay chưa vậy mn,2026-12-22 08:03,neutral,0,academic_affairs
+P0018,Đại số tuyến tính học Youtube ai được vậy ạ,2026-12-22 10:24,neutral,0,study
+P0019,cho e hỏi mình muốn biết trường có những clb gì thì tìm ở đâu v ạ,2026-12-22 10:09,neutral,0,events
+P0020,"Ní nào để quên đồng hồ trong wc lầu 4 toà f1 thì qua f1 409 lấy nha, 11h30 mà ko lấy là lên chợ tốt nha",2026-12-22 10:03,neutral,0,daily_life
+P0021,Vật liệu học thầy Nguyễn Nhựt Phi Long thi giữa kì như thế nào ạ,2026-12-22 02:24,neutral,0,study
+P0022,Các bạn cho mình xin file đơn bảo lưu học kỳ,2026-12-22 09:57,neutral,0,academic_affairs
+P0023,"Cho em xin những đề thi toán 2 những năm gần đây với ạ, em tìm ko thấy, em cảm ơn mn",2026-12-22 08:40,neutral,0,study
+P0024,"Em dư, cần pass máy tính casio 580 ai mua để lại zl em nt ạ",2026-12-22 09:11,neutral,1,buying_selling
+P0025,Em có chiếc máy tính 560 còn nguyên. Giá chỉ 200k. Ai cần để lại sđt giúp em ạ 🪎,2026-12-22 09:17,neutral,1,buying_selling
+P0026,MN ai có mong muốn là sẽ có những người học cùng trên online. Bất cứ khi nào mở meet thì cũng có nguồn động lực ko ạ. Mặc dù là quyết tâm lắm. Nhưng em mà nhìn ai đó đang nỗ lực thì e cũng phải một lần giống họ. Không biết mọi người có giống không ạ,2026-12-22 09:15,neutral,0,study
+P0027,"Làm ơn cho mình hỏi thăm, Sau khi đăng ký xét tốt nghiệp thì khoảng bao lâu sẽ có giấy tốt nghiệp tạm thời, và bằng chính thức thì khi nào sẽ có thể nhận được ạ, xin cảm ơn. *Ảnh chống trôi",2026-12-22 09:03,neutral,0,academic_affairs
+P0028,Cho e hỏi toán kinh tế 1 muốn ôn tập coi lại bài giảng thì coi bài giảng trên yt nào là ổn ạ,2026-12-22 08:26,neutral,0,study
+P0029,các bạn thi lý 2 đợt này cho mình xin lịch thi đc ko ạ,2026-12-22 08:05,neutral,0,academic_affairs
+P0030,Cho em xin review về các xe bán đồ ăn của các cô chú trong đường hẻm Nhà thờ đối diện trường ạ ( có menu càng tốtt ),2026-12-22 08:00,neutral,0,daily_life
+P0031,Giáng sinh đến rồi cả nhà oiiiii,2026-12-22 07:52,positive,0,events
+P0032,"Cho mình hỏi là kì 2 năm ngoái mình đóng hp thiếu bị ghi cái gì vào hồ sơ á , năm nay mình k khám sk nữa thì có bị buộc thôi học kh mọi người",2026-12-22 07:47,negative,0,academic_affairs
+P0033,Bá khí cơ khí,2026-12-22 01:30,neutral,0,other
+P0034,CHÀO MN! Hiện tại em muốn chuyển nhượng khoá học toiec của nhà max powper (khoá toiec 4kn) đang học hết tháng thứ 2 ạ. em mua giá là 8tr790 pass với giá 5tr hoặc có thể thương lượng. Vì lí do cá nhân nên em k tiếp tục học đc ai có nhu cầu liên hệ em ạ,2026-12-22 05:42,neutral,1,buying_selling
+P0035,Mình có phúc khảo 2 môn nhưng tới bây h mình chỉ nhận đc 1 môn thôi ạ mong mn giải đáp,2026-12-22 04:06,neutral,0,academic_affairs
+P0036,"E đang học tt vi xử lí cần file kit proteus có con 18F4550 như này , hình là trên youtube a đó dạy có sẵn , e có thấy muốn lấy file kit thì vô link youtube power tool lấy nhma youtube đó đổi quyền riêng tư r ạ , ai có cho em xin file kit này với",2026-12-21 13:50,neutral,0,study
+P0037,"Là ai?! Là ai đang đồn sát nhập UTE với NLU, giờ t còn nghe UTE sắp biến thành của Vingroup rồi nè!!!!",2026-12-21 01:44,negative,0,daily_life
+P0038,Đề kiểm tra giữa kỳ môn tin học ứng dụng cơ khí thầy Trần tiến Đức khó không ạ,2026-12-22 02:26,neutral,0,study
+P0039,có ai pass tài liệu giấy của nhập môn lập trình python ko ạ,2026-12-22 00:53,neutral,0,buying_selling
+P0040,Pass vé Futa 27/1(14h) MĐ mới-Quãng Ngãi 570k,2026-12-21 23:13,neutral,1,buying_selling
+P0041,dạ anh/chị nào học môn anh văn 4 rồi cho em xin đề thi các năm với ạ em cảm ơn nhiều ạ,2026-12-21 23:51,neutral,0,study
+P0042,Anh/chị ơi khi nào có tkb hkII ạ?,2026-12-21 23:18,neutral,0,academic_affairs
+P0043,CNKT nhiệt đại trà có ai cao hơn điểm các bạn có hb mà k có tên k ạ,2026-12-21 23:06,neutral,0,academic_affairs
+P0044,"Mấy ac ai có file trắc môn nhập môn lập trình python ko ạ, nếu có cho e xin với",2026-12-21 22:54,neutral,0,study
+P0045,mng cho em hỏi khi nào có lịch học tuần cuối để nghĩ tết vậy ạ,2026-12-21 20:10,neutral,0,academic_affairs
+P0046,cho mình hỏi trễ hocphi đợt này xoá kết quả học phần thật hả mng môn e chưa học xong thì sao mà môn rớt thì sao ạ ><,2026-12-21 22:46,negative,0,academic_affairs
+P0047,"E sắp thi tnvl , anh chị cho e hỏi khi thi làm bài báo cáo có các câu hỏi lý thuyết , câu hỏi chuẩn bị không ạ,có khác gì với bài báo cáo về nhà làm không. với cho em xin mẫu các bài báo cáo với ạ",2026-12-21 21:52,neutral,0,study
+P0048,Học lại cải thiện điểm có bị hạ bằng k v ac,2026-12-21 21:24,neutral,0,academic_affairs
+P0049,"mọi người ơi, điểm mình loại giỏi, cao hơn 1 bạn trong danh sách nhưng điểm rèn luyện, tín chỉ thấp hơn thì hong được học bổng ạ? Cảm ơn mọi người",2026-12-21 21:55,neutral,0,academic_affairs
+P0050,AVGT2 giữa kỳ thi nội dung sao v ac,2026-12-21 13:50,neutral,0,study
+P0051,Nghỉ 1 buổi thí nghiệm vật lí có sao không ạ,2026-12-21 21:33,neutral,0,study
+P0052,"Hi mn, có ai đổi điểm av đầu ra bằng Vstep chưa ạ, cho mình hỏi xíu.",2026-12-21 21:23,neutral,0,academic_affairs
+P0053,"2 lần đầu ko có tên, đợt này em có tên có chắc suất k ạ, em K22 ạ",2026-12-21 21:00,neutral,0,academic_affairs
+P0054,"Dạ anh chị ơi, em sắp thi nhập môn python , anh chị có tài liệu thi hay ôn cho em xin tham khảo ôn ạ.Em cảm ơn",2026-12-21 20:58,neutral,0,study
+P0055,"Mọi người ơi cho em hỏi  nộp hồ sơ hỗ trợ chi phí mua vé xe cho sinh viên có hckk, phần thư giới thiệu là mình tự viết hay nhờ giảng viên vậy ạ",2026-12-21 20:58,neutral,0,academic_affairs
+P0056,"cần tiền chạy đồ án nên em pass bớt sách ah, new hết chỉ mới đọc 1 lần thui ạ",2026-12-21 20:55,neutral,1,buying_selling
+P0057,"Anh/chị ơi cho em hỏi, học 1 tuần trước khi nghỉ tết mà em lỡ dính môn thực hành hoá hữu cơ thì cứu được không ạ? Nhà em xa quá mà chờ có lịch học thì không kịp mua vé về",2026-12-21 20:49,negative,0,academic_affairs
+P0058,"các bạn cho mình hỏi là mình bỏ lỡ ngày nhận bằng tốt nghiệp do tai nạn gt thì có đợt phát bổ sung k nhỉ. thời gian gần k hay phải đợi lâu hơn, mình cảm ơn",2026-12-21 20:31,neutral,0,academic_affairs
+P0059,"kiểm tra quốc phòng 1 2 có khó kh mn , mai mình ktra rồi.",2026-12-21 20:29,neutral,0,study
+P0060,"Em cần tìm 1 lora e32 433t20d như hình ạ, có anh chị nào pass không ạ",2026-12-21 20:03,neutral,0,buying_selling
+P0061,Mình hệ VLVH anh/ chị nào khoá trước có nộp bằng Tiếng Nhật cho trường để miễn AVDR cho em hỏi Bằng NAT-TEST trường có chấp nhập ko ạ,2026-12-21 20:01,neutral,0,academic_affairs
+P0062,"Em cần lấy gốc hóa đại cương, và lý 1 hệ TA. Có anh/chị nào hỗ trợ hong ạ",2026-12-21 12:24,neutral,0,study
+P0063,anh chị nào có file bản vẽ của máy phay ở xưởng k ạ? cho em xin với em cảm ơn ạ,2026-12-21 11:38,neutral,0,study
+P0064,"Mấy anh chị khóa trước cho em hỏi, điểm gpa để được phân chuyên ngành vi mạch - thông tin của ngành điện tử viễn thông những năm trước là khoảng bao nhiêu ạ, cả 2 chương trình đại trà và chất lượng cao. Em cảm ơn ạ",2026-12-21 19:19,neutral,0,academic_affairs
+P0065,"LÌ XÌ XỊN NHẤT NĂM: ""EM ĐẠT AIM RỒIIII""! Có ai cuối năm nhận được tin vui như này chưa ạaa? Chiếc tin nhắn làm AGENA rộn ràng cả ngày! Lên kế hoạch TOEIC năm mới ngay từ hôm nay: đăng ký trước Tết, giữ slot học sau Tết và nhận ưu đãi sớm nhaaa!",2026-12-21 19:18,neutral,1,buying_selling
+P0066,"Mọi người cho em hỏi,có bạn nào học thầy Huy toán kt1 không ạ.Cho em xin lịch học được không ạ.Em cảm ơn nhiều",2026-12-21 19:15,neutral,0,study
+P0067,Mình ms mua cục này nhưng thấy ko hợp nên muốn pass 450k,2026-12-21 18:56,neutral,1,buying_selling
+P0068,có ai đợt trước học sinh học đại cương cho e xin nguồn tài liệu tham khảo với ạ em cảm ơnn,2026-12-21 18:49,neutral,0,study
+P0069,Mọi người cho em hỏi là em mất thẻ sinh viên và làm lại thẻ loại kh tích hợp ngân hàng nhưng ngân hàng cũ thì vẫn còn. Vậy giờ học bổng kkht em có cần làm lại thẻ kh ạ. Em cảm ơn ac nhiều,2026-12-21 17:53,neutral,0,academic_affairs
+P0070,Theo công văn thì mai là lần 4 và cũng chốt luôn đk:),2026-12-21 18:19,neutral,0,other
+P0071,Hồi chiều thấy bạn nam áo hồng đi chung nhóm 7-8 người dưới sảnh toà ngôn ngữ dễ thương quá. Mình xin in4 dùm bạn mình ạ,2026-12-21 17:59,positive,0,daily_life
+P0072,thầy Bá Chiến cho thi kthp môn thí nghiệm lí 1 dễ không ạ,2026-12-21 17:59,neutral,0,study
+P0073,"dạ có ai học môn vật liệu học cô Hồng Nga chưa ạ, có thể cho mình xin cách thúc cô ra đề ktra dc không ạ tại mình đang khá mơ hồ về môn này",2026-12-21 17:43,neutral,0,study
+P0074,cho em hỏi bài này tại sao Đáp án đối thuyết lại dùng kiểm định 2 phía (dấu khác) thế ạ. Và cách phân biệt để không bị nhầm dấu dạng này ntn ạ,2026-12-21 17:42,neutral,0,study
+P0075,Dạ mình sinh viên muốn mua áo thực tập khoa cơ khí thì liên hệ đâu ạ,2026-12-21 17:31,neutral,0,buying_selling
+P0076,Dạ chị nào bỏ quên vở ở bàn tự học khu A ạ,2026-12-21 17:27,neutral,0,daily_life
+P0077,có ai pass bàn học khu ktx D2 không ạ,2026-12-21 17:24,neutral,0,buying_selling
+P0078,Mình cần pass balo chữ tiếng việt new ai cần ib,2026-12-21 17:16,neutral,1,buying_selling
+P0079,Dạ anh chị chỉ đường giúp em đki Gv nào với ạ em cảm ơn,2026-12-21 17:16,neutral,0,academic_affairs
+P0080,Bạn nào làm rớt CCCD liên hệ lại mình nè,2026-12-21 17:16,neutral,0,daily_life
+P0081,Anh chị cho em hỏi môn UDCNTT là thi cả 3 phần word ppt excel đúng không ạ,2026-12-21 17:16,neutral,0,study
+P0082,"cuối năm mình dọn tủ có một vài món cần pass, đa số là đồ chưa qua sdung hoặc dùng 1,2 lần; các b có thể ghé qua tham khảo nhaaaa \3\ (đồ nữ dá iu thưn) ig: [ACCOUNT]",2026-12-21 17:16,neutral,1,buying_selling
+P0083,"Anh chị cho em hỏi , làm sao khắc phục cấn máy điện thoại vậy ạ",2026-12-21 17:12,neutral,0,daily_life
+P0084,Dạ em chào mọi người..cho em hỏi ktx trường mình trên đường Lê Văn Việt em có thể gửi xem trỏng từ 5g đến 9g tối được k ạaa.Em đi làm để xe ở ngoài sợ mất quá ạaa(em sinh viên trường k ở trong ktx ạa).Mong anh chị giải đâp thắc mắc giúp em ạ,2026-12-21 17:07,neutral,0,daily_life
+P0085,Mọi người có đề kiểm tra av2-5 kh ạ. Cho em xin với ạ,2026-12-21 16:48,neutral,0,study
+P0086,Làm sao để xem được điểm ctxh vậy ạ,2026-12-21 16:34,neutral,0,academic_affairs
+P0087,Dạ có anh/chị nào biết về cách thức bảo lưu không ạ. Em muốn hỏi là thời điểm hiện tại bảo lưu có được không và cần làm thủ tục ở đâu ạ.,2026-12-20 16:05,neutral,0,academic_affairs
+P0088,Cho tớ xin review đề python thầy Dương Minh Thiện với ạ tớ nữ khoa kte ko giỏi code lắm nên hơi rén,2026-12-21 16:31,negative,0,study
+P0089,Em cần tấm năng lượng mặt trời 12V 1.5W và ắc quy 12V ạ. Anh chị nào có pass em với ạ,2026-12-21 16:19,neutral,0,buying_selling
+P0090,"Mới nhặt được sáng nay, tình trạng là đã bị luộc hết polymer, chỉ còn giấy toè tùy thân. của ai thì để zalo lại tuu ib",2026-12-21 11:37,neutral,0,daily_life
+P0091,Mình muốn mua áo của trường có ai muốn pass lại khum ạ tầm size Xl nha,2026-12-21 16:07,neutral,0,buying_selling
+P0092,"ai làm rớt thẻ lại quầy quản lí sân bóng đá lấy nha, ngay ngỏ bước vào chỗ lấy xe",2026-12-21 09:53,neutral,0,daily_life
+P0093,Để xe ô số 5 . Giờ ko bit lấy ra sao luôn ae.. :((( tiến ko dc lùi ko dc . Ko có chỗ lùi xe ra luôn,2026-12-21 14:11,negative,0,daily_life
+P0094,Dạ cho em hỏi xin giấy xác nhận hạnh kiểm quá trình học ở đâu vậy ạ ? Mất thời gian bao lâu ạ?,2026-12-21 15:29,neutral,0,academic_affairs
+P0095,Cho mình hỏi bạn nào có học thể chất 1 thầy Trần Mạnh Hùng buổi chiều thứ 2 tiết 8-9 và sáng thứ 4 tiết 3-4 cho mình hỏi chút được không Mình xin cảm ơn,2026-12-21 15:24,neutral,0,study
+P0096,Em cần mua balo pass lại của trường ai có k ạ,2026-12-21 13:50,neutral,0,buying_selling
+P0097,Mn cho e hỏi là nhập môn lập trình vô thi mình dùng cú pháp mà thầy cô ko dạy hoặc ko có trong giáo trình thì có đc ko ạ.,2026-12-21 15:18,neutral,0,study
+P0098,"mình cần tuyển 1 nam ở ghép phòng đầu tháng 1 vào ở được (hiện có 3 người) -gần đại học quốc gia, suối tiên -Có máy lạnh, máy giặt chung -Tháng tính tổng tiền trọ điện nước hết tầm 1tr5-1tr6 zalo: 0352457527",2026-12-21 15:07,neutral,1,buying_selling
+P0099,Cho mình hỏi khi nào mới dkmh kì tới vậy mn,2026-12-21 14:55,neutral,0,academic_affairs
+P0100,"Dạ, em chào anh/chị ạ. Cho em xin phép hỏi là phòng A5102B ở đâu vậy ạ? Em cảm ơn anh/chị",2026-12-21 14:52,neutral,0,daily_life
+P0101,Mình pass áo xưởng khoa cơ khí size XL chưa mặc Giá 140k th ạ,2026-12-21 14:46,neutral,1,buying_selling
+P0102,Có bạn nào làm rớt tiền xuống tầng hầm toà trung tâm tìm lại đi nhé.,2026-12-21 13:50,neutral,0,daily_life
+P0103,Cho e hỏi ccd thi đem tài lie ntn v ạ,2026-12-21 13:50,neutral,0,study
+P0104,Cho mình hỏi thuê đồ tốt nghiệp ở gift shop 70k là trả luôn trong ngày hả và nếu mình muốn giữ đồ lâu hơn khoảng 3-4 ngày thì có tính thêm phí k gì k vậy,2026-12-18 10:32,neutral,0,buying_selling
+P0105,"Cho em hỏi muốn mua flux, thiếc ở thủ đức mua ở đâu ạ",2026-12-21 13:05,neutral,0,buying_selling
+P0106,"Mình vừa làm xong dự án nên cần pass lại Raspberry Pi 4, 8Gb. Bạn nào cần thì liên hệ mình nha",2026-11-12 15:27,neutral,1,buying_selling
+P0107,ai có đề cương môn mạch điện không cho mình xin với chứ mình ngu quá r:((((,2026-12-20 22:05,negative,0,study
+P0108,C504 là ở đâu vậy ạ,2026-12-21 12:41,neutral,0,daily_life
+P0109,em thi ngày 5 và 6 thì còn lại được nghỉ đk không ạ,2026-12-21 12:18,neutral,0,academic_affairs
+P0110,"dạ mng cho em hỏi lịch thi môn kỹ thuật cảm biến và xử lí tín hiệu, điều khiển tự động. Em xin điểm I nên em hỏi lịch để đăng kí thi lại ạ",2026-12-21 12:39,neutral,0,academic_affairs
+P0111,Dạ a/c có file đề thi cuối kì môn thống kê trong kinh doanh cho em xin với ạ .Em cảm ơn ạ .,2026-12-21 12:38,neutral,0,study
+P0112,mọi người ơi mình mất thẻ sinh viên thì làm lại ở đâu ạ,2026-12-21 12:19,neutral,0,academic_affairs
+P0113,"e k25 mà học qp 3, 4 kì hè mà giờ chưa đóng hp qp thì có sao ko mn chx thấy thông báo nhắc nhở j nx",2026-12-21 12:03,neutral,0,academic_affairs
+P0114,Quên đóng BHYT có ảnh hưởng đến xét học bổng ko ạ. Kì này e quên đóng rùi huhu,2026-12-21 11:37,negative,0,academic_affairs
+P0115,Anh chị thi môn KT Xung cho em xin kiến thức để học với ạ.,2026-12-21 11:37,neutral,0,study
+P0116,"Em vừa kết thúc môn tc1 điền kinh, dạ anh chị cho em hỏi giữa kì 6 8 1 với cuối kì chạy bền 5 và bật xa 7 thì có cơ hội qua môn không ạ, em cảm ơn anh chị nhìu ạ.",2026-12-21 11:29,neutral,0,study
+P0117,Bạn nào hôm qua để quên trên yên xe của mình thì ib để lấy lại nha,2026-12-21 10:50,neutral,0,daily_life
+P0118,có ae nào làm đố án tốt nghiệp gvhd thầy Hiếu ko,2026-12-21 10:49,neutral,0,academic_affairs
+P0119,Dạ mn ai có đề thi môn kt điện- điện tử các năm ko ạ? Cho em xin với ạ,2026-12-21 10:18,neutral,0,study
+P0120,Mn cho em hỏi bài ktr lớn thầy Hải( toán 3) có khó không ạ,2026-12-21 10:04,neutral,0,study
+P0121,"Buýt sinh viên e nhập cccd báo lỗi, làm sao để fix ạ",2026-12-21 09:39,negative,0,academic_affairs
+P0122,Dạ anh chị cho em hỏi môn kts thầy Dũng bài kiểm tra quá trình thứ 2 ra những gì vậy ạ???,2026-12-21 09:35,neutral,0,study
+P0123,Em cần đề 5 nguyên lí chi tiết máy ạ,2026-12-21 08:57,neutral,0,study
+P0124,Cho mình xin lịch thi với phòng thi vật lý 2 của mấy bạn ạ,2026-12-21 09:22,neutral,0,academic_affairs
+P0125,Trường mình có xét đầu ra bằng aptis ko ạ,2026-12-21 09:08,neutral,0,academic_affairs
+P0126,Mn có ai có tài liệu đề cương môn kỹ thuật điện công trình ko ạ mình muốn mua,2026-12-21 09:07,neutral,0,buying_selling
+P0127,mình pass chai tẩy trang cocoon 500ml ạ,2026-12-21 08:57,neutral,1,buying_selling
+P0128,"mình nhập đúng mk mail svien, đăng nhập trên đt bth mà sao lap lại để v thế mn",2026-12-21 08:44,neutral,0,academic_affairs
+P0129,Dạ cho e hỏi là sao mà cái multi gì e đăng ký bus sinh viên nó cứ bị lỗi ấy ạ? Có ai làm được chưa chỉ e với ạ!!!!,2026-12-21 08:40,negative,0,academic_affairs
+P0130,"Dạ a/c, bb cho e hỏi với, trưởng khoa kinh tế làm việc ở phòng nào toà nào vậy ạ, e c.ơn nhiều ạ",2026-12-20 23:37,neutral,0,academic_affairs
+P0131,"Mng ơi có ai học phòng A110 hoặc A106 thấy quyển vở như này mà màu vàng ko ạ cho mình xin lại với ạ, cám ơn mng ạ trong đó ghi bài môn tố tụng ạ",2026-12-21 07:37,neutral,0,daily_life
+P0132,Của ní nào lo ra lấy dô,2026-12-21 07:12,neutral,0,daily_life
+P0133,Của b nào bỏ quên phòng A3_305 toà trung tâm lên gặp cô lao công tên [NAME] nhận lại nha,2026-12-21 06:49,neutral,0,daily_life
+P0134,Dạ em chào mng. Cho e hỏi có ai học pickleball Thầy Tống Viết Long hnay có thể cho e xin lịch học kh ạ,2026-12-21 04:31,neutral,0,study
+P0135,hông có tuổi với pháo,2026-12-21 02:21,neutral,0,other
+P0136,1. Dạ ac cho e xin ít review môn không thủ đạo và yoga vs ạ? 2. Nên chọn gv nào để dễ qua môn 2 nôn này ạ?,2026-12-21 01:47,neutral,0,study
+P0137,Dạ cho mình xin đề giải tích 1 chương trình tiếng anh mấy đợt trc với ạ,2026-12-20 23:34,neutral,0,study
+P0138,mn cho mình hỏi đề ktra quá trình thht cô hiền cho ra những dạng nào vậy,2026-12-20 21:54,neutral,0,study
+P0139,Mờ U nhót,2026-12-21 00:02,neutral,0,other
+P0140,Dạ anh chị ơi cho em hỏi thầy Vũ Chí Cường chấm báo cáo cuối kì gắt ko ạ em cảm ơn mn,2026-12-20 23:44,neutral,0,study
+P0141,Mình cần tìm các bn phong cách chicano hoặc cholo của trường mình ạ. Bạn nào có thông tin cho mình xin ạ,2026-12-20 23:14,neutral,0,daily_life
+P0142,Ai làm mất thẻ sv thì liên hệ mình nhe fb hay zalo đều đc Zalo: 0339526909,2026-12-20 15:21,neutral,0,daily_life
+P0143,"dạ em chào mọi người, em muốn hỏi có a/c nào đã chuyển nghành rồi thì bao lâu mình sẽ nhận được thông báo xác nhận chuyển nghành thế ạ. Em có nộp đơn từ ngày 7/12 rồi nhưng chưa thấy thông báo gì cả, không biết có kịp cho học kỳ 2 không ạ. Em cảm ơn",2026-12-20 23:02,neutral,0,academic_affairs
+P0144,Mình pass áo thực tập khoa điện size L chưa mặc lần nào ( 130k ),2026-12-20 22:57,neutral,1,buying_selling
+P0145,"môn thí nghiệm vật lý 1 thì mình nên ôn những phần gì ạ , đi thi cky thì thường có thi thêm phần lý thuyết k ạ",2026-12-20 20:50,neutral,0,study
+P0146,"kì sau e học :triết ,kiến trúc,hóa đại cương,đại số tuyến tính,Thống kê - Xác suất ứng dụng trong xây dựng,Kết cấu công trình,Cơ sở lập trình và ứng dụng AI trong xây dựng học ai cho e xinn ý kiến vs ạ",2026-12-20 21:08,neutral,0,study
+P0147,Cho em hỏi tuần 9 mình có đc nghỉ lễ dương lịch kh ạ 1/1 2/1 3/1 đc nghỉ đúng kh ạ. E cảm ơn,2026-12-20 22:30,neutral,0,academic_affairs
+P0148,"Mọi người ơi, cho em hoi thầy Đỗ Minh Hậu vấn đáp bài tập lớn như nào ạ",2026-12-20 22:28,neutral,0,study
+P0149,ai nhận kèm môn kỹ thuật điện tử có phí,2026-12-20 22:25,neutral,0,buying_selling
+P0150,"cho em hỏi, em muốn dùng phòng họp ở dưới tầng hầm trung tâm thì cần phải làm gì ạ, có thể dùng từ 7h sáng ko ạ",2026-12-20 22:23,neutral,0,academic_affairs
+P0151,"Dạ mng cho em xin review về gv Đỗ Minh Hậu dạy Mạng máy tính căn bản với ạ, dạ điểm qtr với hình thức kiểm tra lấy điểm rồi thi kết thúc hp như thế nào ạ?",2026-08-11 12:28,neutral,0,study
+P0152,"Có ai nhận làm chiếc xe của nhập môn công nghệ kĩ thuật hong, giá cả ib",2026-12-20 22:18,neutral,0,buying_selling
+P0153,mn cho e xin bảng quy đổi điểm av và avdr mới nhất của Trường được ko ạ,2026-12-20 21:54,neutral,0,academic_affairs
+P0154,Dạ kỳ sau gia đình e có vc ạ nên e muốn lm đơn bảo lưu kỳ sau. A/c nào từng lm r cho e hỏi khi nào mình lm đơn đc và nộp ở đâu ạ. Em cảm ơn,2026-12-20 22:06,neutral,0,academic_affairs
+P0155,Cho e hỏi lễ tốt nghiệp ngành điện điện tử thường rơi vào ngày thứ mấy trong lịch tổ chức vậy ạ,2026-12-20 22:03,neutral,0,academic_affairs
+P0156,Mình tìm 1 bạn nữ ở ghép chung 1:1 trọ cách trường 2km Giá tầm 1tr1/1 người ( đã bao gồm điện nước),2026-12-20 21:55,neutral,1,buying_selling
+P0157,"Có bạn nào có máy khoan với đồng hồ ko, cho mình thuê với",2026-12-20 21:44,neutral,0,buying_selling
+P0158,ai từng kiểm tra lập trình python kiểm tra trắc nhiệm của thầy Trần Quang Khải chỉ em là cần học với soạn cái gì với ạ,2026-12-20 21:42,neutral,0,study
+P0159,Có ai học hoá đại cương thầy Đạt bên đại trà ko ạ. Cho e xin file tiếng việt vs ạ . Dạ em cảm ơn,2026-12-20 21:22,neutral,0,study
+P0160,"Hàng còn mới 95%, giá:350k ( có thể thương lượng). Bạn nào có nhu cầu thì nhắn mình. tY.",2026-12-20 21:19,neutral,1,buying_selling
+P0161,"hôm thứ 7 ngày 19/12 em có để quên con chuột k dây logitech ở phòng A4-102 ai thấy em xin lại với ạ, để thông tin cho em liên lạc với",2026-12-20 21:19,neutral,0,daily_life
+P0162,"[ GÓC SHARE CHỖ HỌC MIỄN PHÍ ] Hello cả nhà, nghe nói dạo này tiếng Trung hot nên mình có đi tìm học thử thì tìm được 1 trung tâm dạy HSK1 miễn phí trong 18 buổi, học hết thấy rất okie nên quyết định share cho mọi người, mọi người search fanpage Tiếng Trung Cộng Đồng là ra nha",2026-12-20 20:37,neutral,1,study
+P0163,Mọi người cho e hỏi thi kthp qp 1 2 tính điểm như nào ạ chỉ cần đạt hay điểm thấp sẽ kéo điểm các môn khác xuống ạ,2026-12-20 20:09,neutral,0,academic_affairs
+P0164,Dạ cho em xin tài liệu trắc nghiệm lý thuyêts môn kinh tế học ạ,2026-12-20 20:18,neutral,0,study
+P0165,"Mọi người ơi cho em hỏi lí 2 học khó không ạ , em đang học lí 1 mà thấy khó quá sợ lí 2 không qua môn được. Mn rcm em nên học ai ạ",2026-12-20 20:18,negative,0,study
+P0166,Trường mình có góc nào đẹp để chụp áo dài không ạaa,2026-12-20 19:51,neutral,0,daily_life
+P0167,"Dạ hiện tại em chưa có tạm trú (chủ trọ đã cập nhật, báo đã trả kq nhưng vẫn chưa hiện trên vnied), nên khám sức khoẻ toàn dân ở bv không được, còn ở phường thì k tổ chức khám. Cho em hỏi là giờ nên đi khám ở đâu giá rẻ để nộp cho trường ạ? Em cảm ơn ạ",2026-12-20 19:31,neutral,0,daily_life
+P0168,Trường có thông tin thi AVDR để cho đợt xét TN tháng 3/2027 chưa ạ,2026-12-20 19:21,neutral,0,academic_affairs
+P0169,"Dạ cho em hỏi có ai còn lưu file danh sách hb KKHT chính thức kì 1 năm trước k ạ. Cho em xin với ạ, em cảm ơn",2026-12-20 00:38,neutral,0,academic_affairs
+P0170,"Mng ơi cho em hỏi Mạng máy tính căn bản, bài tập lớn thầy Hậu vấn đáp khó không ạ",2026-12-20 19:03,neutral,0,study
+P0171,dạ cho em hỏi đề G.tích nhiều biến số (toán 3 cũ ) lấy đề ở trên nào đầy đủ ạ em xin cảm ơn ạ.,2026-12-20 17:54,neutral,0,study
+P0172,Em chuyển điểm IELTS thì hiện tại đã đc duyệt tiếng anh 1 2 và đầu ra nhưng mục tiếng anh đầu vào vẫn để em vắng thi ạ. Là như vậy có bị sao không ạ? Em cảm ơn mọi người rất nhiều ạ,2026-12-20 17:44,neutral,0,academic_affairs
+P0173,Mọi người cho em hỏi là thi AVDV kì 1 này em thấy mở 2 đợt thi thì sang kì 2 có mở thêm 2 lần thi nữa k ạ,2026-12-20 10:11,neutral,0,academic_affairs
+P0174,mọi người ơi cho em hỏi học bóng chuyền thầy tống viết long có dễ qua không ạ,2026-12-20 17:20,neutral,0,study
+P0175,"Mình pass TL PLĐC (slide) chưa dùng lần nào ạ, còn rất mới ạ....70",2026-12-20 17:18,neutral,1,buying_selling
+P0176,dạ mình học đstt nên học giảng viên nào ạ,2026-12-20 17:09,neutral,0,study
+P0177,Phản biện dacn 7D 2F là còn thở không mn,2026-12-20 16:33,negative,0,study
+P0178,Cho em hỏi anh chị nào cần pass máy hàn thiếc không ạ,2026-12-20 16:15,neutral,0,buying_selling
+P0179,Lâu có lịch thi quá mn ơi,2026-12-20 16:15,negative,0,academic_affairs
+P0180,"Có ai mua laptop shope chưa mọi người, ổn ko",2026-12-20 15:36,neutral,0,buying_selling
+P0181,"Hi mọi người, mình ngành CNTT chuẩn bị cho Khoá luận Tốt Nghiệp. Có bạn nào cùng ngành có dự định làm KLTN vào kì sau mà chưa có GVHD thì có thể cmt để mình liên hệ kết nối với GVHD nhé. Do thầy có nhờ mình tìm thêm 2,3 nhóm để thầy hướng dẫn cùng, nên nếu các bạn có nhu cầu thì cmt mình hỗ trợ ạ",2026-12-20 15:25,neutral,0,study
+P0182,mng ơi cho mình hỏi là năm nay trường không xét sinh viên xuất sắc/ giỏi của năm học hã mình chưa thấy thông báo gì hếtt,2026-12-19 18:47,neutral,0,academic_affairs
+P0183,Mình mới dọn lap dư ra đc cây 32gb bus 2666 DDR4 giá mong muốn 2trx cấp 2. Ai mua thì cmt mình ib ạ,2026-12-20 14:47,neutral,1,buying_selling
+P0184,"Dạ tình hình là e bị out khỏi hbkkht , e muốn hỏi lần lọc 3,4 sau này có cắt thêm không ạ em muốn tìm thêm đồng đội có cùng cảnh ngộ",2026-12-20 14:21,negative,0,academic_affairs
+P0185,"Mọi người ơi gần trường có sân tập lái xe nào cho thuê không ạ, với kh đăng ký trung tâm của sân đó thì có được vào thuê kh mng",2026-12-20 14:17,neutral,0,buying_selling
+P0186,Mình muốn tìm người cùng về tvts trường THPT Thanh Hoà Bình Phước cũ có ai đi chung không ạ,2026-12-20 14:12,neutral,0,events
+P0187,Bạn [NAME] k26 khoa tiên tiến ơi bạn có ngiu chưa vậy cho tớ xin in4 với,2026-12-20 13:56,neutral,0,daily_life
+P0188,NHÀ MÌNH ĐẶT NHẦM VÉ NÊN MÌNH CẦN PASS LẠI VÉ NGÀY 22/1 ( 15/12 ÂL) SG - HUẾ. GIÁ GỐC 790k MÌNH ĐỂ LẠI 690K GIAO DỊCH TẠI QUẦY để lại cmt mình ib ạ,2026-12-19 20:08,neutral,1,buying_selling
+P0189,dạ cho em hỏi nếu xin điểm I có được xét hbkkht k ạ,2026-12-20 13:34,neutral,0,academic_affairs
+P0190,Mình nhận định danh multigo ạ,2026-12-20 13:26,neutral,1,buying_selling
+P0191,"Tuần sau em ktra qp 1,2 thì đề có khó ko ạ",2026-12-20 13:05,neutral,0,study
+P0192,"Em pass máy tính ạ,eras e372 giá 100k ạ tại vì sài cũng lâu rồi ạ nhưng vẫn oke lắm",2026-12-20 13:04,neutral,1,buying_selling
+P0193,"Em pass máy tính ạ,còn tem mới sài đc 1 năm giá 400k(có thể thương lượng )",2026-12-20 12:51,neutral,1,buying_selling
+P0194,Tóm tắt: 1 bộ phận ý thức nhiều bộ phận thượng đẳng,2026-12-20 12:49,negative,0,daily_life
+P0195,Về đc chưa mấy ní,2026-12-20 12:00,neutral,0,daily_life
+P0196,Sao em không đăng kí phê duyệt bus sinh viên trên multigo được nhỉ . Nhập cccd cứ báo hệ thống bận . Anh chị nào nào được giúp em với ạ,2026-12-20 09:21,negative,0,academic_affairs
+P0197,Dạ a/c nào có dư cảm biến quang pnp có thể điều chỉnh khoảng cách đo thì cmt để em ib với ạ. Em xin cảm ơn,2026-12-20 12:24,neutral,0,buying_selling
+P0198,Tuần sau là tuần cuối của năm rồi: Bạn nào cần học OJT để được hỗ trợ dấu mộc xác nhận thực tập thì ib anh nhé! Start dự án luôn,2026-12-20 12:19,neutral,1,buying_selling
+P0199,Em có áo blouse mới mua do đặt lộn size nên cần pass 100k ạ size xxl,2026-12-20 12:16,neutral,1,buying_selling
+P0200,Achi cho em xin lịch dạy tc1 thầy Tống Viết Long đợt này với ạ,2026-12-20 08:30,neutral,0,study
+P0201,Được tặng 1 vé concert sao nhập ngũ tối nay bạn nào cần pass lại rẻ nhé vé vip 3 ạ,2026-12-20 12:12,neutral,1,buying_selling
+P0202,"cho em hỏi có acj nào làm đồ án xong còn esp32 pass rẻ lại không ạ , em cần để làm mini project ạ",2026-12-20 10:55,neutral,0,buying_selling
+P0203,"Mình cần pass trọ gần trường giá 2tr2, ai cần liên hệ mình ạ",2026-12-20 10:55,neutral,1,buying_selling
+P0204,"Có ai có đề thi môn kĩ thuật điện - điện tử các năm trước không, cho mình xin với ạ",2026-12-20 10:27,neutral,0,study
+P0205,Mọi người ai có ds hbkkht đợt mới cho e xin mới ạ,2026-12-20 10:20,neutral,0,academic_affairs
+P0206,Mình dư 1 vé vip xem concert sao nhập ngũ tối nay 19h30 bạn nào cần mình để lại nhé,2026-12-20 10:05,neutral,0,buying_selling
+P0207,bây giờ lên xem văn nghệ còn được điểm danh hông ạ anh chị,2026-12-20 09:58,neutral,0,events
+P0208,Mọi người cho mình hỏi khi nào thì mới nộp bằng cấp 3 cho trường ạ. Mình đợi mail hay thông báo ở trang onlien vậy ạ. Mình cảm ơn.,2026-12-20 08:20,neutral,0,academic_affairs
+P0209,Mn cho em xin rv trung tâm weset gần trường với ạ,2026-12-19 21:32,neutral,0,study
+P0210,"Trường mình có clb bóng bàn nào k ạ, có ai đánh thì e muốn giao lưu ạ",2026-12-20 04:17,neutral,0,events
+P0211,Đi cổ vũ mặc đồ lịch sự thôi đc k ạ,2026-12-20 02:55,neutral,0,events
+P0212,Mình cần tìm 1 bạn ở ghép chung share tiền phòng Giá phòng 2tr chưa tính điện nước Điện 3k5 Nước 25k/khối Cách trường 2km thôi ạ,2026-12-20 01:58,neutral,1,buying_selling
+P0213,"Em xin chào anh chị và các, em đang không môn ổn đại số tuyến tính và cấu trúc đại anh chị nào giỏi môn này có thể dạy em được hong ạ . em hậu tạ ""một hai li cà phê"" ạ sinh viên khó khăn ạ có thể dạy 1:1 hoặc giải đề để em hiểu là được em cảm ơn anh chị và các bạn",2026-12-20 01:21,negative,0,study
+P0214,"Dạ anh c cho em hỏi ,av1,2 có đky hc chung 1 đợt dc k ạ",2026-12-20 01:13,neutral,0,academic_affairs
+P0215,"Anh chị bạn mình ơi, chuyện là em có nộp điểm Toeic để pass ardr của trường mình, em đã điền và nộp đầy đủ r và nó cũng hiện 1 chữ là ĐANG XỬ LÝ, sau đó tự nhiên nó bay về lại như thế này, không còn hiện j về những thông tin em đã điền và nộp trước đó nữa, thế là đã được chưa ạ. Em cảm ơn ạ",2026-12-20 00:31,negative,0,academic_affairs
+P0216,"anh chị nào cho em xin tips để qua môn ĐSTT-CTĐS đc ko ạ, cố ôn mấy tuần trời rồi mà giờ vẫn nhót quá",2026-12-20 00:25,negative,0,study
+P0217,"mọi người ơi cho em hỏi ạ kì 1 2026/2027 em không học nên không đóng học phí và ebills cũng không hiện học phí thì kì sau đóng có được mở lại đkmh không ạ, cho em xin hỏi về thủ tục lên đóng học phí và lịch bắt đầu đóng hp kì 2 và lịch đkmh với ạ",2026-12-19 23:35,neutral,0,academic_affairs
+P0218,điểm rèn luyện cần bao nhiêu để qua vậy ạ,2026-12-19 23:16,neutral,0,academic_affairs
+P0219,Dạ cho e hỏi là tài khoản ngân hàng trường em bị khoá rồi thì lên bidv của trường để mở hay ra ngân hàng mở vậy ạ.,2026-12-19 17:28,neutral,0,academic_affairs
+P0220,cho em hỏi em còn mấy bài share(3-4 bài) mà không biết  cộng chưa để em kiếm thêm đrl,2026-12-19 17:11,neutral,0,academic_affairs
+P0221,kkht nổ r nổ r ae ơi,2026-12-17 17:09,positive,0,academic_affairs
+P0222,"Buồn quá, 2 kì liên tiếp bị gieo hy vọng rồi vụt tắt, sát nút mới đau Ai nói gì nói chứ buồn thiệt cả nhà",2026-12-19 16:26,negative,0,academic_affairs
+P0223,Dạ cho em hỏi bóng chuyền thầy Vinh phát banh qua lưới được 2 trái là rớt đúng hông ạ,2026-12-16 15:08,neutral,0,study
+P0224,"Mình khoá k21, hiện giờ đang trong thời gian nộp bằng avdr trên trang onl thì cần phải nộp như thế nào ạ, hay chỉ cần nộp bằng toeic kèm theo điểm toeic hay sao v mn",2026-12-19 15:42,neutral,0,academic_affairs
+P0225,Trên youtube có ai dạy môn kĩ thuật điện tử k ạ chứ mình khó hiểu quá,2026-12-19 02:09,negative,0,study
+P0226,Anh chị nào có dư mạch cảm biến Tia UV này cho em xin mua lại với ạ.Anh chị chấm hay để số zalo em chủ động inbox ạ.Em cảm ơn anh chị,2026-12-19 15:22,neutral,0,buying_selling
+P0227,Dạ cho em hỏi Thầy Thanh Nghĩa dạy môn Digital System sẽ cho kiểm tra giữa kì vào tuần mấy vậy ạ.,2026-12-19 15:19,neutral,0,study
+P0228,GÓC TÌM ĐỒ Dạ hôm qua em có bỏ quên sạc laptop ở phòng A2-201 mn sáng nay có ai nhặt được hong cho em xin lại với ạ,2026-12-19 15:19,neutral,0,daily_life
+P0229,"Mấy bạn cho mình hỏi, mua máy trạm thì nên mua ở đâu cho uy tín? (TPHCM)",2026-12-19 15:14,neutral,0,buying_selling
+P0230,"Thể chất, size S, có bóp ống quần, 115k, để tủ lâu ko mặc nên có vết vàng nhẹ ở phía trong cổ, ko nhìn kỹ sẽ ko thấy, có gì tẩy giúp mình ạ",2026-09-13 18:44,neutral,1,buying_selling
+P0231,cho em hỏi khi nào có lịch nộp chứng chỉ av đầu ra nữa ạ,2026-12-19 14:57,neutral,0,academic_affairs
+P0232,"Mình có làm mất điện thoại lúc học thể chất thầy Nguyễn Văn Quận sáng t7 tiết 5 6, ai vô tình nhặt được thì liên hệ mình với ạ. Mình cảm ơn.",2026-12-19 13:17,neutral,0,daily_life
+P0233,"dạ a/c cho em hỏi về qui trình kết nạp đảng viên được không ạ, và để kết nạp thì em cần thoả mãn điều kiện gì ạ. có văn phòng nào tư vấn điều này không anh chị ạ",2026-12-19 12:47,neutral,0,academic_affairs
+P0234,Dạ mọi người có thể chỉ cho em cách làm sạch dữ liệu trên kaggle trong bài cuối kì môn tin học được không ạ. Em tìm hiểu rồi mà vẫn không biết làm như nào ạ. Em cảm ơn mọi người.,2026-12-19 13:22,neutral,0,study
+P0235,"Pass Avengers tối nay 21:00 CGV Vincom Thủ Đức. Ghế đôi J9,10 Zalo: 0824674095",2026-12-19 13:12,neutral,1,buying_selling
+P0236,Mn ơi cho e hỏi tầm bao lâu là sẽ có hb truyền thống ạ,2026-12-19 13:11,neutral,0,academic_affairs
+P0237,"Mọi người ơi, em có đăng ký trực phòng CTSV vào chiều thứ 2 mà em vô viện rồi. Có cách nào để xin phép hủy không ạ",2026-12-19 12:32,negative,0,academic_affairs
+P0238,A/c có đề kts vs thht các năm gần đây cho e xin với ạ,2026-12-19 00:52,neutral,0,study
+P0239,anh chị cho em hỏi em có đky đi lấy đrl nma do một số vđ ngoài ý muốn nên em kh đi được thì có bị sao hong ạ,2026-12-19 11:17,neutral,0,academic_affairs
+P0240,dạ hôm nay vp khoa điện có làm việc ko ạ mn,2026-12-19 10:55,neutral,0,academic_affairs
+P0241,ai có servo ptk 7465 này pass cho mình với,2026-12-19 10:28,neutral,0,buying_selling
+P0242,Cho em hỏi nhận hbkkht thì trường tự ck vào tk ngân hàng sinh viên theo đã cấp hay là mình điền form cung cấp tk của mình ko ạ. Em cảm ơn ạ,2026-12-19 10:08,neutral,0,academic_affairs
+P0243,Mọi người đợt này ai đang học cô Đặng Thị Minh Tuấn cho mình xin lịch cô dạy và vị trí phòng với,2026-12-19 09:53,neutral,0,study
+P0244,Anh/Chị nào có Đề thi môn Vật liệu xây dựng các năm trước không ạ cho em xin.,2026-12-19 09:52,neutral,0,study
+P0245,Dạ mọi người cho em hỏi giá áo đồng phục trường mình bao nhiêu vậy ạ.,2026-12-19 09:50,neutral,0,buying_selling
+P0246,"mọi người có ai vô được trang online không ạ, sao mấy nay e vô không được thế này hụhu",2026-12-19 09:11,negative,0,academic_affairs
+P0247,của bạn nào ra nhận nè,2026-12-18 11:47,neutral,0,daily_life
+P0248,"Bài kiểm tra quá trình môn DSA của thầy Lê Quang Thái dễ không ạ, Anh chị nào từng học cho em chút review ạ",2026-12-17 10:32,neutral,0,study
+P0249,Anh chị cho em hỏi kiểm tra mạng máy tính quá trình thầy Chính kiểm tra trên giấy hay máy ạ,2026-12-19 08:51,neutral,0,study
+P0250,"50k của ai rớt nè, tui để ở ghế đá tầng 3 khu D (gần thang máy) nha",2026-12-19 08:33,neutral,0,daily_life
+P0251,Ai ktr pldc gk của cô hoài rồi thì cho em hỏi đề dễ không ạ,2026-12-19 05:36,neutral,0,study
+P0252,"Ai đăng kí làm giấy chứng nhận sinh viên khổ A5 thì mới có nha CHỨ ĐỪNG CÓ TỚI PHÒNG CTSV RỒI HỎI ""PHẢI ĐKY HẢ"" LÀ T CHAN ĐẤYYY",2026-12-18 20:19,negative,0,academic_affairs
+P0253,Xung quanh trường mình có việc làm part-time hỗ trợ xoay ca không ạ,2026-12-19 02:03,neutral,0,buying_selling
+P0254,"mọi người ơi cho em hỏi cách chấm phản biện của đồ án 2 chuyên ngành cơ điện tử với ạ, em thấy mỗi người 1 đề tài như vậy thì các giảng viên khác k phải gvhd của mình lấy cơ sở gì để hỏi v ạ",2026-12-19 00:54,neutral,0,study
+P0255,Ngày vui nhất lại là ngày mắc sai lầm ngớ ngẩn hazz,2026-12-19 00:40,negative,0,other
+P0256,"Mn cho mình hỏi, mình k22 đang đứng đầu danh sách hb trong đợt này, nma còn 2 đợt rà soát nữa mới chốt, thì như vậy mình đã chắc suất chưa. Lần đầu mình đạt nên mình hơi bỡ ngỡ. Cảm ơn mn",2026-12-18 23:44,neutral,0,academic_affairs
+P0257,"cho mình hỏi mấy bạn đã học xong môn này rồi thì phần C++ có học tới phần class object không ạ , mình cảm ơn nhiều , thanks ad duyệt",2026-12-18 23:33,neutral,0,study
+P0258,Thứ 7 có lớp nào bóng đá thầy TMHung k ạ?,2026-12-18 23:29,neutral,0,study
+P0259,Có chỗ nào ở lê văn việt tập gym mà có bao cát ko mọi cho em xin địa chỉ với ạ,2026-12-18 23:22,neutral,0,daily_life
+P0260,Mọi người ai học bộ môn tự động hóa quá trình nhiệt cho em xin tài liệu với ạ,2026-12-18 22:48,neutral,0,study
+P0261,Dạ cho em hỏi là học bỏng anh chị em ruột của trường mình đã phát chưa ạ,2026-12-18 22:42,neutral,0,academic_affairs
+P0262,ac cho em hỏi là khi nào nộp đơn bảo lưu đc vay ạ,2026-12-18 22:38,neutral,0,academic_affairs
+P0263,ai có file bài hp quốc phòng 1 2 mà có đáp án sẵn không cho em xin với,2026-12-18 21:49,neutral,0,study
+P0264,A4-203 Nữ 1 lốc sting nam 1,2026-12-18 14:29,neutral,0,daily_life
+P0265,"CẦU CỨU AD , CỨU TỤI EM QUA MÔM TMDT VỚI CÁC TRAI XINH, GÁI ĐẸP MÌNH ƠI Ốpla case shop bước vào giai đoạn cuối rồi ạ, ủng hộ Ốpla nào các đại gia ơi",2026-12-18 21:40,neutral,1,buying_selling
+P0266,"Nghe nói D2 có ông già Noel hả anh em, huynh đệ có định 24 25 xuống phát quà cho tui ko",2026-12-18 21:12,neutral,0,events
+P0267,"anh chị nào từng học 1 kì xong bảo lưu thi lại vào ngành khác trong trường mình luôn cho em hỏi các học phần điểm số mấy môn đại cương ,chính trị trùng nhau CTDT thì có được chuyển đổi sang ngành mới không ạ em cảm ơn nhiều",2026-12-18 21:09,neutral,0,academic_affairs
+P0268,Dạ anh/chị cho em hỏi Beehive dưới TNTT mình mở tới mấy giờ vậy ạ? Không biết là khoảng tới 20h đóng chưa ạ?,2026-12-18 21:05,neutral,0,daily_life
+P0269,toi da lam gi sai …,2026-12-18 21:00,negative,0,other
+P0270,"Dạ cho e hỏi khoa điện có LAB nào chuyên bên điện công nghiệp k ạ, e định làm nckk mà cũng ch chốt đề tài, ac cho e xin gvhd cũng đc ạ",2026-12-18 20:53,neutral,0,study
+P0271,"Anh chị cho em hỏi ở các đợt công bố học bỗng của các năm trước, có anh chị nào có tên trong ds nhận lần 1 mà lần 2,3 bị out không ạ",2026-12-18 20:44,neutral,0,academic_affairs
+P0272,E muốn ôn đại số tuyến tính thì nên học ai trên ytb ạ,2026-12-18 11:14,neutral,0,study
+P0273,"Dạ em có thuộc diện miễn hp, em chưa đóng tiền 4 tín qp nhưng mở mục thanh toán hp ra thì nó hiện 0vnd, vậy em có cần đóng không ạ, em sợ bị hủy kq học tập",2026-12-18 20:36,negative,0,academic_affairs
+P0274,Có bạn nào nộp giấy vụn đổi điểm ctxh nhưng chưa được lên điểm trên trang online như mình k ạ huhu cũng lâu lắm r mà nhỉ,2026-12-18 20:27,negative,0,academic_affairs
+P0275,Có ai có tổng hợp tài liệu môn tư tưởng hồ chí minh cho mình xin với ạ,2026-12-18 20:19,neutral,0,study
+P0276,"dạ anh chị cho em hỏi kỳ 2 em học mấy môn này nên chọn giảng viên nào dễ để điểm cao ạ , em cảm ơn ạ",2026-12-18 20:18,neutral,0,study
+P0277,"Chào mọi người, do tháng này có 1 người chuyển đi nên mình lên đây để +1 bạn nam ở ghép. Có thể vào ở từ đầu tháng sau Trọ mình hiện đang còn 2 người, 2 tầng rộng rãi, ngay sát chợ Thủ Đức. Bạn nào có nhu cầu có thể ib cho mình. Xin cảm ơn",2026-12-18 19:51,neutral,1,buying_selling
+P0278,Dạ cho em hỏi khi nào hạn đóng học phí hk1 năm học 26-27 ạ.,2026-12-18 19:20,neutral,0,academic_affairs
+P0279,"Mọi người cho em hỏi với ạ, em chuẩn bị làm đồ án tốt nghiệp có sử dụng plc thì có mượn thầy cô plc được không ạ, nếu có mượn thì phải làm đồ án tại phòng lab hay đuợc đem về làm ạ, em cũng nghe nói là có hỗ trợ chi phí làm đồ án không biết hỗ trợ bao nhiêu ạ, dạ em cảm on",2026-12-18 19:17,neutral,0,study
+P0280,Học kì 2 em học mấy môn này Anh chị cho em xin rcm mấy môn này nên học thầy cô nào dễ với điểm quá trình cao ạ.Em cảm ơn nhìu,2026-12-18 18:40,neutral,0,study
+P0281,"Mọi người cho mình hỏi cái thông báo avdr mới nhất là sử dụng lun à. Mới đầu tuần hỏi là N4 pass avdr, tự nhiên giờ lên N3. Rồi mình nộp bị hủy kq á. Ảo vậy",2026-12-18 18:34,negative,0,academic_affairs
+P0282,"mn ơi môn thể tính điểm như thế nào vậy ạ ? và bnhiu mới qua môn ạ ? em năm nhất , xp hỏi mn ạ",2026-12-18 18:17,neutral,0,academic_affairs
+P0283,"E chào mn, cho e hỏi thể chất 1 e tự tính ra 4,83đ thì hệ thống điểm có được làm tròn lên ko ạ. Nếu ko thì cho e xin những giảng viên tc1 nên học với ạ . E cảm ơn mn",2026-12-18 18:15,neutral,0,academic_affairs
+P0284,"Cho mình hỏi có bạn nào thấy cái áo sweater giống vậy để quên k ạ( cả cs1 và cs2 ) ở bất kì đâu áo khá rộng vừa ng 1m8, màu như ảnh ở sau lưng có 1 dòng logo màu đỏ . Bạn nào thấy thì cmt ở dưới mình tạ ơn ạ ( mất cái áo lày mình chết )",2026-12-18 18:13,neutral,0,daily_life
+P0285,"ai pass esp32 38 chân k ạ, em cần tìm lấy gấp ạ",2026-12-18 17:20,neutral,0,buying_selling
+P0286,Bạn nào học digital system thầy Hải kỳ này cho mình xin tài liệu ôn với bài tập thầy cho với ạ,2026-12-18 18:01,neutral,0,study
+P0287,Dạ cho em hỏi là có ai học xây dựng có tài liệu môn vẽ kỹ thuật - xây dựng không ạ em cảm ơn nhiều ạ,2026-12-17 20:36,neutral,0,study
+P0288,dạ mng cho e hỏi bữa thứ 4 em có học phòng A209 em có để quên 1 tập tài liệu trong đó có tài liệu quan trọng ai thấy thì liên hệ giúp em ạ ! Em cảm ơn nhiều ạ,2026-12-18 17:48,neutral,0,daily_life
+P0289,Thế mấy hb khác thì sao trường ơi,2026-12-18 17:35,negative,0,academic_affairs
+P0290,"Dạ cho em hỏi ielts 5. có quy đổi được aca3,4 không ạ. Em k26 hệ tiếng anh ạ",2026-12-18 16:52,neutral,0,academic_affairs
+P0291,[Góc ngoài lề] Ổ C của em lâu lâu bị tuột vài GB nguyên nhân do đâu ạ? sắp hết dung lượng rồi ;<<,2026-12-18 10:52,negative,0,daily_life
+P0292,"có ai pass áo trường tên cũ k nhỉ , gift shop còn áo trường tên cũ k mng",2026-12-18 17:31,neutral,0,buying_selling
+P0293,Có ai K25 học chế tạo máy kh mình muốn hỏi cái này ạ,2026-12-18 17:22,neutral,0,study
+P0294,"Mình có để quên cái áo khoác màu xám, trước có chữ hope ở phòng V-301 hôm t5 (17/12) ai thấy thì chấm mình sẽ ib ạ, có hậu tạ",2026-12-18 17:11,neutral,0,daily_life
+P0295,Cho e hỏi hiến tóc có được cộng điểm ctxh không ạ,2026-12-18 17:08,neutral,0,academic_affairs
+P0296,Ủa chưa đóng học phí kịp là bị huỷ học phần hả mn vậy mấy môn rớt có huỷ luôn không mọi người rồi có cần thanh toán tiền học kì 1 luôn không,2026-12-18 15:13,negative,0,academic_affairs
+P0297,Mình có một vé xem phim Avengers vào lúc18:30 ngày hôm nay 18/12/2026 tại Galaxy Linh Trung muốn pass lại ạ.Bạn nào có như cầu liên hệ mình sô 0915605197 ( bạn [NAME]) Giá hữu nghị 30k,2026-12-18 16:14,neutral,1,buying_selling
+P0298,cho em hỏi mượn sách thư viện mà làm mất thì phải đền bù hay bằng hình thức nào vậy ạ . Em cảm ơn.,2026-12-18 16:34,neutral,0,daily_life
+P0299,Thực tập điện tử công suất thầy Hoàng Ngọc Văn vấn đáp gì v ạ.,2026-04-06 07:52,neutral,0,study
+P0300,"Tìm người học hộ tiết đầu ngày mai có ktra, giá cả ib. Để lại thông tin dưới bình luận mình sẽ liên hệ.",2026-12-17 23:18,neutral,1,buying_selling
+P0301,A chị cho Em xin chỗ sửa laptop uy tín vs ạ,2026-12-12 22:51,neutral,0,daily_life
+P0302,Nào có lịch cứng z mn,2026-12-22 16:11,neutral,0,academic_affairs
+P0303,"đi xe buýt quét mã là được điểm ctxh ạ mng, cho e hỏi cách thức làm với ạ",2026-12-22 21:55,neutral,0,academic_affairs
+P0304,"Dạ em chào anh chị ạ, em là sinh viên năm 1 ngành TMĐT. Mọi người có thể cho em hỏi là mình đc chọn gv dạy những môn bắt buộc không ạ? Mọi người rcm cho em 1 số gv với môn nào mình nên chọn với ạ. Em cảm ơn gấc nhìu",2026-12-22 21:48,neutral,0,study
+P0305,"Dạ anh, chị đã làm lễ TN cho em tí kinh nghiệm ạ Lễ tổ chức 7h00-11h00, mình nên mời bạn bè, người thân đến khoản thời gian mấy giờ là phù hợp ạ. Em cám ơn .",2026-12-22 23:02,neutral,0,academic_affairs
+P0306,"Danh sách lần mấy thì mới là chốt vậy ac. Em thua bạn top cuối trong danh sách hbkkht 0.01 thì có được trường xem xét cho thêm slot không ạ. Nhìn mà hụt hẫn quá, không biết còn chút hy vọng nào không. Em cảm ơn",2026-12-22 23:53,negative,0,academic_affairs
+P0307,dạ có ai dạy lý 1 ôn cấp tốc từ này tới lúc thi không ạ em cảm ơn,2026-12-22 22:24,neutral,0,study
+P0308,Có bạn nào hk1 thi hóa Đại cương hình thức tn 50 câu chỉ mình mẹo lụi sáo qua môn được không mình biết ơn và cảm ơn nhiều ạ.,2026-12-23 00:03,neutral,0,study
+P0309,Mọi người ơiii cho em xin chổ dạy toiec cấp tốc từ 350đ lên 500đ với ạ em thiếu mỗi bằng toiec để ra trường thôi,2026-12-22 22:20,neutral,0,study
+P0310,học 100 câu bộ môn cung cấp đủ 3đ thi cnxhkh và ktct khong ạ,2026-12-22 18:18,neutral,0,study
+P0311,Dạ ai học lớp cô Giang chiều thứ 3 có mik hỏi cô dặn học bù bữa cuối khi nào v ạ,2026-12-22 23:58,neutral,0,study
+P0312,Dạ ac cho e hỏi là đã định danh thành công thẻ sv trên multigo r là khi đi chỉ cần quẹt thẻ sv là tính lượt đúng kh ạ. Tại e vào hồ sơ xanh thấy lượt đi là 0 nên hơi lo ạ . Em cảm ơn!,2026-12-22 13:14,neutral,0,academic_affairs
+P0313,"Ac nào có tài liệu ôn thi môn vật liệu xây dựng, cấp thoát nước cho em xin với ạ.",2026-12-22 23:55,neutral,0,study
+P0314,Nhận di xe buýt hộ 40 cá tuần,2026-12-22 19:06,neutral,1,buying_selling
+P0315,"Mn ơi, cho mình xin đề cuối kì Toán kinh tế 1 đợt 1 vừa rồi với ạ",2026-12-22 23:52,neutral,0,study
+P0316,"Mn ơi, cho e hỏi môn kế hoạch khởi nghiệp của thầy Phương Nam hình thức bài quá trình và cuối kì như thế nào v ạ!!! Bn nào hc r cho e xin review với",2026-10-30 23:33,neutral,0,study
+P0317,"Ae thằng bạn tui có một thắc mắc, mấy ní nào chưa học bài qp mà sáng thi làm được không mấy ní=))",2026-12-22 16:14,neutral,0,study
+P0318,"Trùm fifai tdh k25 tìm đối gl, phòng B307",2026-12-22 15:16,neutral,0,daily_life
+P0319,Tui sẽ chọn rd dự lễ tốt nghiệp của 1 anh khoa X ai sẽ là người may mắn hôm ấy đây,2026-12-22 16:48,neutral,0,daily_life
+P0320,den hen lai len ~,2026-12-21 11:34,neutral,0,other
+P0321,Cho mình hỏi đi phản biện có được mang sổ tay ghi chủ theo trong lúc thầy cô hỏi không ạ,2026-12-21 11:38,neutral,0,study
+P0322,tìm người yêu tone hồng giới thiệu bản thân zett miền tây 1m77( 18) sở thích chọi gà xe độ,2026-12-21 12:01,neutral,0,daily_life
+P0323,ai có đáp án chuẩn của trường về đề đstt này k ạ,2026-12-22 21:40,neutral,0,study
+P0324,"Có ai đánh cầu lông khum, tạo nhóm đánh mỗi ngày cho zui nè mn",2026-12-01 19:10,positive,0,daily_life
+P0325,"Nay còn hạn nộp bảo hiểm y tế ở trường không vậy mng ơi, mik muốn nộp mà không biết í ạ =((",2026-12-22 23:23,negative,0,academic_affairs
+P0326,3 bạn ute đã bị 1m tôi bắt lẻ ( lo học đi nhé tuần 8 rùi),2026-12-22 11:10,neutral,0,daily_life
+P0327,Ai thi cấp thoát nước chưa ạ cho em xin đề tham khảo vs ạ Em cảm ơn,2026-12-21 13:34,neutral,0,study
+P0328,Anh chị ơi vẽ kỹ thuật - cơ bản nên học thầy Tiến Sĩ hay thầy Thanh Phong ạ,2026-12-22 09:37,neutral,0,study
+P0329,Tết Tây trường mình nghỉ mấy ngày vậy ạ,2026-12-22 20:19,neutral,0,academic_affairs
+P0330,"Tân Châu nô nức người lên, Em đừng qua đó mà quên đường về.",2026-12-20 22:55,neutral,0,other
+P0331,E đang định học vstep để pass tiếng anh trong trường và avđr mn có thể cho em xin chỗ học với ạ,2026-12-08 09:54,neutral,0,study
+P0332,Mình cần pass ít đồ: -Bộ ly -Gấu CellphoneS -Túi cói -Gấu bông -Bình giữ nhiệt -Quạt -Dây đeo Lavie -Dù,2026-12-22 07:49,neutral,1,buying_selling
+P0333,Cho em hỏi có danh sách sv thuộc diện miễn giảm học phí chưa ạ,2026-12-22 19:16,neutral,0,academic_affairs
+P0334,"dạ e đang muốn tìm 1 bạn nữ ở ghép, trọ ở đường đình phong phú chính giữa 2 cơ sở thuận tiện đi lại ạ. Giá tầm 2tr5/2 người tính điện nước thì tầm 1tr350 1 người. Trọ rộng rãi thoải mái có gác. Điện nước giá nhà nước, có bếp tủ lạnh không gian đủ cho 2 người sử dụng ạ, tha thiết tìm 1 bạn nữ ở chung hợp tính, tui có thể nấu ăn ạ",2026-12-22 22:55,neutral,1,buying_selling
+P0335,A c ơi đề kiểm tra GK nhập môn lập trình thầy Quách Đình Hoàng có khó k ạ e sắp ktra mà lo quá,2026-12-22 20:00,negative,0,study
+P0336,"Hi anh chị và các bạn. Có ai hiện đang và đã học thạc sĩ tại trường mình chưa ạ, do em dự kiến sẽ nộp vào năm 2027. Em có nghe là trường mình sẽ hc full ngày thứ7, vậy nên không biết thầy cô trường mình có tạo điều kiện cho mình chuyển lớp hay gì đó như hồi đại học không ạ. Do công ty em làm từ sáng đến trưa thứ7 ạ",2026-11-29 18:07,neutral,0,academic_affairs
+P0337,"Dạ em k26 ngành công nghệ may, em muốn hỏi môn khoa học vật liệu may thì cần ôn những gì ạ. Em cảm ơn",2026-12-21 21:01,neutral,0,study
+P0338,Các anh chị từng học chủ nghĩa xã hội học cho em xin file với web ôn dc hog ạa.em cmon,2026-12-22 15:20,neutral,0,study
+P0339,NGHIÊM TÚC TÌM BẠN NỮ ( để noel này k lạnh) - chỉ cần có mặt TÔI LO ĐƯỢC,2026-12-22 22:09,neutral,0,daily_life
+P0340,Mình có lịch trực phòng ct sinh viên sáng mai 7:30-11:30 do có lịch bận nên không đi được. Có bạn nào cần điểm đi thay mình với được k ạ. Cộng 5đ ctxh,2026-12-22 22:48,neutral,1,academic_affairs
+P0341,Tha thiết Tìm Gấp 1 gia sư dạy môn Kỹ Thuật Robot ạ.,2026-12-22 17:18,neutral,0,buying_selling
+P0342,"Mọi người ơi, cho hỏi thầy Nguyễn Khắc Tín dạy ĐSTT cho thi, kiểm tra quá trình dễ không ạ@@",2026-12-23 13:53,neutral,0,study
+P0343,"em nhận đi xe bus kiếm điểm ctxh dùm ạ, để lại zalo em liên hệ nhe",2026-12-23 14:34,neutral,1,buying_selling
+P0344,Góc khoe bằng TN tạm thời đi ạ mn,2026-12-23 09:26,positive,0,academic_affairs
+P0345,Có bạn nào cần vé xe Tết kh ạ Tui có vé 22/1 PT BX Miền đông mới về An Nhơn Bình Định pass lại giá 480k nha. GDTT tại văn phòng vé Tại lag nên tui đặt dư vé 🥲,2026-12-22 14:32,neutral,1,buying_selling
+P0346,Nay sinh nhật bạn em [STUDENT] sinh viên k26 ngành tự động hóa sinh ngày 23/12 ! trong lớp bạn không có bạn bị cô lập mong mọi người lướt qua để lại lời chúc ạ ! cảm ơn mn,2026-12-23 10:46,neutral,0,daily_life
+P0347,"Làm sao để học đc VBA thành thạo v ạ Mình k hiểu mấy câu lệnh hay cách để viết theo yêu cầu đề ra ln á , vật vã quá rồi , sợ VBA nó còn ảnh hưởng đến kĩ năng sau này đi làm , mà mình dốt quá",2026-12-23 14:38,negative,0,study
+P0348,Em tìm người ôn cơ học công trình ạ Giá cả ib,2026-12-23 14:37,neutral,0,buying_selling
+P0349,K có hb ACE là em mất tết mất trường ơi 😭😭,2026-12-23 14:08,negative,0,academic_affairs
+P0350,"Dạ em thấy đã có thông báo khen thưởng cho các bạn top 1,2,3 của ngành thì khi nào mình có thể liên hệ để nhà trường in giấy khen cho mình ạ (Em tự tính điểm trung bình của năm học được loại Giỏi ạ); và mình có thể liên hệ với ai được ạ",2026-12-23 13:59,neutral,0,academic_affairs
+P0351,Mọi người ơi cho em hỏi hôm tốt nghiệp gia đình em định đi oto đến thì mình có được gửi xe trong trường không ạ? Nếu không được thì cho em hỏi chỗ gửi xe oto gần trường với ạ. Em cảm ơn ạ.,2026-12-23 12:13,neutral,0,daily_life
+P0352,"anh chị khóa trên cs đề thi môn điều khiển lập trình khum ạ huhu, làm sao qua môn này ạ",2026-12-23 14:20,negative,0,study
+P0353,Màn ở ktx d2 2tr7 đi luôn [IMAGE],2026-12-22 09:51,neutral,0,buying_selling
+P0354,Ai có sơ đồ trường Đại học Công nghệ Kỹ thuật TPHCM không? Mọi người ơi ai có sơ đồ trường mình bản mới nhất không cho em xin với ạ. Em đang cần gấp ạ. Em cảm ơn,2026-12-23 14:12,neutral,0,buying_selling
+P0355,Ai học mạch điện cô hoàng cho mình xin mấy btap ôn thi với ạ,2026-12-23 10:43,neutral,0,study
+P0356,Nhận đi xe buýt hộ ạ,2026-12-23 11:20,neutral,1,buying_selling
+P0357,dự định tối nay 1 nửa hcmute mất ngủ,2026-12-23 17:04,neutral,0,other
+P0358,lh: 0343695519 [IMAGE],2026-12-23 17:01,neutral,0,other
+P0359,Công bố 5 lần r mà vẫn chưa phải cuối cùng nữa 💔,2026-12-23 16:53,negative,0,academic_affairs
+P0360,"Mọi người đã làm Lễ TN cho em hỏi khoảng mấy ngày trước Lễ trường sẽ cho mình mượn đồ ạ? (Để dự Lễ, không phải chụp Pre ạ)",2026-12-23 16:52,neutral,0,academic_affairs
+P0361,"Mn cho em hỏi, hình thức thi nhập môn lập trình năm nay thứ thế nào vậy ạ, em xin cảm ơn",2026-12-23 16:50,neutral,0,study
+P0362,cho em hỏi khi nào có tkb hk2 ạ,2026-12-23 16:40,neutral,0,academic_affairs
+P0363,Bạn này đói tới vậy à? [IMAGE],2026-12-23 16:37,negative,0,other
+P0364,Cho em hỏi môn đại số tuyến tính học ai thì sẽ cho điểm quá trình dễ ạ,2026-12-23 16:34,neutral,0,study
+P0365,"🛵 🏍️ Tuyển thi GPLX Luật cũ Hỗ trợ sinh viên đăng ký thi GPLX ✅ Khám tập trung ngày 27/12/2026 ✅ Chi phí trọn gói ✅ Hỗ trợ khám tập trung ✅ Hỗ trợ hướng dẫn tài liệu ôn ✅ Hỗ trợ dợt xe cảm biến … Tư vấn chi tiết zalo Nhi 0708744093 Địa chỉ đăng ký: 41 Đặng Văn Bi, Trường Thọ, Thủ Đức [IMAGE]",2026-12-23 16:33,neutral,1,buying_selling
+P0366,"Có bạn nào tháng tới cần tìm phòng không mình tìm 1 nam ở ghép, 1tr2 1 người khu vực gần đình phong phú",2026-12-23 16:26,neutral,1,buying_selling
+P0367,Thật sự không xoay kịp tiền đóng học phí là 1 tội ác hả trường ơi...,2026-12-23 16:25,negative,0,academic_affairs
+P0368,"Dạ mn có mail của thầy Dương Minh Thiện môn Python hong ạ, cho em xin với ạ",2026-12-23 16:23,neutral,0,study
+P0369,h này còn monster k mng mình lên trg lấy=)),2026-12-23 16:21,neutral,0,daily_life
+P0370,Dạ anh chị học kĩ thuật công nghiệp trường mình thường ra làm theo hướng nào ạ và network với doanh nghiệp của ngành có mạnh không ạ,2026-12-23 16:14,neutral,0,academic_affairs
+P0371,"thôi được rồi, post này để trả lời tất cả các thắc mắc về hoạt động đi xe bus lấy điểm ctxh",2026-12-23 16:06,neutral,0,academic_affairs
+P0372,Mình nhận đi hộ xe bus,2026-12-23 16:05,neutral,1,buying_selling
+P0373,Các bạn k26 oi cho mình hỏi làm sao để coi điểm xét tuyển chính xác của mình á hồiii hè mình có tính trên app nhưng quên ròii,2026-12-23 16:03,neutral,0,academic_affairs
+P0374,Ai làm ra cái này [IMAGE],2026-12-23 16:02,neutral,0,other
+P0375,Mọi người cho mình hỏi canh thi QP 1 2 dễ không ạ,2026-12-23 22:03,neutral,0,study
+P0376,"mọi người chỉ em cách đi xe buýt trên multigo với ạ, lần đầu em đi xe buýt nên ko rành",2026-12-23 07:06,neutral,0,daily_life
+P0377,Tiệm mình cần nv mà chưa có Nv Phục Vụ:2 Nv Pha Chế:1 ĐỦ 18T Lương 35k/h Hỗ trợ xoay ca cho sv Zalo/Sđt 0876877039 ( Trân),2026-12-23 22:04,neutral,1,buying_selling
+P0378,"Bạn đã mùa quà Noel cho người thương chưa??? MÔ HÌNH LẮP RÁP LEGO – CHỈ 30K/MÓN Những mẫu mô hình Noel siêu xinh, đáng yêu, thích hợp để trang trí góc học tập, bàn làm việc hoặc làm quà tặng. Tự tay lắp ráp, vừa giải trí vừa thư giãn. Nhiều mẫu mã dễ thương, phù hợp mọi lứa tuổi. Giá chỉ 30.000đ/món. Ai thích mẫu nào cmt inbox mình nhé! [IMAGE]",2026-12-23 21:59,neutral,1,buying_selling
+P0379,Tìm đồng đội cùng làm đồ án tốt nghiệp ngành cnkt ô tô đại trà. Ae nào chưa có nhóm hoặc thiếu người thì mình xin 1 slot nha,2026-12-23 21:55,neutral,0,study
+P0380,Anh chị nào có số của thầy Trần Phong Vinh cho em xin với ạ,2026-12-23 21:44,neutral,0,study
+P0381,mình pass lại những thứ trong cây xe điều khiển này và tặng free những thứ linh tinh ai có nhu cầu mua ib mình ạ [IMAGE],2026-12-23 21:38,neutral,1,buying_selling
+P0382,Mọi người ơi tết này trường mình có tặng quà tết ko ạ 🙂‍↕️🙂‍↕️🙂‍↕️,2026-12-23 21:45,neutral,0,events
+P0383,Không biết có ai cần không nhỉ [IMAGE],2026-12-23 08:02,neutral,0,other
+P0384,Có bạn nào đang lo sợ vấn đáp tiểu luận môn Tính toán động cơ đốt trong của thầy ĐTT hong ạ !,2026-12-23 22:49,negative,0,study
+P0385,ac cho em hỏi chỉ cần xác thực sv trên muti xong vs thêm lk momo là quét thẻ sv đc tính đúng hong ạ,2026-12-23 22:48,neutral,0,academic_affairs
+P0386,"Dạ anh chị cho em hỏi hk1 năm rồi em học được GDQP1,2 rồi nhưng hk2 em bảo lưu. Vậy có được chứng chỉ GDQP ko ạ. Và h em đang học trường khác muốn đổi điểm qua thì quy trình làm thế nào ạ. Em cảm ơn a!!",2026-12-23 22:46,neutral,0,academic_affairs
+P0387,Mình có để quên áo này ở a3 201. Bạn nào có thấy thì gửi cô lao công giúp mình với [IMAGE],2026-12-23 22:43,neutral,0,daily_life
+P0388,Dạ cho e hỏi nộp bằng Toiec pass TA thì bằng còn hạn trong 2 năm là nộp đc thôi đk ạ Hay phải theo thời gian của trường ạ,2026-12-23 22:36,neutral,0,academic_affairs
+P0389,Đi xe bus như nào để kím điểm ctxh z mn,2026-12-23 22:35,neutral,0,academic_affairs
+P0390,Mn ơi ai có file ds khen thưởng top của ngành kh cho mk xin vs,2026-12-23 22:33,neutral,0,academic_affairs
+P0391,"Mình quét mã QR bằng Shopeepay để đi Metro, mình đã liên kết trên Multigo rồi mà sao không thấy lượt đi trên app vậy mọi người ơi",2026-12-23 22:32,neutral,0,academic_affairs
+P0392,"Mọi người ơi cho mình hỏi khi làm lễ tốt nghiệp mỗi người chỉ được dẫn 1 phụ huynh, thì phụ huynh còn lại có chỗ ngồi đợi không ạ.",2026-12-23 22:29,neutral,0,academic_affairs
+P0393,Cho em xin web ôn cnxh với ạ,2026-12-23 22:26,neutral,0,study
+P0394,Dạ cho em hỏi vô thư viện mình quét mã sinh viên để làm gì vậy ạ? ko quét có sao không ạ,2026-12-23 22:19,neutral,0,daily_life
+P0395,"Tới hiện tại e vẫn chưa đủ học phí để đóng, tuy nhiên e sẽ hoàn thành trong tháng 12 này, kh biết có bị hủy kết quả vs đình chỉ kh ạ",2026-12-23 22:18,negative,0,academic_affairs
+P0396,Dạ em dô ctv đoàn hội mà giờ em lười với hết nhiệt rồi thì có out được khong ạ,2026-12-23 22:11,negative,0,events
+P0397,Anh chị cho em hỏi tầm 20tr quay đầu thì nên mua laptop nào là oke trong tầm đó ạ. Em học tđh và em không chơi game ạ. Có nên mua máy cũ không ạ. Anh chị nào biết rõ cho em xin ít kinh nghiệm với ạ,2026-12-23 22:08,neutral,0,buying_selling
+P0398,ai có đề thi kinh kế học 1 với toán kinh tế 1 năm ngoái không ạ cho em xin ạ,2026-12-23 21:27,neutral,0,study
+P0399,Anh chị ơi cho em hỏi là sau 7g30 vào phòng đọc thì mình được tự bật mấy cái máy lạnh không ạ hay là phải nhờ mấy anh chị trực thư viện ạ,2026-12-23 21:26,neutral,0,daily_life
+P0400,a/c thi TNVL1 rồi cho e hỏi là khi thi thầy cô cho đề với cách làm sẵn r mình làm theo đúng không ạ?,2026-12-23 21:24,neutral,0,study
+P0401,"Anh/chị cho em hỏi tài khoản ngân hàng liên kết với trường có khác gì tài khoản bình thường không ạ? Đợt trước do tài khoản liên kết với trường của e bị khóa nên em nhận hbkkht bằng tài khoản cá nhân (số tài khoản ngân hàng cung cấp cho trường, e không phải cập nhật gì ạ). Thì đợt này ngân hàng cung cấp cho trường lại là số tài khoản đã bị khóa đó ạ. Giờ e cập nhật số tài khoản cá nhân cho phòng ctsv được không hay phải tạo tài khoản mới ở vcb kỳ đồng ạ?",2026-12-23 21:21,neutral,0,academic_affairs
+P0402,"em có 1 vài điều thắc mắc về học tập thì có liên hệ qua trang này được không ạ,không biết trang có các thầy cô ở phòng ban ctsv pdt hay chỉ có những anh chị hỗ trợ đăng bài thôi ạ em cảm ơn [IMAGE]",2026-12-23 21:20,neutral,0,study
+P0403,"Cho mình hỏi chứng chỉ quốc phòng có nhận hộ được không nhỉ , mình muốn nhờ 1 bạn vào ngày mai có hậu tạ ấy",2026-12-23 21:15,neutral,1,academic_affairs
+P0404,"TẾT SẮP TỚI RỒI, CHỐT PLAN TOEIC TRƯỚC KHI ""XÕA"" NHA CẢ NHÀ ƠIIII Dù bạn đang aim 600+, 700+ hay 800+ thì bắt đầu từ bây giờ là đẹp nhất. AGENA đang có deal ghi danh trước Tết siêu êm ví, lại còn giữ sẵn ca học xịn cho ra Tết cứ thế đi học thôi. Nhắn AGENA xí slot và nhận tư vấn lộ trình liền tay nhaaa! [IMAGE]",2026-12-23 21:13,neutral,1,buying_selling
+P0405,Có anh chị nào biết trang web luyện đề trắc nghiệm kinh tế học đại cương hok ạ.,2026-12-23 21:03,neutral,0,study
+P0406,"Anh chị cho em hỏi, anh em k20 kỹ thuật ô tô ko biết có ra trường đc ko mà ko thấy đưa bằng TN cho gia đình coi, em cx sv trường mình, kêu cho mssv em lên trường hỏi cũng ko đưa ra, có cách nào bt ko anh chị.",2026-12-23 20:53,neutral,0,academic_affairs
+P0407,"Mn cho e hỏi Kì 1 này mình có đăng kí môn pháp luật đcuong học onl,mà trong chương trình đạo tạo hk2 có môn đó thì kì 2 có cần học lại k ạ",2026-12-23 20:52,neutral,0,academic_affairs
+P0408,mấy bạn K26 ai có đề VTP-PTVP đợt 1 cho mình xin với ạ,2026-12-23 20:38,neutral,0,study
+P0409,"Ac cho e hỏi học av 1,2 gồm 8 tín thì nó có tính vào 28 tín mình đóng học phí k ạ. E muốn chạy tín chỉ",2026-12-23 20:22,neutral,0,academic_affairs
+P0410,Thấy AI phát triển nhanh v mình học có ý nghĩa gì không ạ,2026-12-23 20:14,negative,0,study
+P0411,cần pass ạ áo spkt 70 màu acrylic enmy 180 [IMAGE],2026-12-23 20:02,neutral,1,buying_selling
+P0412,Mình cần tìm người chụp ảnh sau lễ sáng 9/1. Giá cả tầm 1tr đổ lại ạ.,2026-12-23 19:44,neutral,0,buying_selling
+P0413,Ae kt kỹ thuật phản ứng thầy Tâm lần 2 có thiết bị nối tiếp hay đk tối ưu gì k v,2026-12-23 19:38,neutral,0,study
+P0414,Còn ai nhận lấy điểm ctxh không ạ [IMAGE],2026-12-23 19:10,neutral,1,buying_selling
+P0415,"mấy bạn cho mình hỏi, mình k22 năm vừa rồi tổng là 19 tín và điểm mình khá cao, nma sao bên khen thưởng sinh viên năm học mình lại k có nhỉ. Có ai rành vụ này k giúp mình giải đáp với ạ, cảm ơn mng",2026-12-23 19:34,negative,0,academic_affairs
+P0416,Dạ em chào anh chị các bạn ạ. Cho em hỏi cách phúc khảo bài QP được không ạ. Em ôn bài mà QP HP1 em đc hơn 8đ mà QP HP2 em đc có 2.7 thui ạ. Huhu không biết em sai mã đề hay là tô sai nữa ấy ạ. Mong anh chị trả lời em với ạ,2026-12-23 18:34,negative,0,academic_affairs
+P0417,Anh chị cho em xin chỗ để kiếm điểm rèn luyện ạ,2026-12-23 18:29,neutral,0,academic_affairs
+P0418,Nay ngày 23 rồi có ai còn 500k như ad hong 😞 #TietKiemTien #SinhVien #VanPhong #MemeTaiChinh #VideoNgan [VIDEO],2026-12-23 18:25,negative,0,daily_life
+P0419,"Mng rì viu giảng viên các môn sau giúp mình với ạ, mình cảm ơn [IMAGE]",2026-12-23 18:19,neutral,0,study
+P0420,Học bổng của trường không đủ cái học phí của 1 học kì vs gdqp nx,2026-12-23 18:19,negative,0,academic_affairs
+P0421,Mình nhận đi xe bus hộ ạ [IMAGE],2026-12-23 18:01,neutral,1,buying_selling
+P0422,"Dạ em chào mn, có ace nào biết thông tin mail của phòng đào tạo khoa cơ khí cho em xin với. Em cảm ơn nhiều ạ",2026-12-23 17:53,neutral,0,academic_affairs
+P0423,Có ai muốn pass áo khoa cntt không ạaa,2026-12-23 17:45,neutral,0,buying_selling
+P0424,Bạn nào bị lỗi xác thực thẻ sv đi xe buýt kiểm điểm ctxh có thể ib mình nè. Mình biết cách sửa lỗi rồi,2026-12-23 17:45,neutral,0,academic_affairs
+P0425,Cho mình xin in4 bạn nữ K26 khoa kinh tế đi cùng mình từ trạm nhà sách Nguyễn Văn Cừ tới trường với ạ có nói chuyện nhma tui quên xin in4 bạn đó,2026-12-23 17:43,neutral,0,daily_life
+P0426,Mn ơi cho mình hỏi là bị kỷ luật như này thì HK2 mình tự đăng kí môn đúng không ạ. [IMAGE],2026-12-23 17:25,negative,0,academic_affairs
+P0427,mng ơi cho mình hỏi là khen thưởng năm học là các bạn trong top lớp thì được gì thế ạ,2026-12-23 17:28,neutral,0,academic_affairs
+P0428,"Hong biết bạn nào lấy mất tiêu cái nón màu đen của em ở bãi xe khu A dãy 6,7 hôm nay vậy ạ. Mọi người có thấy cho em xin lại với ạ",2026-12-23 17:23,neutral,0,daily_life
+P0429,Không biết đợt này trường còn học bổng ngoại ngữ ko nhỉ,2026-12-23 15:53,neutral,0,academic_affairs
+P0430,"Dạ em tìm người hỗ trợ làm thí nghiệm lực lorentz và động cơ điện ạ, ai có nhu cầu nhắn em ạ",2026-12-23 15:51,neutral,0,buying_selling
+P0431,"Mn ơi, điểm ACA này có tính vào trong GPA ko ạ ? Tại vì e có dự định học cải thiện môn này ạ [IMAGE]",2026-12-23 15:25,neutral,0,academic_affairs
+P0432,A/c cho em hỏi cách cho điểm qtr của thầy L. Việt Hùng Lý 1 với ạ.,2026-12-23 15:22,neutral,0,study
+P0433,máy lạnh quái vật [IMAGE],2026-12-23 15:19,neutral,0,daily_life
+P0434,Cho em hỏi Hoàng Diệu 2 cơm tấm chỗ nào ngon vậy ạ,2026-12-23 15:15,neutral,0,daily_life
+P0435,Mình tìm 2 bạn nữ bán bánh xuân tình nguyện cho mình vào sáng t4 ở tầng hầm beehive. Giờ bánh ngon quá mình muốn mua thêm trưa t6 ở tòa trung tâm [IMAGE],2026-12-23 15:08,positive,0,buying_selling
+P0436,"Mình muốn pass vé SG- Quy Nhơn, nhà xe Mạnh Hùng ạ, giá vé 800k đã cọc trước 300k, mình pass lại 150k, ngày 24/1, ai có nhu cầu ib mình nha [IMAGE]",2026-12-26 16:36,neutral,1,buying_selling
+P0437,Mn cho mình hỏi là nộp hồ sơ sinh viên thì nộp bằng hồ sơ màu cam ở văn phòng phẩm trường có được không ạ? Vì hôm nay mình lên trường thì thấy ở phòng công tác sinh viên có mấy chồng hồ sơ màu cam,2026-12-26 16:34,neutral,0,academic_affairs
+P0438,"Mình cần tìm người đi hộ xe bus để cộng điểm CTXH ạ, mình có trả phí 50k một tuần ạ, đi bắt đầu từ thứ 2 tuần sau 28/12 đến hết thời hạn kiếm điểm luôn ạ. Ai nhận đi hộ thì để lại sdt mình inbox ZL nhé. Mình cảm  ơn.",2026-12-26 16:31,neutral,1,buying_selling
+P0439,ai đi xe bus để lấy ctxh ko ạ mình đi dùm 10k/ lượt,2026-12-26 14:30,neutral,1,buying_selling
+P0440,Cho e hỏi e được danh hiệu này thì có được thưởng gì k ạ [IMAGE],2026-12-26 17:11,neutral,0,academic_affairs
+P0441,"Sắp tới em có thi KTHP Kinh tế học, giờ muốn kiếm các đề thi năm ngoái hoặc các bài tập tham khảo để ôn thì kiếm đâu ạ?",2026-12-26 17:09,neutral,0,study
+P0442,Phòng nay ở đâu v mng nhìn phòng ko định vị map đc [IMAGE],2026-12-26 17:07,neutral,0,daily_life
+P0443,Dạ anh chị ơi khoa gt và nl có gr kết nối với doanh nghiệp hong ạ em muốn tìm vào ạ,2026-12-26 17:03,neutral,0,academic_affairs
+P0444,"Dạ anh chị cho em hỏi, em xác thực thẻ sinh viên thông qua app multigo, nếu trường xác nhận duyệt qua cho em thì em đăng kí để đi metro như nào ạ, em phải mua vé theo tháng hssv hay chỉ cần mua vé lẻ thôi ạ, em chỉ đi metro thôi không đi xe bus thì thông qua app multigo có được cộng điểm không ạ. Em cảm ơn ạ. [IMAGE]",2026-12-26 16:52,neutral,0,academic_affairs
+P0445,anh chị có ai có đề physic1 năm 2024-nay không ạ cho em xin với ạ em cảm ơn anh chị nhiều,2026-12-26 16:46,neutral,0,study
+P0446,Ai học mạch điện cô Hoàng cho em hỏi tí với ạ,2026-12-26 16:41,neutral,0,study
+P0447,có ai cần người ở ghép nam gần hub ko ạ.,2026-12-26 16:39,neutral,0,buying_selling
+P0448,"Góc nghe nhạc Mn cho e hỏi ở làng có quán nào hát hò acoustic buổi tối chill chill mà giá phải chăng ko ạ, cuối tuần ở nhà chán quá nên mún đổi gió, e cảm ơn mn",2026-12-26 16:24,negative,0,daily_life
+P0449,Cho em hỏi hb xuất sắc toàn diện mỗi khoa chỉ có duy nhất 1 người thôi ạ,2026-12-26 16:22,neutral,0,academic_affairs
+P0450,Mn cho e hỏi bảo hiểm y tế cá nhân của e hạn đến hết 31/12 giờ muốn đăng kí mua bảo hiểm y tế của trường thì làm sao ạ?,2026-12-26 16:22,neutral,0,academic_affairs
+P0451,nhận đi xe buýt hộ 5k/1 lượt cmt tui tự ib,2026-12-26 16:05,neutral,1,buying_selling
+P0452,Ai có đề giải tích nhiều biến đợt rồi cho tui xin với,2026-12-26 15:38,neutral,0,study
+P0453,"(Hỗ trợ dấu mộc xác nhận thực tập sau khoá và hỗ trợ hoàn thiện hồ sơ ứng tuyển sau khoá) MỘT SPRINT CỦA JAVA BACKEND DEVELOPER DIỄN RA NHƯ THẾ NÀO? Nếu trước đây bạn thường nhận đề bài, tự code rồi nộp sản phẩm, cách làm việc theo sprint sẽ mang đến một trải nghiệm khác. Trong Level 3 OJT Java Backend tại R2S Academy, học viên được thực hành vòng lặp: Planning: Nắm mục tiêu và công việc cần thực hiện. Daily: Báo cáo tiến độ, vấn đề đang gặp. Review: Trình bày kết quả và nhận phản hồi. Retrospective: Nhìn lại quá trình để cải thiện cách làm việc. Song song với đó là quá trình phát triển module, sử dụng Git Flow, kiểm thử và code review. Bạn sẽ có cơ hội rèn cả kỹ năng kỹ thuật lẫn khả năng giao tiếp, phối hợp và tiếp nhận phản hồi. Đây là những trải nghiệm hữu ích trước khi bước vào môi trường thực tập. Inbox “JBE09” để tìm hiểu cách tổ chức dự án OJT Java Backend. #R2SAcademy #JavaBackend #AgileScrum #Teamwork [IMAGE]",2026-12-26 15:21,neutral,1,buying_selling
+P0454,Nay tui mới chụp thì có trễ hong mn [IMAGE],2026-12-26 15:13,neutral,0,other
+P0455,Nhận đi bus ạ. 30k/ tuần. Để lại số zalo ở cmt mình tự ib,2026-12-26 15:03,neutral,1,buying_selling
+P0456,Pass mũ new 179k [IMAGE],2026-12-26 14:55,neutral,1,buying_selling
+P0457,"Anh/chị/các bạn từng học môn nhập môn lập trình cho em xin tham khảo tài liệu mà mng mang vào phòng thi dc ko ạ, năm nay cho mang 3 tờ A4 mà em ko biết phải viết thêm gì vào hết ạ, em cảm ơn.",2026-12-26 14:43,neutral,0,study
+P0458,Khi nào mới có lương trợ giảng kì này vậy ạ,2026-12-26 14:40,neutral,0,academic_affairs
+P0459,"Có ai có tài liệu 350 câu của môn cnxhkh ko ạ, cho em xin, trả phí cũng được",2026-12-26 15:05,neutral,0,study
+P0460,Tuyển thi luật cũ ạ Khám 27/12/2026 ạ Zalo [PHONE] Nhi [IMAGE],2026-12-26 14:39,neutral,1,buying_selling
+P0461,Mình nhận đi bus kiếm điểm ctxh hộ ạ zl:[PHONE],2026-12-26 14:28,neutral,1,buying_selling
+P0462,trước cổng E0 bạn nào rớt 50k lại lấy nhé [IMAGE],2026-12-26 14:27,neutral,0,daily_life
+P0463,"Ngoài lề Ai đam mê cờ vua mà chưa có premium, mình muốn tìm vài bạn gom mua premium family ạ [IMAGE]",2026-12-26 14:20,neutral,0,buying_selling
+P0464,Mọi người cho mình hỏi là khám sức khỏe bổ sung tháng 12 này ở bệnh viện đa khoa Thủ Đức thì mình cần lên phòng y tế trường để xác nhận lại không mn?,2026-12-26 14:18,neutral,0,academic_affairs
+P0465,"dạ ac ơi e xin review các môn này vs ạ, e cảm ơn ạ [IMAGE]",2026-12-26 14:16,neutral,0,study
+P0466,Dạ có ai nhận đi xe bus lấy ctxh không ạ. Em còn thiếu 10đ,2026-12-26 14:02,neutral,1,buying_selling
+P0467,"Giá 90k, Moyu Rs3m V5 dual adjust, mới mua 200k nhưng lỡ làm mất miếng góc xanh dương",2026-12-26 13:25,neutral,1,buying_selling
+P0468,Cho mình hỏi là nếu hôm nay không đóng học phí thì sẽ bị hủy kết quả đúng không ạ. [IMAGE],2026-12-26 13:24,neutral,0,academic_affairs
+P0469,Bên CLC TA Chủ nhật ngày mai có thi môn servo không các bạn. Thầy có dặn kiểm tra mà không thấy thầy báo giờ và phòng thi,2026-12-26 13:19,neutral,0,study
+P0470,cho e hỏi tờ chít sit dc sài giấy đôi xé từ vở k ạ,2026-12-26 13:13,neutral,0,study
+P0471,mn ơi cho em hỏi em lên xuống trạm kế nhau v được ko ạ [IMAGE],2026-12-26 13:12,neutral,0,daily_life
+P0472,Ai có cách kiếm 20đrl trong mấy tuần cuối hk1 này hong. Sự kiện onl off gì cũng được ạ,2026-12-26 13:07,neutral,0,events
+P0473,Toán 3 cô Lan kiểm tra quá trình có dễ không ạ anh chị cho em xin ý kiến ạ,2026-12-26 13:05,neutral,0,study
+P0474,"Dạ em khoa cơ khí, em chưa tốt nghiệp nhưng muốn in bảng điểm thì mình lên văn phòng khoa để xin đúng không ạ Mọi người biết giải đáp thắc mắc giúp em ạ. Em xin cảm ơn",2026-12-26 13:03,neutral,0,academic_affairs
+P0475,Mất thẻ sinh viên thì trả sách đc ko ạ và nếu đc thì trả ntn ạ em k26,2026-12-26 13:02,neutral,0,academic_affairs
+P0476,"Mình muốn tìm người chụp ảnh tốt nghiệp ạ, để lại thông tin ở đây mình tự ib nhé, cảm ơn mọi người",2026-12-26 12:58,neutral,0,buying_selling
+P0477,Dạ cho e xin đề thi đo lường và cảm biến các năm vs ạ,2026-12-26 12:55,neutral,0,study
+P0478,Mọi người cho mình hỏi mình hoàn thành chương trình GDQP từ học kỳ 2 năm 2025-2026 nhưng chưa nhận chứng chỉ thì làm sao để xin cấp lại hoặc nhận chứng chỉ ạ. Mình cảm ơn! [IMAGE],2026-12-26 12:54,neutral,0,academic_affairs
+P0479,"Mọi người ơi, ai học học mạch điện cô Hoàng cho mình xin các bài tập cô cho ôn với ạ",2026-12-26 12:51,neutral,0,study
+P0480,Pass new seal bay nhanh 1tr . Thiện chí có fix [IMAGE],2026-12-26 12:50,neutral,1,buying_selling
+P0481,"Dạ anh/chị đã làm lễ tốt nghiệp rồi cho em xin ý kiến với ạ 14h-17h làm lễ, nên mời bạn mấy giờ cho hợp lý ạ Em cảm ơn ạ",2026-12-26 12:48,neutral,0,academic_affairs
+P0482,Gấp ạ chiều môn 2h mà mình bận mất Ai nhận điểm danh hộ có phí thì để sdt e ib ạ.phí thỏa thuận ạ!,2026-12-26 12:48,neutral,1,buying_selling
+P0483,"Có ai nhận đi dùm bus ko ạ, mình còn thiếu 2 lượt tuần này. Ai nhận cho mình xin phí và zl luôn",2026-12-26 12:47,neutral,1,buying_selling
+P0484,"Phần chóp có múi của đĩa vắt cam nhìn rối, nhưng dựng chỉ cần hai lần Loft. Trình tự dựng trong SolidWorks: 1. Vẽ một múi trên vòng tròn Ø200, Circular Sketch Pattern nhân đều 13 múi 2. Loft lần một: nối đường tròn Ø250 với biên dạng 13 múi thành phần đế 3. Loft lần hai: vuốt từ biên dạng múi lên một điểm ở đỉnh 4. Vẽ nửa biên dạng đĩa, Offset Entities tạo chiều dày, rồi Revolve 5. Vẽ rãnh 10 x 170, nhân đều 24 rãnh rồi Extruded Cut Mẹo nhỏ: Loft nhận cả một điểm làm biên dạng. Muốn vuốt nhọn về đỉnh, chỉ cần một sketch có đúng một điểm. Lưu bài lại để dựng thử nhé. 🌐 EN: Model a citrus juicer in SolidWorks: pattern 13 lobes, Loft twice up to a point, Revolve the dish, then cut 24 slots. #hoccokhi #solidworks #baitapsolidworks #thietke3d #cokhi [VIDEO]",2026-12-26 12:40,neutral,0,study
+P0485,"Mấy bài share trên fb lấy đrl mn đc cộng chưa ạ, em chưa thấy gì ạ",2026-12-26 12:38,neutral,0,academic_affairs
+P0486,anh chị giúp em với làm sao để điểm cao lý 1 ạ em học ctta,2026-12-26 12:23,neutral,0,study
+P0487,Cho mình hỏi trường mình còn hỗ trợ thuê đồ tốt nghiệp không ha. Mình muốn chụp pre graduation á,2026-12-26 12:23,neutral,0,academic_affairs
+P0488,Dạ mọi người ơi cho e hỏi phòng 407 này là phòng tự học hay cho gv vậy ạ ? Em thấy phòng này cửa mở mà không biết có được sử dụng không. Em cảm ơn mn [IMAGE],2026-12-26 12:21,neutral,0,daily_life
+P0489,Bạn Đức học lớp bóng rổ 03 thầy Quận cmt post này nhận lại đth nha [IMAGE],2026-12-26 12:07,neutral,0,daily_life
+P0490,a/c các bạn có ai học đại số tuyến tính thầy điệp ko ạ và thầy tính điểm quá trình như nào ạ,2026-12-26 12:04,neutral,0,study
+P0491,"Quay tròn mà ra chuyển động thẳng, không cần thanh truyền! Xem cấu tạo và nguyên lý cơ cấu tay quay culit 👇 #hoccokhi #cokhi #cocaucokhi #mechanical #kythuat #solidworks #engineering #xuhuong #tayquay #scotchyoke [VIDEO]",2026-12-26 11:58,neutral,0,study
+P0492,"Hôm nay ngày 26/12/2026 tầm 10g sánggg tui có tới phòng A3-201 mượn 1 máy tính casio 580 của bạn nữ ( hình như bạn học môn đại cương, môn vật lí thì phải). Hữu duyên bạn có đọc được bài này chấm 1cái tui liên hệ trả lại nhe [IMAGE]",2026-12-26 11:38,neutral,0,daily_life
+P0493,"Lớp TOEIC 4 Kỹ Năng tại ARES vẫn đông như mọi hôm Cứ tầm chiều muộn là phòng học lại chật kín sinh viên. Bạn đến trước đọc lại bài cũ, người đến sau vội vàng chuẩn bị trang vở cẩn thận. Những buổi học bình dị ấy trôi qua mỗi ngày, giúp các bạn tiến gần hơn tới mục tiêu TOEIC ra trường. Dù mỗi người một hoàn cảnh, nhưng khi ngồi chung một lớp lại tạo nên động lực lớn cho nhau. Chẳng ai muốn bỏ cuộc khi nhìn thấy bạn bên cạnh đang cố gắng từng ngày. ARES đồng hành cùng bạn với: Lộ trình “xây gốc và luyện kỹ năng” sát đề thi thực tế từ cơ bản đến nâng cao Giảng viên nhiều kinh nghiệm giúp nắm vững phương pháp giải đề, phân tích câu nhanh Cam kết hoàn toàn đầu ra đến khi đạt được mục tiêu Nhắn cho ARES để học trải nghiệm thử ngay nhé! -------------------------- Hệ thống các cơ sở ARES: • Chi nhánh 1: Số 3 Đường Trần Cao Vân, Tăng Nhơn Phú, TP. Hồ Chí Minh • Chi nhánh 2: Đường N1, Khu Dân cư Đức Huy, Đông Hòa, TP. Hồ Chí Minh (Cơ sở Làng Đại Học - cách KTX Khu B 1,5km) [IMAGE]",2026-12-26 11:29,neutral,1,buying_selling
+P0494,có ai pass balo trường new k ạ,2026-12-26 11:24,neutral,0,buying_selling
+P0495,Tiền trợ giảng có chưa ạ? Sao em thấy lâu quá,2026-12-26 11:18,neutral,0,academic_affairs
+P0496,"Ac hay b nào có 20 câu lý thuyết Lý 1 của cô Chi kh ạ ,tha thiết cầu xin 3₫ qua môn",2026-12-26 10:43,neutral,0,study
+P0497,Lịch thi 26/12/2026 Lịch khám tập trung 27/12/2026 Zalo [PHONE] [IMAGE],2026-12-26 10:38,neutral,1,buying_selling
+P0498,Thi kthp môn dung sai kỹ thuật đo đc mang 1 tờ A4 chép tay ko ạ ?,2026-12-26 10:36,neutral,0,study
+P0499,"TỪ NỖI SỢ PHẦN NGHE - ĐỌC ĐẾN CỘT MỐC 710 TOEIC CÙNG ARES Vượt qua nỗi sợ phần Nghe hay trôi từ khóa và phần Đọc dễ quên, Kiều Uyên đã bứt phá ngoạn mục để chạm mốc 710 TOEIC. Thành quả này có được nhờ sự kiên trì luyện tập từng ngày cùng sự đồng hành sát sao của đội ngũ giảng viên tại trung tâm ARES. Cảm ơn Quyên đã tiếp thêm tự tin để mình hoàn thành mục tiêu học tập quan trọng này! Hãy nhắn tin ngay cho trung tâm ARES để nhận lộ trình ôn luyện TOEIC chuẩn xác và phù hợp nhất với bạn nhé! Nhắn ARES để được tư vấn lộ trình phù hợp nhé! —--------------------------------- Hệ thống các cơ sở ARES English: • Chi nhánh 1: Số 3 Đường Trần Cao Vân, Tăng Nhơn Phú, TP. Hồ Chí Minh • Chi nhánh 2: Đường N1, Khu Dân cư Đức Huy, Đông Hòa, TP. Hồ Chí Minh (Cơ sở Làng Đại Học - cách KTX Khu B 1,5km) [IMAGE]",2026-12-26 10:36,neutral,1,buying_selling
+P0500,Dạ cho em xin rieview nên chon gv nào ạ! Em cảm ơn ạ ! [IMAGE],2026-12-26 10:28,neutral,0,study
+P0501,mn ơi cho e hỏi cách tìm kiếm ngân hàng câu hỏi trên các web trường với ạ e biết trường mình có mà không biết nó kiếm như nào huhu,2026-12-26 10:13,neutral,0,study
+P0502,mấy anh này chơi game gì nhìn căng vậy [VIDEO],2026-12-26 09:39,neutral,0,daily_life
+P0503,Thứ 6 khoảng 11h30 mình có để quên kính ở phòng A209. Các bạn học phòng đấy có thấy cho mình xin lại ạ. Mình cảm ơn,2026-12-26 09:38,neutral,0,daily_life
+P0504,"Dạ anh chị cho e hỏi làm sao để mình xuất bảng điểm GPA tích lũy của mình ạ, em tìm mãi ko thấy ạ. Em cảm ơn nhiều lắm ạ",2026-12-26 09:32,neutral,0,academic_affairs
+P0505,Bạn nào thi hóa đợt 1 cho mình xin đề với ạ.,2026-12-26 09:30,neutral,0,study
+P0506,gần trường có chỗ nào sửa đồ điện không mng nhỉ. Máy sấy của mình nó cứ chập chờn lúc chạy lúc không á. Cảm ơn mng,2026-12-26 09:28,neutral,0,daily_life
+P0507,Có ai xin mở lớp Hoá Đại Cương cho HK2 ko ạ,2026-12-26 09:21,neutral,0,academic_affairs
+P0508,Phần hỏi đáp trong bài báo cáo KTS thầy Duy hỏi và chấm khó ko anh chị,2026-12-26 09:17,neutral,0,study
+P0509,Ai có đánh giải này không ạ. Em bên bách khoa muốn tham gia có ai cặp với em không ạ. Em nam cần ghép nam hoặc nữ [IMAGE],2026-12-26 09:02,neutral,0,events
+P0510,Mn cho em hỏi môn cơ lưu chất ôn kỹ phần nào trên 3 v ạ và kiểm full tự luận à mn,2026-12-26 08:59,neutral,0,study
+P0511,Dạ em có việc ai Ai nhận điểm danh hộ có phí thì để sdt e ib ạ.phí thỏa thuận ạ!,2026-12-26 08:58,neutral,1,buying_selling
+P0512,"Dạ mọi người cho em hỏi là lễ tốt nghiệp vào buổi chiều thì mấy giờ là được ra ạ, tại em có mời gia đình và anh chị đến chụp hình lưu niệm nhưng sợ ra trễ quá không chụp kịp, buổi của em có những khoa dưới đây ạ. Em cảm ơn mọi người. [IMAGE]",2026-12-26 08:56,neutral,0,academic_affairs
+P0513,"Mình xin tài liệu ôn cnxh với ktct năm nay ạ, hoặc nếu bán thì giá mềm chút ạ",2026-12-26 17:30,neutral,0,study
+P0514,Mấy A học Ngành Chế tạo máy thường ra làm công việc gì vậy ạ,2026-12-26 17:22,neutral,0,academic_affairs
+P0515,Có ai xin mở lớp Toán 1 cho HK2 ko ạ,2026-12-26 08:40,neutral,0,academic_affairs
+P0516,Anh/chị cho em hỏi. Tuần mình đăng ký môn thì trước đó em vẫn sẽ có lịch cứng đúng không ạ? Vậy nếu mà em muốn đăng ký giảng viên A dạy thay vì giảng viên B thì em phải làm như nào ạ? Có bị mất tiền thêm không ạ? Em năm nhất mong anh/chị giải đáp ạ.,2026-12-26 08:37,neutral,0,academic_affairs
+P0517,Kỳ sau có mở lớp Đại số tuyến tính với Toán 1 để trả nợ ko mn,2026-12-26 08:36,neutral,0,academic_affairs
+P0518,Xin chào mn ạ . Em là sinh viên đại học ngân hàng em thấy giải này ý nghĩa nên muốn tham gia nhưng mà e chưa có bạn đánh cùng ở nội dung nam nữ . Tha thiết tìm 1 bạn nam đánh khoẻ để có thể bao mình ạ . Mình không đặt nặng vấn đề thắng thua vì chương trình này cũng là giải tình nguyện ạ. Em cảm ơn ạ [IMAGE],2026-12-26 08:08,neutral,0,events
+P0519,Cho mình hỏi thầy Đỗ Thành Trung tính điểm quá trình như nào ạ,2026-12-26 02:57,neutral,0,study
+P0520,Học kì 2 em có các môn này thì nên học thầy cô nào dễ cho điểm quá trình cao vậy ạ. Mong các anh chị chỉ giáo [IMAGE],2026-12-26 02:38,neutral,0,study
+P0521,Anh c cho e hỏi học đại số tuyến tính trên youtube nên coi kênh nào sát với giáo trình trên trường ạ.,2026-12-26 02:30,neutral,0,study
+P0522,Mn cho e hỏi làm sao tìm đc ngiu z ạ Kiểu 2 người xa lạ sao tìm đc nhau mà nch r quen nhau,2026-12-26 01:28,neutral,0,daily_life
+P0523,"Dạ, năm nhất em có 1 số vấn đề dẫn đến học hành ngu nên bị thử thách học tập. Trộn vía bây giờ ok hơn rồi, nhưng mà em vẫn muốn hỏi nếu lỡ rớt 1 môn trong học kì này, thì học kì sau em có bị gì không ạ. Kiểu như không cho học nữa hoặc bị khoá tkb, em nghe mng nói vậy mà em khbiet ạ. Đợt 1 em trộm víaaaaa không rớt môn nào, nma đợt 2 học toàn môn khó nên em cũng rén, em hong biết nên hỏi mng đừng chửi em ạ",2026-12-26 01:18,negative,0,academic_affairs
+P0524,"hiện tại em đang cần 1 cái dây nối điện 1 ổ, hoặc nhiều ổ cũng được do em có cái kê bàn có tích hợp ổ điện sẵn rồi mà dây không đủ dài nên là mấy anh chị có thì pass em với ạ, hoặc chỉ em nên mua ở đâu với ạ em cảm ơn",2026-12-26 01:15,neutral,0,buying_selling
+P0525,A/c cho e hỏi k23 khi nào bắt đầu xét TN ạ? Tại e định đổi avdr đợt 2( cuối tháng 3) hk2 này có kịp hog ạ?,2026-12-26 00:45,neutral,0,academic_affairs
+P0526,Dạ a/c cho e xin ít lời khuyên ạ: htai e thấy đợt 1 kì 2 học 6 môn thì e phân vân có nên rút môn chuỗi và pt vi phân hay k tại e sợ học k nổi lại k qua môn mà rút lại dồn qua các kì sau lại trễ quá ạ. Và mấy môn này học nên đki học thầy cô nào và lưu ý gì ạ. E xin cảm ơn. [IMAGE],2026-12-26 00:44,neutral,0,academic_affairs
+P0527,Tk nào sv hồi chiều múc cái nón của t dm có cái nón để đi học à mấy cha bộ đói lắm hả tr,2026-12-26 00:17,negative,0,daily_life
+P0528,"Cần tìm băng tải mini ạ, anh chị nào có pass lại cho em với",2026-12-26 00:12,neutral,0,buying_selling
+P0529,Cho em hỏi đi cỗ vũ trg mình có đc cộng đrl k ạ [IMAGE],2026-12-26 00:10,neutral,0,academic_affairs
+P0530,Đăng ký link tham gia đi xtn mà k đi phỏng vấn với k đi xuân thì có bị trừ điểm ctxh k anh chị,2026-12-26 00:05,neutral,0,academic_affairs
+P0531,Thích anh Bảo khoa cơ khí quá ạ,2026-12-25 23:55,positive,0,daily_life
+P0532,Môn C/C++ THẦY MẠNH HÙNG CÓ DỄ ĐIỂM QUÁ TRÌNH KHÔNG Ạ,2026-12-25 23:53,neutral,0,study
+P0533,"môn nào ko có tính toán hay dễ học v mn năm 2 hk2 em thấy có 16 tín định đki thêm môn a/chi tư vấn giúp em vs ạ, em cảm ơn. [IMAGE]",2026-12-25 23:46,neutral,0,study
+P0534,Dạ cho em hỏi có anh/chị nào muốn pass cặp trường năm ngoái không ạ,2026-12-25 23:23,neutral,0,buying_selling
+P0535,Mai em thi kthp tnvl cô Lê Thị Thu Hà rồi anh chị có lời khuyên gì ko ạ.,2026-12-25 23:19,neutral,0,study
+P0536,Mng cho mình hỏi là k24 hệ đại trà bằng toeic 2 kỹ năng có pass được avdr nữa không ạ?,2026-12-25 23:15,neutral,0,academic_affairs
+P0537,Bạn nào nhận đi xe bus hộ trong tuần này k ạ (T7 và CN). Mình còn thíu 4 lượt đi. Ai nhận để lại zalo ạ,2026-12-25 23:05,neutral,1,buying_selling
+P0538,Ủa trường mình có cho nghỉ ngày 31/12 với 1/1 ko z mn (trường cho nghỉ chứ ko phải mình tự giác nghỉ nha),2026-12-25 23:04,neutral,0,academic_affairs
+P0539,"Trường mình có mở lớp học hè không ạ, em rớt môn em muốn đky học cải thiện trong hè ạ",2026-12-25 23:00,neutral,0,academic_affairs
+P0540,Gái HUB cần tìm trai UTE yc : cao trên 1m75 kkk,2026-12-26 13:49,neutral,0,daily_life
+P0541,Tuần sau chi được nghỉ t6 thôi hay đc nghỉ cả t7 nữa ạ,2026-12-26 13:33,neutral,0,academic_affairs
+P0542,Kì này em học 11 tín mà rớt 1 môn 3 tín thì ngoài học lại ra thì có bị thử thách học tập không ạ? [IMAGE],2026-12-25 22:55,neutral,0,academic_affairs
+P0543,Mn cho em hỏi 3 điểm lý đổ lên là làm chắc phần nào v mn để em ôn kỹ vs ạ và 5 điểm thì phần nào v để em chia ra ôn,2026-12-25 22:55,neutral,0,study
+P0544,vật liệu xây dựng với cấp thoát nước thì học gì để được 5 điểm trong 2 tuần cuối ạ,2026-12-25 22:30,neutral,0,study
+P0545,mình có pass EDRA EK375WA fullbox nguyên seal bảo hành 24th giá 450k gdtt tại trường hoặc ktx D2 [IMAGE],2026-12-25 22:28,neutral,1,buying_selling
+P0546,"Mình có củ sạc belkin 25w còn mới chưa xé seal bên trên xé ra là mới tinh, mình pass 180k nha.Mình ở Linh Trung Thủ Đức ạ [IMAGE]",2026-12-25 22:28,neutral,1,buying_selling
+P0547,mình pass cuống này 35k ai có nhu cầu . để mình ib ạ [IMAGE],2026-12-25 22:26,neutral,1,buying_selling
+P0548,Ai nhận job điểm danh kh có phí lên ngồi chơi rồi về,2026-12-25 22:21,neutral,1,buying_selling
+P0549,em ôn toeic thấy không nổi định chuyển sang vstep thì có chỗ nào dạy uy tín ko ạ e k24,2026-12-25 22:19,neutral,0,study
+P0550,"Dạ mng cho em hỏi cái hb xuất sắc toàn diện là s v ạ, em chưa hiểu lắm. Là 1 khóa 1 bạn hay 1 ngành các khóa xét 1 bạn ạ",2026-12-25 22:18,neutral,0,academic_affairs
+P0551,"Cho em hỏi bây giờ em có thể làm thủ tục bảo lưu chưa, hay phải thi kthp xong ạ",2026-12-25 22:11,neutral,0,academic_affairs
+P0552,Kinh tế học dễ được thi kthp dễ được 9-9r kh ạ tại vì em aim được 9+ môn kth ạ ( nếu ai có đề năm trước hay đề được 1 thì cho e xin với ạ e cảm ơn mọi người ạ),2026-12-25 22:10,neutral,0,study
+P0553,Điểm kiểm tra môn C thầy Huỳnh Thế Thiện thấp quá có cách nào cứu nữa ko ạ.....,2026-12-25 22:03,negative,0,study
+P0554,"Cho mình hỏi có ai nhận in3d khung robot k ạ, có màu hồng càng tốt Cmt để mình ib nha",2026-12-25 22:02,neutral,0,buying_selling
+P0555,"Noel mình ko có ai đi chơi cùng mình rất buồn, giờ mình tìm ny để tết đi chơi cùng. Ai thích thì ib mình nhé !!! [IMAGE]",2026-12-25 22:00,negative,0,daily_life
+P0556,"27/12 hạn cuối nộp hồ sơ thi bằng lái xe Đây là Khóa Cuối Cùng của Luật Cũ. Đăng ký lẹ đi cả nhà.. Bạn nào chưa có bằng lái thì nhanh tay đăng ký thi luật cũ nha inbox để được hướng dẫn Luật Cũ Lý thuyết : 25 câu Thực hành : vòng số 8 Luật Mới Lý thuyết : 40 câu Thực hành : vòng số 8 + sa hình số 2 Bây giờ thi có 25 câu. Qua năm 2027 luật mới thi 40 câu. Cuối tháng này có khóa Thi Bằng Lái Xe Máy và Xe Oto. Các hạng A1, A, B, C1, Học và Thi tại TPHCM luôn nhé. Ib trực tiếp cho e nhé. E nhận hồ sơ. Trân trọng thông báo! Cô Thúy [PHONE] _____________________ TRUNG TÂM SÁT HẠCH LÁI XE SÂN THI ĐẶNG VĂN BI THỦ ĐỨC VP: Số 2 Đường 17, P. Phước Bình , TpHCM (Đối diện trường Cao đẳng kinh tế đối ngoại ) 23 đường 9 Đặng Văn Bi-P. Thủ Đức-TpHCM [IMAGE]",2026-12-25 21:58,neutral,1,buying_selling
+P0557,Anh chị cho em hỏi môn toán 3(mooc) cô Lý kiểm tra giữa kì có khó không ạ,2026-12-25 21:58,neutral,0,study
+P0558,ai mua hong tui pass 125k nhaa [IMAGE],2026-12-25 21:56,neutral,1,buying_selling
+P0559,mọi người ơi em bị mất đồ thì hỏi cô lao công nào ạ,2026-12-25 21:43,neutral,0,daily_life
+P0560,Noel của Ute [IMAGE],2026-12-25 21:41,neutral,0,events
+P0561,Cho em hỏi em muốn bảo lưu thì cần phải làm những thủ tục gì và cần những giấy tờ gì ạ,2026-12-25 21:38,neutral,0,academic_affairs
+P0562,"Nãy ở trong sân đá banh mình kiếm đt bị mất, mình có nhận lộn đt của 1 bạn vì nó giống đt của mình . Mình có hơi mất bình tĩnh vì tưởng nó là đt của mình, nếu bạn đọc đc bài viết thì mình xin lỗi bạn nhiều ạ , mong bạn bỏ qua cho mình",2026-12-25 21:30,neutral,0,daily_life
+P0563,"Tìm bạn nào đi xe bus hộ mình tuần này, còn thíu 4 lượt đi ạ. Phí 20k, trong T7 và CN. Ai đi đc để lại zalo mình tự ib ạ. Quét bằng Multigo ạ.",2026-12-25 21:29,neutral,1,buying_selling
+P0564,Cho mình hỏi có mượn được luận văn cũ được không ạ. Em cảm ơn !!!,2026-12-25 21:03,neutral,0,study
+P0565,"em k26 còn thắc mắc về chuyện đăng kí học phần mong đc mọi người giải đáp ạ. - Mỗi kỳ là trường sẽ đăng kí sẵn cho mình các môn trong học phần bắt buộc phải ko ạ? - Muốn đổi môn, đổi giáo viên, hay hủy học phần chỉ đc trong đợt 1 hay sao ạ?",2026-12-25 21:02,neutral,0,academic_affairs
+P0566,Mng cho em hỏi bữa em đki đi openday 2027 thì làm sao để biết mình trong danh sách được đi ạ? Em cảm ơn,2026-12-25 21:02,neutral,0,events
+P0567,"Cho em hỏi học cơ khí chế tạo máy thì laptop cần card mạnh hay chip mạnh hơn , và chất lượng hiển thị có quan trọng lắm ko ạ",2026-12-25 21:01,neutral,0,buying_selling
+P0568,Mình cần pass các loại đèn resin này ạ Ảnh 1 trái 300k phải 200k Ảnh 2 trái 150k phải 100k(bị hư led) [IMAGE],2026-12-25 20:59,neutral,1,buying_selling
+P0569,"Dạ cho em hỏi là khi tốt nghiệp trường mình có bảng vinh danh như này ko ạ Ai biết giải đáp giúp em với , em xin cảm ơn [IMAGE]",2026-12-25 20:56,neutral,0,academic_affairs
+P0570,"TĂNG TỐC TOEIC – ĐÓN GIÁNG SINH RỘN RÀNG Mùa lễ Noel đang đến, nhưng mục tiêu TOEIC của bạn thì vẫn còn dang dở? Đừng lo, Ares English sẽ giúp bạn “lên điểm” nhẹ nhàng chỉ từ 89K/giờ Bạn có đang gặp những vấn đề: Không biết bắt đầu từ đâu khi mới học TOEIC Kiến thức nền tảng còn yếu, học mãi không vào Học nhiều nguồn khác nhau nhưng điểm số không cải thiện Chinh phục TOEIC cùng Ares với: Lộ trình học tinh gọn, dễ hiểu dành cho học viên mất gốc Bài giảng bám sát cấu trúc đề thi, luyện đúng trọng tâm Bộ đề luyện thi đề thật, giúp tăng tốc phản xạ & chiến thuật làm bài Thầy cô giảng dạy nhiệt tình, theo sát từng học viên Giáng Sinh này, hãy để chứng chỉ TOEIC trở thành món quà tự thưởng xứng đáng cho bản thân Chỉ từ 89K/giờ - Ưu đãi dịp lễ Noel dành riêng cho học viên mới Inbox ngay để được tư vấn khóa học phù hợp nhé —-------------------------------------------- Trung Tâm Anh Ngữ ARES English Số 3 Trần Cao Vân, Hiệp Phú, Thủ Đức. [PHONE] [IMAGE]",2026-12-25 20:46,neutral,1,buying_selling
+P0571,"CUỐI NĂM CHỐT SỔ, HỌC VIÊN AGENA CHỐT TOÀN ĐIỂM KHỦNG! Thành tích cuối năm của học viên AGENA cứ gọi là nối đuôi nhau lên sóng! Bạn cán mốc 700+, bạn chạm 800+, bạn còn vượt aim ngoạn mục. Còn bạn, đã có mục tiêu TOEIC cho năm mới chưa? AGENA đang có ưu đãi ghi danh trước Tết cực xịn, tranh thủ chốt slot đẹp để năm mới cùng nhau vượt aim thôiii! [IMAGE]",2026-12-25 20:41,neutral,1,buying_selling
+P0572,Tha thiết a/c hoặc bạn nào có file để ôn pldc cho mình ôn với ạ,2026-12-25 20:41,neutral,0,study
+P0573,"mấy bạn ơi cho mình hỏi là mình khoá k21 mà qua thời gian xét tốt nghiệp rồi, có cách nào để xét tốt nghiệp để lấy bằng được không, bằng tạm thời cũng được, ai biết thì chỉ giúp mình với",2026-12-25 20:39,neutral,0,academic_affairs
+P0574,"Mọi người ơi cho mình hỏi Kinh tế học thi KTHP có khó không ạ, vi mô với vĩ mô cái nào khó hơn vậy mn.",2026-12-25 20:35,neutral,0,study
+P0575,Dạ mn ai có đề kthp môn quản trị học căn bản của cô Hiền không ạ,2026-12-25 20:28,neutral,0,study
+P0576,"Dạ cho em hỏi làm lễ buổi sáng thì tầm mấy giờ mời bạn bè, gđ đến chụp ảnh là đẹp vậy ạ? Em thấy thông báo 11h tan lễ nhưng thường có được ra sớm hơn ko ạ?",2026-12-25 20:23,neutral,0,academic_affairs
+P0577,"Dạ cho em hỏi làm lễ buổi sáng thì tầm mấy giờ mời bạn bè, gđ đến chụp ảnh là đẹp vậy ạ? Em thấy thông báo 11h tan lễ nhưng thường có được ra sớm hơn ko ạ?",2026-12-25 20:23,neutral,0,academic_affairs
+P0578,Có ai nhận mail xác nhận hbkkht lần 3 ch ạ,2026-12-25 20:21,neutral,0,academic_affairs
+P0579,"Mình cần in file PDF để ủi mạch gấp có bạn nào ở Gần Sư phạm Kỹ thuật TP HCM in bây giờ liền được không ib mình với, mình cảm ơn",2026-12-25 20:14,neutral,0,buying_selling
+P0580,"Dạ mn ơi cho e hỏi kt quá trình toán 3 cô Trần Hương Lan, ra đề như thế nào vậy ạ, khó ko ạ?",2026-12-25 20:13,neutral,0,study
+P0581,Dạ mn cho em hỏi là đề thi trường điện từ năm nay là làm tự luận hay trắc nghênh vậy ạ [IMAGE],2026-12-25 20:10,neutral,0,study
+P0582,Dạ cho em hỏi năm 1 ngoài tnvl 1 ra thì đợt 1 hk 2 ko có môn tn hay tt nào khác đúng ko ạ(em chưa học vl 2),2026-12-26 20:38,neutral,0,academic_affairs
+P0583,Có ai xin mở lớp Toán 1 cho HK2 ko ạ,2026-12-26 20:37,neutral,0,academic_affairs
+P0584,Có ai xin mở lớp Hoá Đại Cương cho HK2 ko ạ,2026-12-26 20:37,neutral,0,academic_affairs
+P0585,"KHÔNG KHÍ LỚP HỌC Ở ARES ENGLISH ĐANG SÔI ĐỘNG HƠN BAO GIỜ HẾT VỚI CÁC SĨ TỬ TOEIC Có bạn vừa tan học ở trường là chạy qua ARES, có bạn đến sớm ngồi chờ bạn, có bạn vừa bước vào lớp đã lấy vở ra chuẩn bị bài. Đến giờ học thì ai cũng nhanh chóng ổn định chỗ ngồi. Trong lớp có lúc khá yên vì mọi người đang tập trung làm bài, có lúc lại rôm rả khi cùng hỏi đáp với giảng viên. Một buổi học bình thường vậy thôi mà nhìn lại cũng thấy dễ thương ghê. Nhắn cho ARES để học trải nghiệm thử ngay nhé -------------------------- Hệ thống các cơ sở ARES: • Chi nhánh 1: Số 3 Đường Trần Cao Vân, Tăng Nhơn Phú, TP. Hồ Chí Minh • Chi nhánh 2: Đường N1, Khu Dân cư Đức Huy, Đông Hòa, TP. Hồ Chí Minh (Cơ sở Làng Đại Học - cách KTX Khu B 1,5km) [IMAGE]",2026-12-26 20:31,neutral,1,buying_selling
+P0586,"Trợ cấp này là học bổng ACE đúng hong mn, kbt tin này thật hong nữa [IMAGE]",2026-12-26 20:30,neutral,0,academic_affairs
+P0587,năm nay có ai về trường nào ở đồng nai tuyển sinh ko cho em đi theo với ạ,2026-12-26 20:15,neutral,0,events
+P0588,Có ai muốn về tư vấn tuyển sinh trường NAM ĐÀN 1 với tụi em kh ạ. Tụi em đc 2 đứa rồi ạ [IMAGE],2026-12-26 20:08,neutral,0,events
+P0589,Mong trường xem xét lại việc khen thưởng cho top 3 ngành. Mọi năm vẫn có hbkkht thì top 3 vẫn có khen thưởng mà sao năm nay lại cắt thì kì quá...,2026-12-26 20:03,negative,0,academic_affairs
+P0590,Dạ mọi người cho em hỏi chiều 10/1 có thợ chụp ảnh nào còn lịch không ạ? Ai còn lịch cho em xin thông tin và giá chụp với ạ. Em cảm ơn!,2026-12-26 20:02,neutral,0,buying_selling
+P0591,Dạ khi nào thì được thanh toán tiền đề tài nckh vậy ạ,2026-12-26 19:59,neutral,0,academic_affairs
+P0592,dạ cho em hỏi có anh chị nào còn quyển này hoặc bản photo có thể pass cho em được không ạ [IMAGE],2026-12-26 19:47,neutral,0,buying_selling
+P0593,"Cho em xin ít đánh giá đề cuối kì môn mạng máy tính căn bản ạ, với lại nên ôn thế nào hợp lý ạ",2026-12-26 19:39,neutral,0,study
+P0594,anh/chi oi cho em hỏi thi thí nghiệm vật lí 1 là vô đó có lý thuyết hay chỉ tính toán sai số vậy ạ,2026-12-26 19:32,neutral,0,study
+P0595,"Hiện tại nhóm em 5 thằng dg chuẩn bị về trường cũ để tư vấn ts nên em cần thêm 1 2 AC năm 2,3,4 cùng tụi em thuyết trình ạ. [IMAGE]",2026-12-26 19:22,neutral,0,events
+P0596,Mình nhận đi xe buýt hộ nhaa ib [PHONE] ạ,2026-12-26 19:19,neutral,1,buying_selling
+P0597,"Nhập môn lập trình cô thông báo được đem 3 tờ a4 mà không nói chép tay hay gì cả, vậy có được in không ạ [IMAGE]",2026-12-26 19:08,neutral,0,study
+P0598,Cho mik hỏi link để tham gia Olympic toán 2027 ở đâu v ạ!mik cảm ơn!,2026-12-26 19:07,neutral,0,events
+P0599,Mn ơi cho em hỏi đi bus kiếm điểm ctxh vào chủ nhật thì là tính cái tuần đó hay là tính sang tuần khác vậy ạ,2026-12-26 19:02,neutral,0,academic_affairs
+P0600,Em cần in 3D khổ lớn ~30-33cm bằng nhựa PET-CF/PC-ABS hoặc các loại pha Carbon. AC nào có nhận in cho e xin chi phí với ạ. [IMAGE],2026-12-26 18:51,neutral,0,buying_selling
+P0601,Mình cần pass thư mời tốt nghiệp Sáng 9/1 . B nào có nhu cầu cmt mk ib ạ,2026-12-26 18:48,neutral,1,buying_selling
+P0602,"Nghiên cứu trong kinh doanh môn này e học cô Tuyết Thanh , cho e hỏi cuối kì thuyết trình nnao ạ, show bài lên r mình nói phần nào trong đó ạ",2026-12-26 18:44,neutral,0,study
+P0603,"Bạn nào ở ktx Khu B tòa E4, rớt ví xuống dưới gặp chú bảo vệ ốm ốm hay trực ca đêm nhận nha [IMAGE]",2026-12-26 18:44,neutral,0,daily_life
+P0604,"Nhận đi xe buýt ạ, giá 40k/ tuần ai cần để sđt mình tự ib ạ",2026-12-26 18:36,neutral,1,buying_selling
+P0605,CON LÊN ĐÂY CHỈ ĐỂ CAMMON NGƯỜI CHA KÍNH YÊU DẠY THỂ CHẤT: NGUYỄN THANH BÌNH Ạ,2026-12-26 18:30,positive,0,daily_life
+P0606,Mn ơi cho e hỏi là có ai thấy cái áo khoác này không ạ. Em để quên ở tầng trệt toà E5 khoảng 12h tới 12h30 ngày 26/12. Em hỏi phòng bảo vệ mà phòng nói chưa thấy ai mang áo đến. Ai đang giữ áo cho e xin lại với [IMAGE],2026-12-26 18:22,neutral,0,daily_life
+P0607,"Đã có danh sách khen thưởng cho top 3 ngành - khóa - khoa chưa vậy ạ? Bạn nào có cho mình xin ds với nhé, thấy nghe bảo có rồi mà tui chưa thấy bên tui nữa ...",2026-12-26 18:20,neutral,0,academic_affairs
+P0608,Chào a/c cho e hỏi đề gk dstt thầy Nguyễn Cao Đẳng thường ra nội dung nào và mức độ khó ra sao . E cảm ơn a/c,2026-12-26 18:20,neutral,0,study
+P0609,Dạ mọi người cho mình hỏi là nộp bằng avdr thì bao lâu sẽ được duyệt ạ,2026-12-26 18:20,neutral,0,academic_affairs
+P0610,Mình có 1 số tài liệu vs sách cần pass ạ Giáo trình toán 1: 10k Toán 2: 25k Quốc phòng 2: 5k Ngữ pháp tiếng anh : 40k ạ [IMAGE],2026-12-26 18:20,neutral,1,buying_selling
+P0611,"linh kiện mới mua 2 tháng để làm đồ án mới >90%, cần pass lại [IMAGE]",2026-12-26 18:16,neutral,1,buying_selling
+P0612,mn oi cho mình hỏi nh ai dki đi chuyến xe mùa xuân bên nhà văn hoá SV. Khi nào chương trình đấy ms thông báo kết quả vé v ( ảnh chống trôi) [IMAGE],2026-12-26 18:11,neutral,0,events
+P0613,Mình có nhu cầu tìm thư mời người thân lễ tốt nghiệp đợt tháng 1/2027 ca buổi chiều ngày 10/01 này. Các bn có nhu cầu pass lại thì cmt hay ib mk deal nha.,2026-12-26 18:06,neutral,0,buying_selling
+P0614,Mình có nhu cầu tìm thư mời người thân lễ tốt nghiệp đợt tháng 1/2027 ca buổi chiều ngày 10/01 này. Các bn có nhu cầu pass lại thì cmt hay ib mk deal nha. [IMAGE],2026-12-26 18:04,neutral,0,buying_selling
+P0615,Đợt này muốn nhận giấy khen hbkkht thì nhận ở đâu vậy mọi người,2026-12-26 18:01,neutral,0,academic_affairs
+P0616,Mình cần tìm thư mời tốt nghiệp chiều 8/1. Bạn nào có nhu cầu pass thì liên hệ mình nhé ạ. Cảm ơn mọi người [IMAGE],2026-12-26 18:01,neutral,0,buying_selling
+P0617,"Mn ơi, mạch dịch LED 2 chế độ của em dùng 74LS164, 74LS112(ffjk), 74HC02(NOR) và NE555. Đã kiểm tra các mối hàn rồi nhưng khi cắm điện thì LED chỉ chớp rồi tắt như video. Mn chỉ em cách khắc phục với ạ, em cảm ơn",2026-12-26 18:01,neutral,0,study
+P0618,"cho em hỏi kì trước e chưa thanh toán học phí môn học lại nên kì này e ko đăng kí môn được, cuối kí em tính đóng thì phải đóng phí bảo lưu 3m7, vậy khi đóng xong phí này em có được đóng tiếp học phí còn lại không ạ, để kì 1 2027 em đăng kí",2026-12-26 17:58,neutral,0,academic_affairs
+P0619,"Chào mọi người, Anh/chị/bạn cho em/mình hỏi danh sách xếp hạng tốt nghiệp của ngành tầm bao lâu trươcd lễ sẽ có ạ. Mình có thể xem thông qua kênh nào ạ. Mong anh/chị/bạn giải đáp giúp em. Em xin cám ơn",2026-12-26 17:55,neutral,0,academic_affairs
+P0620,"Ac học môn KTS năm 25/26 cho em xin đề với ạ, e cảm ơn",2026-12-26 17:49,neutral,0,study
+P0621,Mình có nhu cầu tìm thư mời người thân lễ tốt nghiệp đợt tháng 1/2027 ca buổi chiều ngày 09/01 này. Các bn có nhu cầu pass lại thì cmt hay ib mk deal nha. [IMAGE],2026-12-26 17:37,neutral,0,buying_selling
+P0622,Mấy bác k24 ô tô việt nhật đi học bớt nói nho lại,2026-12-26 17:35,negative,0,daily_life
+P0623,có ai cần người ở ghép nam gần hub ko ạ.,2026-12-26 16:05,neutral,0,buying_selling
+P0624,"Có ai nhận đi dùm bus ko ạ, mình còn thiếu 2 lượt tuần này. Ai nhận cho mình xin phí và zl luôn",2026-12-25 23:21,neutral,1,buying_selling
+P0625,Dạ anh chị cho em hỏi cái quyết định khen thưởng sinh viên có kết quả học tập và rèn luyện đứng nhất nhì ba ngành-khóa- khoa có giấy khen không anh chị,2026-12-26 21:05,neutral,0,academic_affairs
+P0626,Có anh chị nào pass tấm pin năng lượng mặt trời 12V 10W hoặc 20W không ạ. Em đang cần gấp ạ.,2026-12-26 21:00,neutral,0,buying_selling
+P0627,Em lỡ rớt môn thí nghiệm vật lý thì đăng kí học lại có khó ko ạ. Tại em nghe nói mấy môn thí nghiệm trường ko cho đăng kí trên web.,2026-12-26 19:55,neutral,0,academic_affairs
+P0628,"Mng ơi cho em hỏi cái hbkkht xuất sắc toàn diện là đc 15tr ạ, em cứ tưởng là đc số tiền hbkkht là 20tr +15tr là 35tr chứ ạ, cộng thêm cái hbkkht mình đc riêng là 55tr",2026-12-25 20:10,neutral,0,academic_affairs
+P0629,"phím tắt AutoCAD AutoCAD có hơn 150 lệnh, nhưng người mới chưa cần thuộc hết. Làm chắc 8 lệnh này trước: L: vẽ đoạn thẳng C: vẽ đường tròn REC: vẽ hình chữ nhật O: tạo đường song song, cách đều nét cũ TR: cắt phần thừa giữa các giao điểm MI: lấy đối xứng qua một trục F: bo tròn góc theo bán kính F8: khóa nét thẳng ngang, thẳng dọc Mẹo nhỏ: vẽ xong một lệnh, bấm phím cách là gọi lại đúng lệnh đó, khỏi gõ lại. Bảng lệnh đầy đủ: ở dưới phần bình luận #hoccokhi #autocad #autocad2d #banvekythuat #cokhi [VIDEO]",2026-12-25 20:07,neutral,0,study
+P0630,Anh/chị nào còn giữ đề thi Toán 3 đợt vừa rồi không ạ. Cho e xin với,2026-12-25 19:59,neutral,0,study
+P0631,"bảo vệ KLTN dạ anh chị cho em hỏi, là tới năm 4 mình sẽ bảo vệ KLTN thì mình sẽ chuẩn bị bản cứng KLTN cho tất cả thầy cô trong hội đồng hay sao ạ, còn ppt trình chiếu là mình tự chuẩn bị tới lúc đó chỉ việc trình bày, hay trước đó có cần nộp file ppt cho hội đồng check trước gì k ạ. em mới năm 3 thôi mà muốn tìm hiểu trước. em cảm ơn mn",2026-12-25 19:58,neutral,0,academic_affairs
+P0632,Trường cho nghỉ tết tây mấy ngày ạ mng,2026-12-25 19:49,neutral,0,academic_affairs
+P0633,Trường cho nghỉ tết tây mấy ngày ạ mng,2026-12-25 19:49,neutral,0,academic_affairs
+P0634,Có bạn nào nhượng lại vé mời phụ huỳnh vào sáng 9/1 không ạ,2026-12-25 19:48,neutral,0,buying_selling
+P0635,Mình pass đồ - 5 Cảm biến hồng ngoại: 5k/1 cái - Đế Pin 3x18650 Hàn: 10k - Mỏ hàn 20k Bạn nào mua thì ib mình nha. [IMAGE],2026-12-25 19:47,neutral,1,buying_selling
+P0636,Hồi giờ có ai bị rớt môn quốc phòng chưa ạ,2026-12-25 19:42,neutral,0,academic_affairs
+P0637,Cho em xin lời khuyên học gv nào dạy hay hoặc dễ lấy điểm mấy môn dưới đây với ạ. Em cảm ơn mn nhìu ạ . Dạ với cho em hỏi gần lúc đăng ký mik có danh sách có nhx lớp nào mở để đăng ký thêm ko ạ. [IMAGE],2026-12-25 19:30,neutral,0,study
+P0638,Cho e hỏi mất thẻ sv thì định danh trên app multigo đc ko ạ,2026-12-25 19:25,neutral,0,academic_affairs
+P0639,Thí nghiệm lý 1 em nhờ bạn học hộ buổi đầu đc ko ạ a c Tại em lỡ đặt vé máy bay sớm mà g coi lịch có 1 tín chỉ lí thực hành ạ,2026-12-25 19:19,neutral,0,academic_affairs
+P0640,cho e hỏi nãy e xoá tk để tích hợp bằng account khác mà tích hợp kh đc nên e quay lại account vừa xoá để tích hợp lại thì nó đều kh đc hết thì phải làm sao ạ [IMAGE],2026-12-25 19:19,neutral,0,academic_affairs
+P0641,Còn ai pass balo trường k ạ...,2026-12-25 19:19,neutral,0,buying_selling
+P0642,"KHAI GIẢNG TOEIC 4 KỸ NĂNG DỊP NOEL – BẮT ĐẦU TỪ NỀN TẢNG, HỌC ĐÚNG TRÌNH ĐỘ Mất gốc, lâu rồi chưa học tiếng Anh hay không biết trình độ hiện tại của mình đến đâu là chuyện khá nhiều bạn gặp phải. Thay vì học lan man, xác định mình đang yếu phần nào trước sẽ giúp việc bắt đầu dễ dàng hơn. Bắt đầu cùng ARES ngay hôm nay, bạn sẽ có đủ thời gian để: CHẶNG 1 – XÂY NỀN (2 tháng đầu) Nắm vững từ vựng trọng tâm, 25 chủ điểm ngữ pháp cốt lõi, làm quen cấu trúc từng Part CHẶNG 2 – BỨT PHÁ KỸ NĂNG (2 tháng tiếp) Luyện Listening – Reading bám sát format đề thật, nâng tốc độ xử lý đề CHẶNG 3 – THỰC CHIẾN (2 tháng cuối) Luyện đề liên tục, thi thử đánh giá từng tháng, chỉnh lỗi sai tận gốc Ưu đãi cực hời dịp NOEL cho học viên tham gia: Đăng kí nhóm 4 học viên miễn phí 1 Tặng 500k khi đăng kí từ nhóm 2 bạn Học lại & ôn tập hoàn toàn miễn phí đến khi đạt chuẩn Ưu đãi trả góp 0% – học phí chỉ từ 89k/buổi Nhắn ARES để xem lịch khai giảng và chọn lớp phù hợp nhé —---------------------------- Hệ thống các cơ sở ARES English: • Chi nhánh 1: Số 3 Đường Trần Cao Vân, Tăng Nhơn Phú, TP. Hồ Chí Minh • Chi nhánh 2: Đường N1, Khu Dân cư Đức Huy, Đông Hòa, TP. Hồ Chí Minh (Cơ sở Làng Đại Học - cách KTX Khu B 1,5km) [VIDEO]",2026-12-25 19:16,neutral,1,buying_selling
+P0643,Vẽ kĩ thuật cơ khí(ktcn) thi sao v ạ học ai dễ ạ,2026-12-25 19:11,neutral,0,study
+P0644,Có ai cần trả môn calculus 1 không ạ cho mình điểm danh để làm giấy xin mở lớp cho học kì 2,2026-12-25 19:09,neutral,0,academic_affairs
+P0645,mn cho em hỏi nlkt đợt kthp này đem mấy tờ A4 vậy ạ,2026-12-25 18:37,neutral,0,study
+P0646,"Có nhóm nào làm nckh khoa điện tử viễn thông năm nay mà còn slot, cho mình làm chung với.",2026-12-25 18:34,neutral,0,study
+P0647,Mọi người ơi cho em hỏi thi cuối kì muốn trên 5đ thì nên học những chương nào ạ,2026-12-25 18:26,neutral,0,study
+P0648,Bạn nào k22 khoa cơ khí kỳ này bảo vệ đatn mà chưa có nckh thì điền vào link giúp mình nha,2026-12-25 18:22,neutral,0,academic_affairs
+P0649,"Mọi người biết chỗ nào thu điện thoại gần trường mình giá ok không ạ, e có con ip11 hơi lỏ cần bán ạ",2026-12-25 18:20,neutral,0,buying_selling
+P0650,"Gần trg mik có quán nào ok hong mn chỉ e với, đặc biệt ở hoàng diệu 2 để học cả ngày ra đó ăn r vào học tiếp ạ",2026-12-25 18:00,neutral,0,daily_life
+P0651,"Năm nay có bạn nào K22 chưa nộp NCKH ko ạ Cho mình hỏi chút kinh nghiệm với Mình học IT, K22 CLC yêu cầu phải có NCKH mới được tốt nghiệp. Mình có hỏi giảng viên trong ngành thì gv kêu mình lên khoa hỏi và nộp thẳng cho khoa, mà mình lên khoa hỏi thì khoa kêu về tìm gv để hỏi. Giờ mình k biết làm sao, sợ không có NCKH là không được bảo vệ đồ án Anh chị em bạn dì có ai có kinh nghiệm, cho mình xin tí kinh nghiệm với ạ",2026-12-25 17:50,neutral,0,academic_affairs
+P0652,Có ai có tài liệu môn lập trinhfc/c++ trong kỉ thuật không ạ cho mình xin ạ,2026-12-25 17:38,neutral,0,study
+P0653,Dạ anh chị cho em hỏi môn thí nghiệm hoá hữu cơ cô Hồ Phương 3tc thi cuối kỳ đề tự luận có khó không ạ,2026-12-25 17:32,neutral,0,study
+P0654,Em thú thật em ham chơi bời giờ rớt môn nhiều và bỏ học nhiều Em bị cảnh cáo học vụ thì có báo về cho phụ huynh không ạ Mn trl giúp e với ạ. xin cảm ơnn,2026-12-25 17:30,negative,0,academic_affairs
+P0655,"điểm quá trình dưới 3 thì là rớt môn rồi hả ae, hay chỉ điểm cuối kì dưới 3 mới rớt thôi",2026-12-25 17:21,neutral,0,academic_affairs
+P0656,...Trường kế bên nghỉ tết dài thấy ham quá Trường ơi ... mình nghỉ giống vậy đi. Em nôn tết quá . [IMAGE],2026-12-25 17:12,neutral,0,academic_affairs
+P0657,Cần người làm sản phầm ạ từ làm mạch PCB bên dứoi đến hàn linh kiện IC vào mạch ạ [IMAGE],2026-12-25 17:09,neutral,0,buying_selling
+P0658,Ai để quên thẻ gửi xe ở thư viện tầng hầm đến chỗ bác bảo vệ lấy nhe. Tui gửi ở đó. (Mã số 3555),2026-12-25 17:06,neutral,0,daily_life
+P0659,dạ mọi người cho em hỏi thầy Lâm Quang Chuyên môn Mạch Điện lấy điểm quá trình như nào ạ,2026-12-25 17:01,neutral,0,study
+P0660,Giờ TSV mới chụp hình với bảng vàng (xanh) thì có muộn quá không mn [IMAGE],2026-12-25 16:58,neutral,0,academic_affairs
+P0661,ĐATN Thực hư thông tin clc không có NCKH là không được bảo vệ ĐATN được xác nhận chưa vậy mọi người,2026-12-25 16:46,neutral,0,study
+P0662,mọi người ai thi môn này rồi cho mình biết làm cách nào để ôn tập thi tốt vậy ạ [IMAGE],2026-12-25 16:45,neutral,0,study
+P0663,Không biết CATCRAFT nào mới giao móc khóa noel vậy ta.,2026-12-25 16:42,neutral,0,events
+P0664,"Cần tìm người nhận làm mạch PCB, bạn nào làm được hoặc biết chỗ nhận thì comment giúp mình với ạ.",2026-12-25 16:32,neutral,0,buying_selling
+P0665,Mọi người ơi cho mình hỏi cái học bổng xuất sắc toàn diện trong thông báo hôm bữa có danh sách chưa vậy mọi người.,2026-12-25 16:28,neutral,0,academic_affairs
+P0666,"Ủa mọi người ơi, mọi người có được bên trung tâm tiếng Anh WESET gọi nói là có bài test tiếng Anh 4 kĩ năng miễn phí không? Đi test ổn không vậy mọi người, cũng muốn đi thử nhưng mà đang hơi lo.",2026-12-25 16:17,neutral,0,buying_selling
+P0667,A/C ơi cho e hỏi môn CNXHKH học ai ổn ạ,2026-12-25 16:16,neutral,0,study
+P0668,"Dạ anh chị ơi, cho em hỏi là sao autocad của em nó báo còn 2 ngày nữa là ko cho em đăng nhập, xong em vô đăng nhập thì nó lại ko phản ứng gì hết, em phải làm gì đây ạ. anh chị giúp em với. Dạ em cảm ơn anh chị nhiều ạ",2026-12-25 16:14,neutral,0,study
+P0669,Dạ a/c cho em xin đề thi môn thống kê trong kinh doanh đợt 1 với ạ . Em cảm ơn ạ,2026-12-25 16:11,neutral,0,study
+P0670,Mọi người cho e hỏi với thi kthp quốc phòng là trên 5 điểm mới qua môn hay 3 điểm ạ,2026-12-25 16:07,neutral,0,study
+P0671,anh chị cho em xin đề môn qtvh các năm ạ,2026-12-25 15:58,neutral,0,study
+P0672,Mn ơi Quân AP tối nay có diễn tại trường UTE không ạ nếu có thì mấy h ạ em chân thành cảm ơn,2026-12-25 15:57,neutral,0,events
+P0673,anh chị cho em hỏi môn phân tích dữ liệu nên học ai ạ,2026-12-25 15:49,neutral,0,study
+P0674,Cho e hỏi trường có ai newbie tập gym tại tấn tài gym ko ạ? E muốn tập mà ngại đi một mình quá,2026-12-25 15:38,neutral,0,daily_life
+P0675,chiều thứ 2 ai giỏi đệm chuyền giúp mình kiểm tra với có phí hỗ trợ,2026-12-25 15:42,neutral,0,buying_selling
+P0676,"mình đang cần gấp 1 bạn vô ngồi điểm danh hộ mình , bạn nào nhận dc thì để lại sdt nha",2026-12-25 15:34,neutral,1,buying_selling
+P0677,mình làm lễ tn vào chiều t7 9/1. Ai làm lễ rồi cho mình hỏi mời người thân bạn bè mấy giờ thì hợp lý với ạ,2026-12-25 15:25,neutral,0,academic_affairs
+P0678,cho e hỏi là môn ktct được mang giấy a4 ào ko ạ,2026-12-25 15:25,neutral,0,study
+P0679,cho em hỏi trường mình khoảng bao lâu có giấy xác nhận hoàn thành chứng chỉ GDQP-AN vậy ạ,2026-12-25 15:23,neutral,0,academic_affairs
+P0680,Ai học lớp lý 1 cô Thủy cho tui hỏi hồi thứ 3 cô có dặn gì quan trọng kh như tối nay học online hay tuần sau kiểm tra,2026-12-25 15:21,neutral,0,study
+P0681,mình đang cần gấp ai bt ib mình [IMAGE],2026-12-25 15:07,neutral,0,other
+P0682,dạ cho em hỏi ai là cha mẹ của các môn này vậy ạ [IMAGE],2026-12-25 15:02,neutral,0,study
+P0683,"A cj cho e hỏi dstt thầy Nguyễn Khắc Tín cho điểm quá trình có dễ ko v ạ, e thi ko đc bài giữa kì",2026-12-25 15:01,neutral,0,study
+P0684,"ANH CHỊ EM CÔ CHÚ BẠN DÌ LADIES AND GENTLEMEN AND LGBT+ có thấy/ nhặt được một cục sạc+dây iphone cáp lightning trắng ở thư viện khu A, vào chiều ngày t3 t4 t5 tuần này (22/23/24) LÀM ƠN MANG VẬT VỀ VỚI CHỦ EM XIN HẬU TẠ Ạ năn nỉ luôn huhu giá nào cũng trả ạ",2026-12-25 14:41,negative,0,daily_life
+P0685,Mọi người cho mình hỏi 2 môn Lập trình Python và Mạng máy tính căn bản của khoa IT năm nay có được mang A4 vào không ạ?,2026-12-25 14:39,neutral,0,study
+P0686,"Mn cho e hỏi bài quá trình toán 3 cô Trần Hương Lan cô ra đề như thế nào vậy ạ, khó ko ạ?",2026-12-25 14:30,neutral,0,study
+P0687,Cho em hỏi pvan là hỏi những gì vậy ạ để e biết chuẩn bị trả lời ạ lần đầu em tgia [IMAGE],2026-12-25 14:21,neutral,0,other
+P0688,Sao nvs trg mình kh có vòi sịt đíck z,2026-12-25 14:19,negative,0,daily_life
+P0689,Bạn nào thi khtn trong xây dựng cho mình xin tips ôn đc ko ạ. Môn này mình học thấy khó hiểu quá,2026-12-25 14:14,negative,0,study
+P0690,Mọi người cho mình hỏi Kỹ thuật cảm biến cuối kì thi có được mở tài liệu không,2026-12-25 13:54,neutral,0,study
+P0691,ctxh di bus e xác thực r thì cần liên kết ngân hàng nào để có thể dùng thẻ sv quét thay vì mã trực tiếp trên app v ạ,2026-12-25 13:50,neutral,0,academic_affairs
+P0692,"em là tsv, em muốn bảo lưu từ hk2 trở đi vì vấn đề gia đình thì thủ tục như nào và làm vào thời gian nào ạ, em cảm ơn",2026-12-25 13:45,neutral,0,academic_affairs
+P0693,"Anh chị nào đã từng học Lý thầy Cát ( Kat Sense ) chưa ạ , cho em xin rv về việc thi vấn đáp với thầy đc k ạ",2026-12-25 13:42,neutral,0,study
+P0694,"Nhận pick -cáp 240W 100k _ loa 150k,160k -Tai nghe 100k [IMAGE]",2026-12-25 13:39,neutral,1,buying_selling
+P0695,Ai có nhu cầu đi bus để lại sđt mình ib nha. Cast 25k/1tuần,2026-12-25 13:37,neutral,1,buying_selling
+P0696,Con cún này biết đậu xe ko? Ko còn chỗ cũng ráng nhét vô đã thế không dựng chân chống mà lại dựa vào xe nkhac làm trầy hết dàn áo của người ta . Có cái đầu thì suy nghĩ đi bạn nha!Còn mấy cha bảo vệ để biển cấm hút thuốc mà mấy ổng nhả khói như xe lỏng bạc vậy ? Nhà xe khu B nha [IMAGE],2026-12-25 13:31,negative,0,daily_life
+P0697,Mọi người ơi cho em hỏi là trên trường mình có đang phát nước sting như monster hqua ko ạ,2026-12-25 13:18,neutral,0,daily_life
+P0698,"Dạ đợt này có môn Đo Lường mà em rút. Vậy đợt sau e k đc học Thực Tập Đo Lường hả anh chị, em cảm ơn",2026-12-25 13:17,neutral,0,academic_affairs
+P0699,Dạ mấy a/c cho em hỏi là Đoàn hội khoa điện dời xuống chỗ nào vậy ạ. Em đi nộp chứng nhận CTXH. Em cảm ơn ạ,2026-12-25 12:54,neutral,0,academic_affairs
+P0700,"cho e xin nguồn ôn ktct maclenin Nào Ngon với ạ, 2 tuần nx thi.",2026-12-25 12:52,neutral,0,study
+P0701,"Mn cho e hỏi là đầu năm tới giờ em đi được khoảng 5- 6 cái sự kiện để cộng đrl, thì đến hết hk1 thì em có tầm bao nhiêu điểm ạ?",2026-12-25 12:49,neutral,0,academic_affairs
+P0702,"mình cần tìm bạn trong ảnh lúc 12g có nhặt đc cái ví của b ở techcombank nguyễn hồng đào , bạn nào quen biết hay [TAG] có thấy bài thì liên hệ mình qua lấy về nhe . Mình có đến địa chỉ trên cccd nhưng mà không gặp đc [TAG] nên g chỉ biết đăng lên đây [IMAGE]",2026-12-25 12:34,neutral,0,daily_life
+P0703,[IMAGE],2026-12-25 12:10,neutral,0,other
+P0704,"TOEIC THỦ ĐỨC LỚP 04/01 - SLOTS SẮP FULL! Thông tin khóa học: - Khai giảng: 04/01/2027 - Lịch học: Thứ 2 - 4 - 6 - Khung giờ: 19h30 - 21h00 Tại Huy Hoàng Toeic, học viên được: • Cam kết đầu ra: Cam kết chuẩn đầu ra bằng văn bản rõ ràng • Học thử FREE: Trải nghiệm chất lượng giảng dạy trước khi quyết định đăng ký chính thức • Lộ trình rõ ràng, tăng level hiệu quả • Mr. Hoàng 985 Toeic trực tiếp đứng lớp Ưu đãi đặc biệt: Giảm học phí 1.500.000đ - CHỈ DÀNH CHO 15 SLOTS ĐĂNG KÝ ĐẦU TIÊN! Nhanh tay giữ chỗ trước khi hết suất ưu đãi nha! Chi tiết liên hệ: [PHONE] #HuyHoangTOEIC #TOEICThuDuc #LuyenThiTOEIC #toeic2kynang #toeic4kynang #UuDaiHocPhi [IMAGE]",2026-12-25 12:05,neutral,1,buying_selling
+P0705,A/c nào có email cô Hương thư ký Khóa Cơ Khí không ạ. Cho em xin với ạ. Em cảm ơn,2026-12-25 11:56,neutral,0,academic_affairs
+P0706,Mình có để quên đồ gác laptop ở phòng A5-303 ai thấy thì để lên bàn bên phải cái bảng giúp mình nha mình cảm ơn nhìuuu ạ [IMAGE],2026-12-25 11:46,neutral,0,daily_life
+P0707,"Xe của bạn nào gửi bên khu B cho mình xin thông tin để gửi lại bạn cái gương chiếu hậu xe nha, mình xin lỗi bạn nhiều [IMAGE]",2026-12-25 11:39,neutral,0,daily_life
+P0708,"“EM ĐẠT RỒI Ạ!” – NGHE MỘT CÂU THÔI CŨNG ĐỦ VUI Đằng sau một tin nhắn báo kết quả là những buổi học, những lần làm đề và cả những lúc điểm số chưa được như mong muốn. Vì vậy, khoảnh khắc nhận được tin nhắn “Em đạt rồi ạ!” luôn là một niềm vui rất đặc biệt với thầy cô ARES Mỗi bạn có một mục tiêu khác nhau, nhưng nhìn thấy các bạn hoàn thành điều mình mong muốn luôn là khoảnh khắc đáng nhớ. Chúc mừng các bạn và cảm ơn vì đã gửi những feedback thật dễ thương về cho ARES! Nhắn cho ARES để học trải nghiệm thử ngay nhé [IMAGE]",2026-12-25 11:39,neutral,1,buying_selling
+P0709,dạ em xin hỏi lấy đề physics 1 ở đâu vậy ạ,2026-12-25 11:24,neutral,0,study
+P0710,"Quán trà sữa cổng Hutech, cách ngã tư thủ đức 500m đang tuyển nhân viên nè mấy bạn. Lương 25-30k/h, nhận cuối tuần",2026-12-25 11:20,neutral,1,buying_selling
+P0711,"ARES ENGLISH CHÍNH THỨC CÓ MẶT TẠI LÀNG ĐẠI HỌC - CƯ DÂN KTX KHU A,B ĐÃ SẴN SÀNG CHƯA? Anh Ngữ ARES English chính thức cập bến cơ sở mới ngay Làng Đại học để cùng các bạn bứt phá mục tiêu TOEIC rồi đây, ngay khu dân cư Đức Huy (cách KTX khu B 1,5 km) Lớp TOEIC mới khai giảng liên tục, không khí học tập rộn ràng từng ngày, mỗi một hành trình chinh phục tri thức mới lại được bắt đầu tại ARES Cảm ơn các bạn sinh viên Làng đại học đã luôn tin tưởng và đồng hành cùng ARES. Ưu đãi dành riêng cho sinh viên làng ĐH: Đăng ký nhóm 5 bạn được miễn phí 1 suất học Đăng ký nhóm từ 2 người giảm ngay 500K/bạn Giảm giá học phí trả góp 0% chỉ từ 89K/buổi Miễn phí kiểm tra trình độ & học lại đến khi đạt chuẩn -------------------------- Hệ thống các cơ sở ARES: • Chi nhánh 1: Số 3 Đường Trần Cao Vân, Tăng Nhơn Phú, TP. Hồ Chí Minh • Chi nhánh 2: Đường N1, Khu Dân cư Đức Huy, Đông Hòa, TP. Hồ Chí Minh (Cơ sở Làng Đại Học - cách KTX Khu B 1,5km) [IMAGE]",2026-12-25 11:20,neutral,1,buying_selling
+P0712,"Mọi người ơi, có ai đã kiểm tra qua đề giữa kỳ sấy của thầy Nhựt cho em mạn phép xin hỏi là về gì cũng như có đề tham khảo càng oke ạ. Em siêu siêu cảm ơn! [IMAGE]",2026-12-25 11:19,neutral,0,study
+P0713,"Thợ cầm bản vẽ, bấm máy tính cộng 20 + 30 + 30 rồi mới dám khoan lỗ thứ 3. Bản vẽ không sai số nào. Nhưng ghi kích thước nối đuôi nhau thì có 2 cái dở: Thợ phải tự cộng, mà cộng thì có lúc nhầm Sai số cộng dồn: mỗi đoạn ± 0.1 thì lỗ thứ 3 so với mép có thể lệch tới ± 0.3 Cách anh hay làm: chọn một mép làm chuẩn rồi ghi tất cả từ mép đó: 20, 50, 80. Lỗ nào so với mép cũng chỉ lệch tối đa 0.1, thợ đọc là khoan. Nhưng đừng máy móc. Khi đó khoảng cách giữa 2 lỗ lại có thể lệch tới ± 0.2. Nếu 2 lỗ phải khớp với 2 chốt, hãy ghi thẳng khoảng cách giữa 2 lỗ đó. Trước khi ghi, tự hỏi: kích thước nào quyết định việc lắp được hay không? Lưu bài lại, lần tới ghi kích thước thì soi thử nhé các em. #GhiKichThuoc #BanVeKyThuat #DungSai [IMAGE]",2026-12-25 11:18,neutral,0,study
+P0714,"Mn cho mình hỏi có bạn nào đang học Mạch điện cô Hoàng học kỳ này ko ạ, mình muốn liên hệ hỏi xíu việc ạ.",2026-12-25 11:17,neutral,0,study
+P0715,Mn ơi cho e hỏi bị cảnh cáo học tập 2 lần không liên tiếp thì có bị gửi giấy về nhà k ạ =(((,2026-12-25 11:13,negative,0,academic_affairs
+P0716,Bài tiểu luận cuối kì môn thiết kế ô tô thầy Q chấm dễ k mn chớ e lo quá,2026-12-25 11:09,negative,0,study
+P0717,"BẢNG TIN HÔM NAY: ARES VỪA ""CHỐT ĐƠN"" BẢNG ĐIỂM 750+ ĐẸP NHƯ MƠ TỪ [TAG] Có tấm bằng TOEIC xịn trong tay cùng ARES, hành trình học tập hay công việc tương lai đều tự tin cất cánh bay Chúc mừng em học viên [TAG] đã xuất sắc đạt 765 điểm rinh về tấm bằng TOEIC rực rỡ sau bao ngày chăm chỉ luyện đề tại ARES Mong em tiếp tục giữ vững phong độ, cùng ARES tự tin chinh phục những mục tiêu mới cực mê! Bạn đang cần chứng chỉ TOIEC gấp cho kịp tiến độ? Nhắn tin ngay cho ARES để được hỗ trợ tư vấn nhé [IMAGE]",2026-12-25 11:01,neutral,1,buying_selling
+P0718,"Cho em hỏi K22 khi nào có đợt phát bằng tốt nghiệp chính thức đợt 2 ạ , em cảm ơn ạ",2026-12-25 10:54,neutral,0,academic_affairs
+P0719,Dạ anh chị nào chuyển ngành rồii cho em thông tin để trao đổi xíu được không ạ,2026-12-25 10:42,neutral,0,academic_affairs
+P0720,"Anh chị xem giúp em nên chọn môn tự chọn nào học ổn, thầy cô nào dễ ạ. Em cảm ơn nhiều ạ [IMAGE]",2026-12-25 10:27,neutral,0,study
+P0721,"Mọi người ơi, cho mình hỏi đợt 1 có ai học an toàn hoá chất k ạ, cho mình xin đề với kinh nghiệm học môn này với ạ,e giờ k biết 1 cái gì hết ạ",2026-12-25 10:25,neutral,0,study
+P0722,"mấy ac cho e hỏi hk1 em học 21 tc có 3 tín qp với tc, e rớt 2 môn với rút 1 môn thì có bị gì kh ạ, tại hk 1 e lơ đãng quá",2026-12-25 10:08,negative,0,academic_affairs
+P0723,Pass 2 bộ cánh còn mới Mình có 2 bộ cánh 2 lá với 3 lá cánh 3 lá là loại 10x5x3 cánh 2 lá là loại 10x4 Mình pass lại cả 2 bộ cánh 2 lá 50k còn 3 lá thì 100k Bạn nào có nhu cầu mua để về làm drone có thể liên hệ với mình zalo [PHONE] [IMAGE],2026-12-25 09:59,neutral,1,buying_selling
+P0724,Dạ a/c cho em xin tờ A4 chép tay môn XSTK phần XS với ạ.,2026-12-25 09:57,neutral,0,study
+P0725,"Cho em hỏi từ K26 là sẽ tính 5 tín chỉ cho avdr vào tín chỉ tích lũy vậy thì 5 tín đó nó có nằm sẵn trong 150 tín tổng của trường chưa vậy ạ, hay nó nằm riêng ạ",2026-12-25 16:30,neutral,0,academic_affairs
+P0726,"Anh chị cho em hỏi em năm 2 điện tử viễn thông, lúc chọn chuyên ngành em chọn vi mạch thông tin giờ muốn đổi sang điện tử công nghiệp có được không ạ, và nếu được thì làm sao để được đổi ạ",2026-12-25 13:14,neutral,0,academic_affairs
+P0727,A/C khóa trên cho em hỏi thi xong bỏ tuần cuối về quê luôn được k ạ? HK2 em có môn thí nghiệm vật lí vắng có bị sao k ạ(có thể k đăng kí môn này đợt 1 dc k ),2026-12-25 12:25,neutral,0,academic_affairs
+P0728,Cần tìm thợ chụp hình cho chiều tốt nghiệp t7 9/1 ạ.Mng có thể cmt em tự ib nha,2026-12-25 11:29,neutral,0,buying_selling
+P0729,"Học bổng ACE k23 k22 sao rồi mng ơi, có sửa đổi gì ko ạ!!!!",2026-12-25 11:25,neutral,0,academic_affairs
+P0730,"Em cần tìm mượn 1 mô hình điều khiển bồn nước nhỏ (có trả phí). Ac nào có thì cmt ở dưới để e ib ạ, em xin cảm ơn.",2026-12-25 09:50,neutral,0,buying_selling
+P0731,Dạ cho em hỏi trường mình đã áp dụng theo nghị định của bộ là rớt 10% tổng tín chỉ mới hạ bằng chưa ạ,2026-12-25 09:49,neutral,0,academic_affairs
+P0732,"Haizz đóng học phí trong đợt này cũng bị kỷ luật. Sinh viên thật sự khó khăn mới xét học bổng khó khăn chứ trường. Trường năm nay thật sự làm khổ sinh viên mà, mấy năm trước đâu có như vầy đâu chỉ yêu câu về các điểm. Học phí thì càng tăng còn trợ cấp sv thì càng căng [IMAGE]",2026-12-25 09:29,negative,0,academic_affairs
+P0733,"Anh chị nào biết thông tin liên hệ của thầy Nhiệm dạy môn hoá đại cương hog ạ, cho em xin với ạ sdt:[PHONE]",2026-12-25 09:23,neutral,0,study
+P0734,"Mình đang xin mở lớp môn điện tử công suất và truyền động( POED320429 )đợt 2 hk2, ai đki form cmt để mình tạo form nha",2026-12-25 09:17,neutral,0,academic_affairs
+P0735,"NOEL shop vẫn hoạt động bth nhé ae Sinh viên Uốn or Nhuộm sẽ được tặng 1 chai gôm xịt tóc ( chỉ áp dụng trong tháng 12) Sinh viên cắt lần đầu tại shop giá : 40k Giá thường 60k Ae lại sáng trưa để đỡ chờ đợi nhé Uốn nhuộm auto giảm 50k cho sinh viên Địa chỉ : 13-15 đường số 17 , linh chiểu , thủ đức GGmap : GĂNG BARBERSHOP",2026-12-25 09:12,neutral,1,events
+P0736,huhu bạn nào học hoá đại cương ca sáng thứ 6(từ 7h30-11h30) lớp f1.509 thầy Nhiệm cho tui liên hệ hỏi 1 xíu thông tin với ạ sdt: [PHONE],2026-12-25 09:10,neutral,0,study
+P0737,Ca 1 nhưng để buổi chiều vậy là sáng hay chiều vậy các bác [IMAGE],2026-12-25 09:07,neutral,0,academic_affairs
+P0738,Cho em hỏi có anh chị nào đã tốt nghiệp có lễ phục tốt nghiệp của trường mình k ạ,2026-12-25 09:07,neutral,0,buying_selling
+P0739,"Các anh chị khóa trước có đề thi cũ môn lập trình C cho e xin với ạ, em sắp chết r. Cô giảng thì ko hiểu còn thêm ko có bài tập nx",2026-12-25 09:07,neutral,0,study
+P0740,"em năm nhất kĩ thuật, điểm như này có tệ quá k ạ, học kì này em còn 5 môn nữa cbi thi muốn đạt 3.3 trở lên thì dkien như nào v ạ [IMAGE]",2026-12-25 09:03,neutral,0,study
+P0741,Bị cấm thi vì vắng quá 3 buổi có cứu dc kh mn,2026-12-25 08:56,negative,0,academic_affairs
+P0742,Chìa khóa ai để quên trên cái bàn trước máy bán hàng trước thư viện lên nhanh còn kịp [IMAGE],2026-12-25 08:43,neutral,0,daily_life
+P0743,mọi người ơi cho em hỏi thi kthp môn gdqp phải 5đ mới qua môn hay là chỉ cần trung bình điểm quá trình với cuối kỳ là 5đ trở lên là qua môn ạ.,2026-12-25 08:38,neutral,0,study
+P0744,"hôm qua thứ 5 (24/12), mình có để quên sạc laptop dưới beehive, có anh/chị/bạn nào nhặt được cho mình liên hệ lấy lại với ạ, mình xin cảm ơn ạ",2026-12-25 08:35,neutral,0,daily_life
+P0745,trường mình nghỉ tết dương mỗi t6 thoii đk ạ,2026-12-25 08:34,neutral,0,events
+P0746,Mọi người ơi ai thi môn thí nghiệm vật lý 1 rồi cho em hỏi là vô đó mình thí nghiệm tính toán thôi hay là có câu hỏi lý thuyết ạ.,2026-12-25 08:24,neutral,0,study
+P0747,"Hôm thứ 4 ngày 23/11 em có làm mất ví. Trong đó có ít tiền, thẻ sinh viên và CCCD. Mã CCCD là [ID] .Hình ảnh minh hoạ [IMAGE]",2026-12-25 08:13,neutral,0,daily_life
+P0748,Tối nay có sự kiện gì ạ,2026-12-25 08:10,neutral,0,events
+P0749,Em mất gốc tin học ứng dụng em ko bt phải học lại từ đâu anh chị bt kênh ytb nào kh ạ,2026-12-25 08:07,neutral,0,study
+P0750,Mọi người cho em hỏi hôm bữa em có làm lại tài khoản ngân hàng BIVD liên kết với trường thì bây giờ em chỉ cần reply lại email của thầy số tài khoản mới vs ngân hàng thui đúng không ạ hay phải lên phòng ctsv cập nhập ạ.Em cảm ơn [IMAGE],2026-12-25 07:59,neutral,0,academic_affairs
+P0751,"CHIỀU NAY EM THI QUỐC PHÒNG RỒI, CỨUUU",2026-12-25 07:31,negative,0,study
+P0752,"Bóc xong bản vẽ lắp, dựng đủ chi tiết, lắp lại nhìn rất đẹp. Bấm Interference Detection thì đỏ một loạt. Nhìn bằng mắt không thấy được hai chi tiết ăn vào nhau 0.5 mm. Vì vậy bước 5 trong hình rất đáng làm kỹ: Đưa giá đỡ vào trước, để nó cố định ở gốc tọa độ Lắp theo thứ tự ngoài đời: giá đỡ → trục → con lăn Chừa đúng bậc tự do: con lăn phải quay được Evaluate → Interference Detection, bấm Calculate Sửa trên chi tiết bị sai, đừng dời mate để né lỗi Kéo thử con lăn bằng chuột. Quay được mà không trượt dọc trục là mate ổn. Lưu bài lại, mở cụm gần nhất ra kiểm tra thử, biết đâu có bất ngờ #SolidWorks #Assembly #BocTachBanVe [IMAGE]",2026-12-25 07:16,neutral,0,study
+P0753,"Từ trường mik làm sao bắt được 33 về an sương vậy ạ phải đi tuyến nào và xuống trạm nào ạ, tại e chi biết đi 08 dô bến khu a rồi bắt 33 thôi, mà e sắp có lịch học tới 20h nên đi v sợ không bắt được chuyến xe thứ 3",2026-12-25 06:54,neutral,0,daily_life
+P0754,"Chào mọi người, Trưa ngày 24/12 , mình để quên ví ở quanh khu vực từ bãi xe khu B đến đoạn Thư viện trường và Khu vực phòng hc gần thư viện . Bên trong ví có tiền mặt, giấy tờ tùy thân: CCCD, bằng lái xe,.. Mọi người có nhìn thấy hay nhặt được nhờ bạn liện sđt: [PHONE]. Mình xin chân thành cảm ơn và hậu tạ",2026-12-25 06:40,neutral,0,daily_life
+P0755,"Tìm newbie muốn chơi boardgame xả stress cuối tuần Chiều CN mình hay có kèo boardgame xả stress tâm sự, bạn nào muốn chơi có thể cmt hoặc thả tim nhé (nhớ check tin nhắn chờ nhe) Người chưa chơi cũng chơi đc luôn, đảm bảo bao vui nhaaa [IMAGE]",2026-12-25 06:16,neutral,0,daily_life
+P0756,Qua kỳ 2 em có môn Thí nghiệm hoá HC và Hoá HC thì 2 môn đấy học song song trong 1 đợt hay học Hoá Hc lý thuyết trước rồi đợt sau mới học Thí nghiệm vậy ạ. Em tính cúp tuần đầu mà nghe ae khoá trước bảo Thí nghiệm k cúp được nên hơi rén. [IMAGE],2026-12-25 05:58,neutral,0,academic_affairs
+P0757,"Cho em hỏi em thi tuần đầu, thì được nghỉ đến hết mấy tuần thi tiếp theo luôn ạ?",2026-12-25 05:03,neutral,0,academic_affairs
+P0758,Anh/chị/bạn nào học môn Mạng giao tiếp dữ liệu thầy Toại Cho mình hỏi thầy cho kiểm tra test có khó không ạ lí thuyết hay giải bt ạ? Mình làm trực tiếp trên lớp luôn hay được tra k ạ Môn này cuối kỳ làm gì vậy ạ mình không thấy thầy dặn gì hết nên cũng hơi lo nay tuần cuối rồi Mình cảm ơn ạ,2026-12-25 03:57,neutral,0,study
+P0759,Anh chị nào học ngôn ngữ anh cho em xin lời khuyên để ôn thi finance với ạ. Em chân thành cảm ơn nhìu lắm ạ,2026-12-25 02:23,neutral,0,study
+P0760,"Mọi người cho em hỏi học bổng khuyến khích học tập trường mình ưu tiên điểm rèn luyện hơn phải không ạ điểm của em 9.3 đrl 75 nhưng không đạt được học bổng, em thấy có bạn điểm thấp hơn nhưng điểm rèn luyện cao hơn thì được ạ",2026-12-25 01:38,neutral,0,academic_affairs
+P0761,anh chị cho em hỏi có đề thi ôn trắc nghiệm kinh tế chính trị ko ạ,2026-12-27 10:19,neutral,0,study
+P0762,Có ai pass balo trường không ạ ai có ib em với ạ,2026-12-27 10:02,neutral,0,buying_selling
+P0763,"cả nhà ơi đi xe bus là đc điểm ctxh thật ạ, quy đổi như thế nào vậy ạ [IMAGE]",2026-12-27 09:56,neutral,0,academic_affairs
+P0764,Cần tìm vé chiều ngày 9/1 ạ,2026-12-27 09:41,neutral,0,buying_selling
+P0765,"mn ưi cho e hỏi cái vụ đi xe bus lấy điểm ctxh là s v ạ, mình quẹt bằng thẻ sinh viên có đc tính ko hay phải lấy mã trog app multigo quẹt v ạ",2026-12-27 09:38,neutral,0,academic_affairs
+P0766,Cho em hỏi hôm đi cổ vũ hội thi pháp luật pctsv bảo đc cộng cả đrl và ctxh v có đc tính là một ngày ctxh được công nhận trong học kỳ để cộng 5đrl ko ạ [IMAGE],2026-12-27 09:15,neutral,0,academic_affairs
+P0767,anh chị cho em xin chỗ thay ssd với cài win gần trường với ạ,2026-12-27 08:25,neutral,0,buying_selling
+P0768,Sắp kiểm tra Sinh lý học thần kinh rồi..hức hức,2026-12-27 08:16,negative,0,study
+P0769,"Mấy anh chị cho em hỏi làm sao để quên 1 người nhanh ạ, người ta quen người mới rồi mà mãi em chưa quên được ạ..",2026-12-27 07:54,negative,0,daily_life
+P0770,"Có ai nhận kèm sbvl không ạ, học mẹo giải bài tập chỉ lấy tầm 4 điểm và xin giá luôn ạ",2026-12-27 07:48,neutral,0,buying_selling
+P0771,Trường mình có ai nhận nâng RAM không ạ [IMAGE],2026-12-27 06:54,neutral,0,buying_selling
+P0772,"Anh chị đi trước cho em hỏi với ạ, môn NLKT dạng đề thi cuối kì bao nhiêu câu với cấu trúc như thế nào vậy ạ. [IMAGE]",2026-12-27 03:20,neutral,0,study
+P0773,"thi kinh tế chính trị ôn gì dc a, thật sự hong bíc ôn gì hicc",2026-12-27 01:58,neutral,0,study
+P0774,dạ em thắc mắc là em thấy cái khúc đó có cái gấp khúc mà sao mình không vẽ vậy ạ (đây là đáp án thầy gửi) [IMAGE],2026-12-27 01:07,neutral,0,study
+P0775,"Thành công chưa ạ, do em mới đóng chưa thấy biên lai [IMAGE]",2026-12-27 00:24,neutral,0,academic_affairs
+P0776,Mik pass này ai mua ko ạ [IMAGE],2026-12-27 00:24,neutral,1,buying_selling
+P0777,Quanh kv trường mình chỗ nào vệ sinh lap ok vậy mn,2026-12-27 00:18,neutral,0,daily_life
+P0778,"Mn ơi, ở đây có ai học môn Hệ thống Nhúng thầy Mạnh Hùng ca sáng thứ 6 ko ạ. Mình muốn hỏi một xíu vấn đề ạ",2026-12-27 00:09,neutral,0,study
+P0779,Anh chị cho em xin đề toán 3 ngày 21/10 được không ạ em vô web tìm mà web bị lỗi ạ em cảm ơn,2026-12-27 00:03,neutral,0,study
+P0780,Team của bạn UTE này đòi làm bố tụi mình [IMAGE],2026-12-26 23:49,negative,0,daily_life
+P0781,cho e hỏi học kì có điểm I có được xét hbkkht không ạ,2026-12-26 23:34,neutral,0,academic_affairs
+P0782,Truyện là trong thời đại AI thì mình xin hỏi những bn đang học và đã học các ngành của khoa CNTT của trường mình đã và đang có những định hướng ntn với ạ mình thấy khá là mông lung [IMAGE],2026-12-26 23:28,negative,0,study
+P0783,"Xin chào mọi người, mình muốn hỏi là khi nào có tkb kỳ 2 vậy ạ?",2026-12-26 23:22,neutral,0,academic_affairs
+P0784,"Mấy ac ơi, em xin phép nhờ vả xíu ạ Kỳ này em đg học Vi Tích Phân 1 biến (Single Variable Calculus) mà sắp thi rùi vẫn còn mông lung quá. Ac khóa trc ai còn giữ cheatsheet, tổng hợp ct hay đề cũ thì cho em xin vs ạ. Em cảm ơn mng nhiều nha!",2026-12-26 23:17,neutral,0,study
+P0785,E có hoa tốt nghiệp Nhiều mẫu anh chi em ủng hộ e với ạ. E miễn phí ship. Đến tận trường luôn ạ. E ban trước cổng trường đại học sư phạm kỷ thuật . A chi ghé ủng hộ e nha Zalo em [PHONE] [IMAGE],2026-12-26 23:16,neutral,1,buying_selling
+P0786,Cho tui hỏi mn về môn Lập Trình C/C++ trong kỹ thuật thì thầy/cô các bạn có nó đề tn hay tl và có hỏi lí thuyết nhiều kh ạ. Tui cảm ơn Thanks ad duyệt ạ.,2026-12-26 23:14,neutral,0,study
+P0787,mọi ng cho em hỏi khảo sát đánh giá môn học có được drl k v ạ trên trang online ấy ạ,2026-12-26 23:12,neutral,0,academic_affairs
+P0788,"90k, pin mới thay, ít dùng nên pass [IMAGE]",2026-12-26 23:08,neutral,1,buying_selling
+P0789,Dạ mọi người ơi em đang có asus vivobook 15 core i3 mà giờ giật lag quá mọi người có cách nào để giảm tình trạng này không ạ Rất mong mọi người chỉ giáo [IMAGE],2026-12-26 22:55,negative,0,daily_life
+P0790,"dạ anh chị ơi , cỡ ngày mấy mới có tkb tuần 1 của hk2 ạ , em lên tkb xem mà vẫn chưa thấy",2026-12-26 22:53,neutral,0,academic_affairs
+P0791,Lấy đề hoá đại cương với vi tích phân năm ngoái ở đâu vậy ạ,2026-12-26 22:46,neutral,0,study
+P0792,"Xin cho tôi 1 anh UTE đeo kính m75 baller đi ạ, mùa đông này cần lắm",2026-12-26 22:45,neutral,0,daily_life
+P0793,"Xin chào mọi người ! Nhóm mình đang có một bài khảo sát phục vụ cho môn học, rất mong mọi người dành một chút thời gian quý giá thực hiện khảo sát của chúng mình. Link khảo sát mình xin để ở dưới phần bình luận, xin cảm ơn mọi người rất nhiều.",2026-12-26 22:45,neutral,0,study
+P0794,"Mọi người cho em hỏi là môn toán kinh tế 1 của thầy Nguyễn Quang Huy em bị điểm thấp quá không biết xin thầy có cho kiểm lại không ạ, ai biết chỉ em với em cảm ơn!",2026-12-26 22:41,neutral,0,study
+P0795,"Có ai nhận kèm ôn môn ứng dụng cntt chắc 5đ k để lại tt e ib, phí trao đổi ạ",2026-12-26 22:26,neutral,0,buying_selling
+P0796,Chốt danh sách HBKKHT rồi kìa mọi người,2026-12-26 22:09,neutral,0,academic_affairs
+P0797,Môn Vi Xử Lý thầy Huỳnh Quang Duy bài kiểm tra số 2 cho dạng bài như thế nào vậy ạ,2026-12-26 22:09,neutral,0,study
+P0798,Pass 99k [IMAGE],2026-12-26 22:09,neutral,1,buying_selling
+P0799,"Xin chào mn , có ai biết gần trường mình có chổ nào bán vãn gỗ không ạ , mình cần khoảng 2 tấm 40x100 cm dày 10mm . [IMAGE]",2026-12-26 22:07,neutral,0,buying_selling
+P0800,"Em là K26 khoa IT, cho em hỏi anh chị và các bạn một câu có thể là RẤT NGU là tại sao học IT phải học Vật lý 1 là cơ, nhiệt vậy ạ? Đáng lẽ học Vật lý 2 học điện trường, từ trường nó mới gần gũi hơn chứ? Ảnh chống trôi [IMAGE]",2026-12-26 22:02,neutral,0,study
+P0801,Mọi người cho em hỏi: Lễ tốt nghiệp diễn ra vào buổi sáng từ 7h thì mình nên mời bạn bè lúc mấy giờ ạ? Mấy anh chị có kinh nghiệm góp ý choaaa em zới ạ. Em cảm ơn nhìuuu,2026-12-26 21:58,neutral,0,academic_affairs
+P0802,dạ e sắp thi môn Multivariable Calculus. anh chị nào có tài liệu gì hay cho e xin với được ko ạ ( tsv lỡ ham chơi giờ ko biết làm bài ạ ),2026-12-26 21:53,neutral,0,study
+P0803,"mn ơi , ai có azota , quizizz ,... để ôn tập KTCT với TTHCM ko cho mình xin vs a .",2026-12-26 21:51,neutral,0,study
+P0804,"CÓ NHỮNG TIN NHẮN ĐỌC XONG, THẦY CÔ CHỈ MUỐN CƯỜI CẢ NGÀY Một câu “Em đạt mục tiêu rồi ạ!” hay vài dòng chia sẻ sau khi nhận kết quả cũng đủ khiến thầy cô ARES vui cả ngày. Vì phía sau những lời nhắn ấy là những buổi học, những lần luyện tập và sự cố gắng của các bạn trong suốt hành trình vừa qua. Chúc mừng các bạn với kết quả mình đã đạt được! Cảm ơn vì đã tin tưởng và để ARES đồng hành cùng các bạn trên hành trình chinh phục TOEIC. Nhắn cho ARES để học trải nghiệm thử ngay nhé [IMAGE]",2026-12-26 21:37,neutral,1,buying_selling
+P0805,"ARES KHAI GIẢNG LỚP TOEIC 4 KỸ NĂNG THÁNG 1 – BẠN ĐANG Ở ĐÂU TRÊN HÀNH TRÌNH TOEIC? Có bạn mới bắt đầu, có bạn đã học tiếng Anh nhiều năm nhưng vẫn chưa tự tin, cũng có bạn cần TOEIC để chuẩn bị cho chuẩn đầu ra. Mỗi người một xuất phát điểm nên việc học cũng không nhất thiết phải giống nhau. Tại ARES, học viên được test đầu vào miễn phí trước khi bắt đầu để xác định trình độ và lựa chọn lộ trình TOEIC 4 kỹ năng phù hợp, từ Listening, Reading đến Speaking và Writing. ARES ENGLISH giúp đạt mục tiêu Toeic với: Lộ trình rõ ràng – bám sát đề thi thật Giảng viên theo sát – hỗ trợ từng học viên Môi trường học năng động, học thật – luyện thật – đạt thật Nhắn cho ARES để học trải nghiệm thử ngay nhé chứ sao ca nào cũng đông vui như trẩy hội vậy nhưng tìm hiểu 0:03 / 0:56",2026-12-26 21:36,neutral,1,buying_selling
+P0806,"CN ai còn thiếu lượt đi bus trong tuần 1 mà bận quá thì tui nhận nha, 35k nhe (thiếu lượt tui nhận chứ chưa đi lượt nào tui thua nha mn)",2026-12-26 21:31,neutral,1,buying_selling
+P0807,"Dạ cho e hỏi chút về THUD ạ: cho e hỏi là mik có cần record lại baif tiểu luận ko ạ và có lên trg vấn đáp vs thầy cô thì như nào ạ, nhóm mới bắt đầu lm còn hơi lúng túng phần tìm chur đề nx ạ, ACj nào năm trc đã lm r cho e xin bí kíp vs ạ",2026-12-26 21:15,neutral,0,study
+P0808,"Bậc thang cuốn đi đâu khi lên tới đỉnh? 🤔 Chúng không dừng ở đó: chui xuống dưới sàn, vòng ngược về chân thang rồi lại đi lên. ⚙️ Các bậc gắn vào hai dải xích, tạo thành một vòng khép kín ⚙️ Mỗi bậc có hai cặp con lăn, chạy trên hai đường ray riêng ⚙️ Gần hai đầu, khoảng cách hai ray thay đổi nên các bậc duỗi thành mặt phẳng Bạn muốn xem cơ cấu nào tiếp theo? 🌐 Where do escalator steps go at the top? They slip under the floor and loop back to the bottom. Two chains pull the steps, and two separate tracks keep every step level on the slope. Which mechanism should we show next? #hoccokhi #cokhi #nguyenlyhoatdong #mechanicalengineering #howitworks",2026-12-26 21:14,neutral,0,study
+P0809,giờ em chưa có điểm hết các môn đợt 1 có sao không ạ,2026-12-26 21:14,neutral,0,academic_affairs
+P0810,cho em hỏi vấn đáp ktmt cô Hậu vắng bị trừ nhiều điểm ko ạ,2026-12-25 02:12,neutral,0,study
+P0811,"cho e xin review thầy T.V. Hoàng, môn Lập trình căn bản Python với ạ",2026-12-25 01:49,neutral,0,study
+P0812,"Dạ mọi người cho em hỏi với, em k26, em rớt môn vật lý 1 ở hk1, qua hk2 em đăng ký thì có tính riêng tiền môn học lại chứ không tính vào 22tr hp chung theo kỳ phải ko ạ, với trước em có xem trường cho 1 năm học lại các ngành đã rớt cho khối ngành kỹ thuật là có không ạ",2026-12-25 01:40,neutral,0,academic_affairs
+P0813,"Mọi người ơi, giới thiệu cho em với có ai là cha là mẹ hong ạ [IMAGE]",2026-12-25 01:37,neutral,0,other
+P0814,"Dạ mấy anh chị cho em hỏi, hk2 em được trường sắp sẵn môn, em muốn rút bớt 1 vài môn có được không ạ, và nếu rút vậy thì học phí có giảm đi bớt ko ạ hay vẫn như cũ, em k26 ạ [IMAGE]",2026-12-25 01:23,neutral,0,academic_affairs
+P0815,"Pass 90k, pin mới thay [IMAGE]",2026-12-25 01:16,neutral,1,buying_selling
+P0816,Cho e hỏi thầy cô nào dạy dễ hỉu với đqt cao ạaa [IMAGE],2026-12-25 01:09,neutral,0,study
+P0817,Em xin tên những ngừoi cha ngừoi mẹ thân thương ạ [IMAGE],2026-12-25 01:08,neutral,0,other
+P0818,có ai thuộc diện miễn bhyt ( như là mình an toàn khu) mà lỡ đóng tiền bhyt trường được hoàn trả chưa mn=)) mình nhận mình ngo trước khỏi táp,2026-12-25 01:05,neutral,0,academic_affairs
+P0819,Thầy cho điểm sao d mnguoi huhu [IMAGE],2026-12-25 00:36,neutral,0,study
+P0820,"Mọi người cho em hỏi, ở bên khu E em có thấy sa hình vòng số 8 á, em có được phép đem xe vào để tập lái ko ạ ????? ( ảnh chống trôi) [IMAGE]",2026-12-25 00:33,neutral,0,daily_life
+P0821,Cho em xin các đề Kỹ thuật số năm trước với ạ,2026-12-25 00:30,neutral,0,study
+P0822,"Tkb học kỳ 2 là thi kthp xong đóng học phí mới có đk ạ. Ngoài ra thì e đang khá rối ở chuyện xếp môn học ở đợt 1 hk2 vì có người thì bảo là tự chọn, cỏn có ng thì bảo là trường xếp lịch cứng rồi sẽ rút sau",2026-12-25 00:28,neutral,0,academic_affairs
+P0823,"Mọi người cho em hỏi, bây giờ đóng học phí vào đợt 2 là đều bị kỉ luật hết hay sao ạ?",2026-12-25 00:19,neutral,0,academic_affairs
+P0824,"Mình có ít đồ cần pass giá hạt dẻ thôi, free ship tơi cổng KTX trường và cổng trường lun . Mình có ít đồ cần pass giá hạt dẻ thôi, free ship tơi cổng KTX trường và cổng trường lun . Mua >50k mình ship free quanh trường 5km . Đồ mới 100% ạ [IMAGE]",2026-12-25 00:14,neutral,1,buying_selling
+P0825,"Tìm đồng đội bảo vệ khóa luận hội đồng 1 ngày 29/12 Anh em nào cùng hội đồng thì chấm hoặc để lại thông tin liên hệ bên dưới nha. Mọi người cùng lập nhóm, trao đổi và chuẩn bị cho buổi bảo vệ sắp tới nhé! [IMAGE]",2026-12-25 00:07,neutral,0,study
+P0826,Cần tìm bạn đi bus lấy điểm ctxh có phí ạ,2026-12-24 23:55,neutral,0,buying_selling
+P0827,Dạ cho em hỏi khi nào đăng ký học phần vậy ạ,2026-12-24 23:54,neutral,0,academic_affairs
+P0828,Cho em hỏi khi nào trường mình tổ chức thi av đầu ra nữa ạ,2026-12-24 23:50,neutral,0,academic_affairs
+P0829,Lấy giấy xác nhận sinh viên vs giấy vay vốn thì lấy ở phòng nào z ạ,2026-12-24 23:24,neutral,0,academic_affairs
+P0830,Cho em hỏi mình tiềm kiếm các đề thi mấy năm trước ở đâu v ạ ! anh chị nào có đề kinh tế học cho mình xin với ạ!,2026-12-24 23:11,neutral,0,study
+P0831,Mọi người ơi thi tt dtcs thầy Hoàng Ngọc Văn có khó k ạ,2026-12-24 23:08,neutral,0,study
+P0832,"Đợt 2 này có ai học đo lường cô Hoàng không ạ, cho mình xin ít tài liệu ạ",2026-12-24 23:03,neutral,0,study
+P0833,"Cần tìm bạn đi xe buýt kiếm điểm ctxh hộ, có trả phí",2026-12-24 23:03,neutral,0,buying_selling
+P0834,Mọi người ơi cho e hỏi PLĐC đợt này thi tn trên máy đk ạ,2026-12-24 22:45,neutral,0,study
+P0835,"anh văn chuyên ngành ô tô có nặng ko v mấy anh chị em định học mà sợ bị nặng ạ, em năm 2.",2026-12-24 22:43,neutral,0,study
+P0836,anh chị cho em hỏi để quên đồ trong lớp thì đến chỗ nào hỏi mấy cô dọn phòng ạ.,2026-12-24 22:38,neutral,0,daily_life
+P0837,anh chị cho em xin tên những người cha người mẹ thân thương ạ [IMAGE],2026-12-24 22:37,neutral,0,other
+P0838,ĐRL HỌC TẬP HK2 - 2027: PHYSIO QUIZ Thời gian đăng ký: 21/12/2026 – 01/01/2027 Hình thức: Trắc nghiệm trực tuyến trên nền tảng MyAloha. Số lượng: 25 câu hỏi. Thời lượng: 10 phút. Số lượt thi: 01 lượt/tài khoản. Thông tin: Dưới cmt,2026-12-24 22:26,neutral,0,events
+P0839,Anh chị nào có đề thi kts hay tài liệu gì cho em xin với,2026-12-24 22:21,neutral,0,study
+P0840,Góc khoe bằng TN tạm thời mới lấy đi ạ mn,2026-12-24 22:19,neutral,0,academic_affairs
+P0841,"Dạ anh/chị cho em hỏi STK mà trường gửi về cho em là Ngân hàng BIDV(STK cá nhân của em) chứ không phải là STK của Ngân hàng VCB mà đầu năm trường cấp, vậy em có phải phản hồi email này không ạ [IMAGE]",2026-12-24 22:16,neutral,0,academic_affairs
+P0842,Anh/Chị cho em xin vài quán ăn/nhà hàng đãi tiệc tốt nghiệp ổn áp gần trường với ạ. Thanks mn ạ,2026-12-24 22:15,neutral,0,daily_life
+P0843,"Hôm thứ 4 ngày 23/11 em có làm mất ví. Trong đó có ít tiền, thẻ sinh viên và CCCD. Em không nhớ thời gian mất và địa điểm vì đến hôm nay mới phát hiện. Chỉ khoanh vùng được là ở Beehive (hoặc phòng A2-203 với B307). Mã CCCD là [ID] .Hình ảnh minh hoạ [IMAGE]",2026-12-24 22:11,negative,0,daily_life
+P0844,Mình tích hợp thẻ sv vô multigo ròi thì lúc quét thẻ sv thì có tính lượt ko vậy ạ. Tại mình quét thử ròi mà nó không hiện lịch sử đi cho mình á.,2026-12-24 22:06,neutral,0,academic_affairs
+P0845,Trưa 24/12 ai thấy bóp ví màu đen xám ở đoạn từ bãi xe Khu B đến chỗ Thư viện và quanh khu vực Thự viện không ạ. Cho em xin lại,2026-12-24 22:04,neutral,0,daily_life
+P0846,"Lịch Sử Đảng nhà trường có cho 50 hay 100 câu hỏi mẫu kh mn , cho mik xin với!!!",2026-12-24 22:00,neutral,0,study
+P0847,Học cơ điện tử thì nên mua lap nào ạ mn,2026-12-24 21:57,neutral,0,buying_selling
+P0848,khi nào đóng tiền hk2 vậy ạ,2026-12-24 21:50,neutral,0,academic_affairs
+P0849,=)) chuyện là chìu này tầm 4g bãi xe khu A bãi gần lối vào tui có dúp đỡ 2 bạn nữ dắt xe ra vs thấy 2 bà bị rớt 2k nên tui cho lun xog tui về cái thấy 2 bà dth quá tui quên xin in4 h cảm thấy tiếc nuối vãi=)) mong 2 bà thấy đc bài này rep cm tui huhu,2026-12-24 21:46,neutral,0,daily_life
+P0850,"E cần tìm anh chị nào biết chụp ảnh ạ. E cần cho hôm làm lễ tốt nghiệp, mn gthieu e vs ạ",2026-12-24 21:45,neutral,0,buying_selling
+P0851,em muốn thgia clb karatedo trg mình không biết bên clb còn tuyển kh ạ,2026-12-24 21:41,neutral,0,events
+P0852,"Hi mng , mình khoa điện điện tử sắp tới mình chuẩn bị làm đatn rồi , có ac nào khoá trc làm xong có thể thông tin cho e biết tất tần tật về việc đki đề tài , gvhd, tới lúc lên bảo vệ luôn là mình qua mấy công đoạn vậy ạ , mình cám ơn",2026-12-24 21:33,neutral,0,study
+P0853,"Ai có nhu cầu đi bus, để lại sđt mình hỗ trợ nhé mn",2026-12-24 21:22,neutral,1,buying_selling
+P0854,"giờ em muốn mua mấy cái đồ gia dụng như quạt cây với nồi cơm nhỏ thì mua ở đâu cho rẻ được ạ, em cảm ơn",2026-12-24 21:16,neutral,0,buying_selling
+P0855,Em k26 cho em hỏi là rớt môn thì vó ảnh hưởng đến việc xin chuyển từ chương trình đào tạo tiên tiến sang thường ko ạ em cảm ơn,2026-12-24 21:12,neutral,0,academic_affairs
+P0856,Điện tử căn bản Kỹ thuật lập trình Toán rời rạc nên đki ai vậy achi ơi [IMAGE],2026-12-24 21:11,neutral,0,study
+P0857,pass khung gồm 2 động cơ encoder bánh xe như hình ạ. Thông số động cơ: JGA25-370 12V 280rpm Bánh xe: 65mm [IMAGE],2026-12-24 21:09,neutral,1,buying_selling
+P0858,"sao ở trên thầy kêu là 'nếu đúng thì ko cần phản hồi' mà ở dưới lại ghi là 'còn 138 sinh viên chưa cung cấp, phản hồi số tài khoản' là sao ạ. [IMAGE]",2026-12-24 21:08,neutral,0,academic_affairs
+P0859,"Pass bộ robot nhện 4 chân (đã lắp sẵn khung) Do không dùng nữa nên mình cần pass lại nguyên bộ như hình, phù hợp cho bạn nào cần làm đồ án hoặc nghiên cứu Arduino. Cấu hình gồm: 12 servo SG90, mới tanh test vài lần 1 mạch Arduino Nano tyce-C + 1 shield mở rộng cho Nano 1 mạch giảm áp 2 viên pin 800mAh Full bộ khung in 3D nhện 4 chân màu xanh Tình trạng: Linh kiện còn hoạt động bình thường, ngoại hình như ảnh. Giá pass: 500k (có fix nhẹ cho bạn nào nhanh gọn) Khu vực: Thủ Đức / Quận 12, TP.HCM, Q.Bình Thạnh , GTVT CS1, giao dịch trực tiếp hoặc ship COD. [IMAGE]",2026-12-24 21:08,neutral,1,buying_selling
+P0860,"em nhặt được ở ngoài bến xe buýt, ai rớt liên hệ em nha [IMAGE]",2026-12-27 10:44,neutral,0,daily_life
+P0861,"Mn ơi cho e hỏi hiện tại có cái quy định mới là rớt quá 10% tín chỉ bị hạ bằng, e không biết là chỉ khóa k2026 mới được hay các khoa khác cũng được hưởng lợi ạ",2026-12-27 10:42,neutral,0,academic_affairs
+P0862,Có anh chị nào học môn Kế hoạch khởi nghiệp chưa ạ? Anh chị cho em xin slide học với cả học thầy/cô nào anh chị ạ?,2026-12-27 10:01,neutral,0,study
+P0863,Cho e hỏi lễ tốt nghiệp mình làm ca chìu phải đợi hết đến 17h là mới được ra hã mọi người,2026-12-27 10:51,neutral,0,academic_affairs
+P0864,"mình xong đồ án nên cần pass lại combo giá 5 củ ạ , đảm bảo còn mới 99% ạ , raspberry pi 5 ram 8gb đi kèm thẻ sd 64gb gdtt , thoải mái kiểm tra tình trạng ạ Cảm ơn mọi người đã đọc bài! [IMAGE]",2026-12-27 10:28,neutral,1,buying_selling
+P0865,"mọi người ơi có ai dùng con neon Gemini của trường cấp mà nó còn chậm chậm giật lag lâu lâu còn ngáo ngáo quên tài liệu,yêu cầu vừa gửi lúc nãy không ạ=] em dùng thấy khó chịu quá vừa gửi tài liệu lúc nãy yêu cầu thì nó kêu mình chưa nhận đc tài liệu nào=]]] có nên đập tiền đầu tư con Claude ko nhỉ thấy nó nhanh với nhạy hơn hẳn",2026-12-26 22:59,negative,0,daily_life
+P0866,"Hi chào các bạn mình tốt nghiệp đại học tại Cần Thơ được khoảng 1 năm hiện đang đi làm và có mong muốn được học thạc sĩ tại trường, các bạn cho mình hỏi trường có tuyển thạc sĩ các nhóm ngành môi trường với phương thức sắp xếp lịch học cho người vừa học và làm không ạ, mình cảm ơn các bạn nhiều ạ.",2026-12-26 20:13,neutral,0,academic_affairs
+P0867,Anh chị nào có đề hoặc file ôn pldc có thể cho em xin đc ko ạ.,2026-12-26 12:18,neutral,0,study
+P0868,"cho mình hỏi còn bạn nào nhận đi bus lấy điểm CTXH không ạ, bạn nào còn nhận để lại contact mình ib thương lượng giá cả ạ",2026-12-26 12:18,neutral,0,buying_selling
+P0869,Tuần sau e thi đstt của thầy Nam cho e hỏi anh chị học thầy trc đó thầy ra đề như thế nào v ạ,2026-12-25 23:12,neutral,0,study
+P0870,Có ai xin mở lớp Toán 1 cho HK2 ko ạ,2026-12-25 19:52,neutral,0,academic_affairs
+P0871,"Xin chào mọi người ạ. Em là tsv ngành CNKT Nhiệt, đợt thi vòng loại Olympic Nhiệt lưu chất vừa rồi em may mắn được vào vòng trong nhờ 1 số kiến thức học từ AI, và thi trắc nghiệm nên cũng dễ lụi. Mọi người cho em hỏi vòng trong sẽ thi theo phương thức nào được không ạ?",2026-12-24 23:05,neutral,0,events
+P0872,"E là sinh viên k26 học chương trình chất lượng cao. E bị rớt môn com1,2 mà e đang học IELTS để cuối năm sau lấy bằng. E không biết việc rớt 2 môn này có sao không ạ và khi e phó chỉ vô trường là tự động đậu môn com1,2 không ạ?",2026-12-24 23:05,neutral,0,academic_affairs
+P0873,"KHÔNG KHÍ LỚP HỌC Ở ARES ENGLISH ĐANG SÔI ĐỘNG HƠN BAO GIỜ HẾT VỚI CÁC SĨ TỬ TOEIC Có bạn vừa tan học ở trường là chạy qua ARES, có bạn đến sớm ngồi chờ bạn, có bạn vừa bước vào lớp đã lấy vở ra chuẩn bị bài. Đến giờ học thì ai cũng nhanh chóng ổn định chỗ ngồi. Trong lớp có lúc khá yên vì mọi người đang tập trung làm bài, có lúc lại rôm rả khi cùng hỏi đáp với giảng viên. Một buổi học bình thường vậy thôi mà nhìn lại cũng thấy dễ thương ghê. Ưu đãi dành cho học viên tham gia: Tặng 300k-500k khi đăng kí nhóm từ 2-4 bạn Đăng kí nhóm 5 được miễn phí 1 bạn Ưu đãi trả góp 0% – học phí chỉ từ 89k/buổi Nhắn cho ARES để học trải nghiệm thử ngay nhé [IMAGE]",2026-12-24 19:08,neutral,1,buying_selling
+P0874,ở HD2 có chỗ nào makeup daily để đi date không ạ,2026-12-24 19:08,neutral,0,daily_life
+P0875,Hôm thứ 2 em đi học có làm rớt có anh chị nào nhặt được không ạ [IMAGE],2026-12-24 19:04,neutral,0,daily_life
+P0876,"Mng ơi có ai chơi bóng chuyền ổn k ạ, mình muốn nhờ luyện tập chung với mình 1 hôm với hỗ trợ hôm thi luôn ạ. Ai đi được em xin phép gửi một ít tiền cafe ạ. Em là nữ ạ :((( [IMAGE]",2026-12-24 19:02,neutral,0,study
+P0877,Cho em hỏi là em được hb ACE và hb khó khăn thì em chỉ nhận được hb nào có giá trị cao hơn thôi phải không ạ? Em xin cảm ơn ạ,2026-12-24 19:00,neutral,0,academic_affairs
+P0878,"Dạ cho em hỏi thi tnvl2 cô Lê Thị Thu Hà ra những gì ạ, có phần nhận xét gì không ạ. Em cảm ơn anh/chị nhiều ạ.",2026-12-24 18:57,neutral,0,study
+P0879,"Huhu gia đình mình khó khăn nên đóng trễ hạn hp đợt 1 (10 ngày) , giờ nó cắt luôn hb khó khăn dù có giấy xác nhận với biên lai vay vốn sinh viên. Mình có mail hỏi r, có hi vọng k ạ:(((",2026-12-24 18:57,negative,0,academic_affairs
+P0880,Mình đã tạo tài khoản ngân hàng BIDV vậy thì liên kết với trường làm sao vậy ạ mình cảm ơn,2026-12-24 18:55,neutral,0,academic_affairs
+P0881,Nổ ds trợ cấp kk ròi ae ạaa,2026-12-24 18:55,neutral,0,academic_affairs
+P0882,"lúc chìu or tối tối hôm nay e cs lỡ để quên cái quần đen ko bt ở nvs khoa điện hay chỗ ghế đá gần chỗ b.vệ,acj cs nhặt đc cho e xin lại dới ạ",2026-12-24 18:49,neutral,0,daily_life
+P0883,"700+, 800+ TOEIC LÀ NHỮNG NIỀM VUI LIÊN TIẾP TỪ HỌC VIÊN GỬI VỀ ARES Mỗi tấm bảng điểm được gửi về là một lần ARES vui lây, tự hào lây Đằng sau những con số 700+, 800+ điểm là biết bao ngày cố gắng, những giờ luyện đề và cả những lần không ngừng vượt qua giới hạn của bản thân. Cảm ơn các bạn đã luôn nỗ lực và tin tưởng ARES đồng hành! Chúc mừng các chiến binh TOEIC. Mong rằng đây chỉ là khởi đầu cho thật nhiều thành công phía trước Ưu đãi cực hời cho học viên tham gia: Đăng kí nhóm 5 học viên miễn phí 1 Giảm ngay 500k/ bạn khi đăng kí nhóm từ 2 bạn Học lại & ôn tập hoàn toàn miễn phí đến khi đạt chuẩn Nhắn ARES để bắt đầu hành trình TOEIC của bạn nhé! [IMAGE]",2026-12-24 18:48,neutral,1,buying_selling
+P0884,"mấy anh chị ơi, cho em hỏi để đăng kí mấy cái học bổng thì mình đăng kí qua đâu và thời gian như thế nào ạa",2026-12-24 18:36,neutral,0,academic_affairs
+P0885,Mn cho em hỏi quyết định kỷ luật ở những kỳ trước mình xem ở mục nào trên trang online vậy ạ. Em cảm ơn,2026-12-24 18:35,neutral,0,academic_affairs
+P0886,Mọi người cho mình hỏi 138 người chưa phản hồi tài khoản ngân hàng trong mail đó làm sao để biết mình có dính trong đó không vậy ạ.,2026-12-24 18:26,neutral,0,academic_affairs
+P0887,Lịch sử có lặp lại? [IMAGE],2026-12-24 18:23,neutral,0,other
+P0888,"Nói mng đừng chửi chớ sao AVDR trg mình ko tạo điều kiện nộp lúc nào cx đc nhỉ. Cứ phải theo đợt, mình ko nắm rõ đợt nên đầu tháng 1 mới thi. Mà đợt 2 tận cuối tháng 4",2026-12-24 18:18,neutral,0,academic_affairs
+P0889,Cho em hỏi là mình tập trung ở trường 5h sáng rồi mới đi qua Quảng trường phường Dĩ An đúng không ạ? Và tầm mấy giờ mình sẽ xong ạ. [IMAGE],2026-12-24 18:15,neutral,0,events
+P0890,"Các bạn sinh viên IT đang cần chỗ xác nhận thực tập thì ib anh nha! Sắp tốt nghiệp, chưa có nơi thực tập, chưa có dấu mộc xác nhận. Đã đến lúc tính lại? Năm cuối là lúc nhiều bạn cùng lúc phải lo ba việc: đủ điều kiện thực tập tốt nghiệp, có sản phẩm để bảo vệ, và chuẩn bị CV đi làm. Ba việc ấy mà làm rời rạc thì rất dễ trễ nhịp. OJT Level 3 của R2S gom cả ba vào một lộ trình 4 tháng: Tuần 1–2, Onboarding: cài môi trường, Git Flow, coding guideline, làm quen quy trình team. Tuần 3–15, Làm module sản phẩm: Spring Boot, Redis, Docker, CI/CD, Testcontainers, làm việc theo Sprint cùng team. Tuần 16, Defense & Career: chuẩn hóa GitHub/README, phân tích JD, tối ưu CV, mock interview với mentor. Điểm chốt: Hỗ trợ dấu mộc xác nhận thực tập tốt nghiệp và hoàn thành hồ sơ ứng tuyển Junior, không chỉ là một chứng chỉ tham gia, mà có dự án và tài liệu đi kèm để bạn tự tin bảo vệ. Phù hợp với sinh viên năm 3–4 và bạn mới ra trường. #ThucTapTotNghiep #OJT #R2SAcademy #SinhVienIT [IMAGE]",2026-12-24 18:07,neutral,1,buying_selling
+P0891,Mình tốt nghiệp ngày 8/1 tớI nhưng hbkkht do mình tài khoản ngân hàng mình bị khoá nhưng gần tới ngày nhận mình đã lên đổi nhưng tớI giờ vẫn chưa nhận được tiền . Mình đã lên trường rất nhiều lần nhưng không được giải quyết . giờ mình phải làm sao mọi người,2026-12-24 18:05,neutral,0,academic_affairs
+P0892,Cho mình hỏi học bổng khó khăn có danh sách ha gì chưa ạ?,2026-12-24 18:04,neutral,0,academic_affairs
+P0893,Tìm đồng đội lý 2 7h30 ngày 11/1 phòng A208,2026-12-24 18:01,neutral,0,study
+P0894,"Có ai đi metro mà được tính lượt đi ở hồ sơ xanh k ạ?, tại mình đi = thẻ tháng hssv mà không thấy tính lượt đi trên hồ sơ xanh ạ. Ai đã đi được chỉ mình với ạ, mình cảm ơn nhiềuu",2026-12-24 18:00,neutral,0,academic_affairs
+P0895,Mình có mua dư 2 bộ này pass 25k Gdtt tại trường hoặc KTX D2 Bạn bàn nào mua thì cmt sđt hoặc chấm liên hệ nha. [IMAGE],2026-12-24 17:57,neutral,1,buying_selling
+P0896,"Ủa mọi người sao nay có oonh nào ở quê gọi kêu trường gửi đơn hàng gì về nhà, có ai bị k ạ",2026-12-24 17:56,neutral,0,daily_life
+P0897,Mn cho mình hỏi cái đi xe bus xem đâu v ạ. Trên mail tìm k thấy( mình cảm ơn),2026-12-24 17:48,neutral,0,academic_affairs
+P0898,ngoài 2 trường lê ở vũng tàu thì còn slot tvts trường nào nữa không ạ cho em đi với,2026-12-24 17:45,neutral,0,events
+P0899,"Đi xe bus quét thẻ sv sao của em ko tính lượt đc v ạ, dùng mã trong app thì tính",2026-12-24 17:39,neutral,0,academic_affairs
+P0900,Cục sạc ai bỏ quên ở beehive chiều nay liên hệ nhé [IMAGE],2026-12-24 17:29,neutral,0,daily_life
+P0901,Cục sạc ai bỏ quên ở beehive chiều nay liên hệ nhé [IMAGE],2026-12-24 17:29,neutral,0,daily_life
+P0902,mấy bạn với Anh/Chị nào đang quy đổi ngoại ngữ miễn avdr đợt tháng 12 này cho mình hỏi với. Là ngày 11/12 mở mình nộp rồi. Rồi 17/12 đưa ra quyết định quy đổi mới (yêu cầu cao hơn) vậy chứng chỉ mình nộp đang chờ xử lí. Còn sử dụng quy định củ không. Ai hỏi trực tiếp phòng đào tạo cho mình xin tí thông tin với ạ!,2026-12-24 17:15,neutral,0,academic_affairs
+P0903,Mọi người cho em hỏi ngày mai gần trường mình còn chỗ nào còn chơi noel được không ạ . Em cảm ơn,2026-12-24 17:09,neutral,0,daily_life
+P0904,"Có ai có file hoặc tờ a4 tổng hợp công thức xác xuất thống kê với sức bền vật liệu không ạ,cho mình xin với",2026-12-24 17:08,neutral,0,study
+P0905,"Mình có để quên con chuột logitech ở bàn đối diện chỗ ghế lười kv nữ, ai thấy cho mình xin lại cái đó cần usb mới sài đc mồ",2026-12-24 16:53,negative,0,daily_life
+P0906,Đi bus xuống trạm liên tục rồi lại lên có được tính 1 lần ko ạ.,2026-12-24 17:04,neutral,0,academic_affairs
+P0907,Mình nhặt đc cái này ở khu A phòng A10x ai để quên lh lấy lại nha [IMAGE],2026-12-24 17:02,neutral,0,daily_life
+P0908,Làm sp còn dư nên em pass 10 cục pin 18650 full new ạ [IMAGE],2026-12-24 16:46,neutral,1,buying_selling
+P0909,"Có bạn nào đợt 1 thi nhập môn lập trình C/C++ không, chỉ mình cách ôn tập với",2026-12-24 16:43,neutral,0,study
+P0910,"Cần sự giúp đỡ Hello mình là nữ nên bị mù công nghê PC của mình có kết nối loa bằng dây cắm thẳng vào thùng PC, và có phích cắm riêng (mình chỉ biết mô tả cụ thể để mn dễ hình dung) Nhưng mình lúc xài tai nghe mình chỉ nghe được chứ không mic được, PC mình có 2 cổng loa và mic, mình cũng mua jack chuyển đổi nhưng vẫn không mic được Bạn nào rành thì chỉ giúp mình với nhe. Mình cảm ơn nhiều",2026-12-27 00:19,neutral,0,daily_life
+P0911,SOS Anh chị cho em hỏi có ai từng làm báo cáo số liệu thống kê môn tin học ứng dụng rồi. Có thể chỉ em hướng làm bài không ạ. Em đi học đầy đủ nhưng vẫn chưa biết bắt đầu từ đâu,2026-12-26 23:56,neutral,0,study
+P0912,avgt 1 thi có dễ k ạ mng,2026-12-26 23:53,neutral,0,study
+P0913,dạ mình cần người kèm toán 1 giá hạt dẻ để thi cuối kỳ ạ. 7/1 mình thi rồi,2026-12-26 21:56,neutral,0,buying_selling
+P0914,mẹo solidworks Vẽ SOLIDWORKS mà cứ rê chuột đi tìm lệnh thì mất khá nhiều thời gian. Tập quen 8 phím này trước: S: mở thanh lệnh nhanh ngay cạnh con trỏ F: thu phóng để thấy lại toàn bộ mô hình G: bật kính lúp soi chi tiết nhỏ Ctrl + 8: nhìn thẳng vào mặt đang chọn Ctrl + 7: về góc nhìn ba chiều Shift + phím mũi tên: xoay mô hình đúng 90 độ Ctrl + B: cập nhật mô hình sau khi sửa Enter: lặp lại lệnh vừa dùng Muốn đổi phím theo ý mình thì vào Tools > Customize > Keyboard. Bảng phím tắt đầy đủ mình để ở bình luận. #hoccokhi #solidworks #phimtatsolidworks #thietkecokhi #cokhi,2026-12-26 20:55,neutral,0,study
+P0915,Mình cần tìm thư mời dự lễ tốt nghiệp chiều 10/1 ai có pass lại cho mình với ạ,2026-12-26 19:20,neutral,0,buying_selling
+P0916,"Mình cần tìm 1 thư mời phụ huynh lễ tốt nghiệp vào ngày 10/01 ca chiều. Bạn nào có nhu cầu cần pass để lại cmt dưới nhé, mình sẽ chủ động ib. Cảm ơn các bạn.",2026-12-26 18:03,neutral,0,buying_selling
+P0917,Cho em hỏi là ngoài cờ vua còn môn thể chất nào mà nhẹ nhàng dễ qua không ạ ( em là nữ thể lực cũng phải quá tốt ạ). Mong được trả lời ạ,2026-12-26 09:10,neutral,0,study
+P0918,cho em hnay có ai học thầy chương khoa ck trên trường k ạ,2026-12-26 09:09,neutral,0,study
+P0919,"cho em hỏi đề thi lý 1 có cho sẵn mấy cái như nhiệt dung riêng, nhiệt hoá hơi riêng không ạ, hay mình phải ghi cái đó ra cheatsheet ạ",2026-12-25 22:58,neutral,0,study
+P0920,Bữa thấy bạn nào cần ib [IMAGE],2026-12-24 14:50,neutral,0,other
+P0921,bạn nào k26 mới thi xong vật lí 1 hệ chất lượng cao của thầy hùng review đề cho mình với ạ huhuhu:((((((.Mình cảm ơn ạ,2026-12-24 14:55,neutral,0,study
+P0922,"Mình thiếu 20 CTXH có bạn nào nhận đi dùm bus multigo ko ạ ,",2026-12-24 14:57,neutral,1,buying_selling
+P0923,Dạ mình cần tìm 1 người dạy toán 1,2026-12-24 15:12,neutral,0,buying_selling
+P0924,Cần pass ạ 40k [IMAGE],2026-12-24 15:17,neutral,1,buying_selling
+P0925,"Dạ a/c ơi cho e hỏi ạ, tài khoản ngân hàng vcb của em vẫn chuyển/nhận tiền bình thường, chỉ là cái sim điện thoại lúc lập thẻ bị mất thì lúc nhânj hbkkht có ảnh hưởng gì ko ạ?",2026-12-24 10:25,neutral,0,academic_affairs
+P0926,"Hi mọi người, chuyện là sắp tốt nghiệp rồi, em muốn mua bạn quy làm quà đáp lễ. Anh chị cho em xin vài chỗ bán bánh quy giá hạt dẻ với ạ. Em cảm ơn",2026-12-24 10:31,neutral,0,buying_selling
+P0927,thg nào uống monster nhiều nhất ra A307 gặp tao,2026-12-24 10:47,neutral,0,daily_life
+P0928,A chị đã thi môn vật liệu đại cương cho em xin cheat sheet hay kinh nghiệm nên chép gì vào với ạ,2026-12-24 10:35,neutral,0,study
+P0929,Có bạn nào đợt 1 học cô Trang dạy môn an toàn hoá chất cho mình xin đề kiểm tra quá trình với ạ,2026-12-24 10:30,neutral,0,study
+P0930,"Bạn nào để quên tai nghe bên v501 qua lấy . Nam thì một nụ hôn lốc xoáy , nữ 1 lốc sting !!!",2026-12-24 10:22,neutral,0,daily_life
+P0931,Các bạn SV sắp ra trường hoặc các bạn đã đi làm: XÂY DỰNG. Muốn về Quy Nhơn làm việc công trình cho gần nhà thì ib mình giới thiệu nhé. Bạn mình đang cần tuyển!,2026-12-24 10:21,neutral,1,buying_selling
+P0932,mình nhận đi xe bus lấy 5d ctxh cho tuần này ( phí 15k) Bạn nào đồng ý thì cmt “đồng ý “hoặc sdt để mình liên hệ nha,2026-12-24 10:18,neutral,1,buying_selling
+P0933,Mọi người cho mình xin chỗ in sash tốt nghiệp uy tín với,2026-12-24 10:15,neutral,0,buying_selling
+P0934,"cho em hỏi môn vật liệu học 2 tín thì có cầm a4 vô được không ạ, sao thầy em bảo được mà em nhớ thi tn k được 🫪",2026-12-24 10:15,neutral,0,study
+P0935,"Có ai nhận đi bus hộ ko 5đ /30k ( 15-20đ) Để sdt dưới cmt , tuần cuối check đủ mới c khoản",2026-12-23 20:09,neutral,0,buying_selling
+P0936,"lí 1 ngoài câu nhiệt (2Đ) với lí thuyết hên xui(1Đ) thì có những dạng nào chắc chắn ra nữa không ạ em bất lực quá hi vọng đc chỉ giáo hướng ôn dạng bt ạ, ai có file lt gì kh e xin với",2026-12-28 18:12,negative,0,study
+P0937,"Ac thiết kế cho e hỏi gần trg có chỗ nào in bài rẻ mà màu ổn k ạ?
+E đi in bài 72 ý tưởng, vs cho e xin loại giấy nào phù hợp bài này
+Em cám ơn nhìu hihi",2026-12-28 18:27,neutral,0,study
+P0938,Ae nào vibe code quả dating ute giống với dating vnu vứi ạ 🥹,2026-12-28 14:58,neutral,0,daily_life
+P0939,Làm sao tán trai khoa X ạ?,2026-12-27 21:26,neutral,0,daily_life
+P0940,tóp píc: bảo vệ đồ án tốt nghiệp,2026-12-28 15:56,neutral,0,academic_affairs
+P0941,"Mn cho em hỏi cấp thoát nước ôn gì ạ
+Ai có tài liệu cho em xin với 🥲🥲",2026-12-28 17:36,neutral,0,study
+P0942,Em có thể đến chổ nào để hỏi học lái xe ở trường mình thế ạ,2026-12-28 18:16,neutral,0,buying_selling
+P0943,"Triết học Mác Lê Nin
+xin chào mọi người hiện tại sắp đến kì thi cuối kì và mình sắp thi môn Triết học mác lê nin mình và gemini pro đã làm một web khá chỉn chu để ôn tập và học vẹt cho thuộc rồi thi, mình đã lấy tài liệu từ hơn 1000 câu triết và 100 câu trọng tâm giáo viên gửi để lập lên một bộ trắc nghiệm không trùng 1 câu nào để mọi người học, kiến thức phủ toàn bộ 3 chương và có thi thử, mình hiện tại bán với giá 5 cá xài cả đời mọi người có nhu cầu ủng hộ mình với nha
+bạn nào có nhu cầu thì thả sdt zalo mình sẽ tự động liên hệ nha",2026-12-28 12:35,neutral,1,buying_selling
+P0944,Làm s bt thứ hạng tốt nghiệp của mình vậy mn?,2026-12-28 17:40,neutral,0,academic_affairs
+P0945,cơ lưu chất ứng dụng cuối kì thường như nào và đề ôn sao ạ,2026-12-28 18:15,neutral,0,study
+P0946,Mọi người ơi cho em hỏi Thầy Liêm dạy toán 3 còn dạy buổi nào trong tuần ko ạ,2026-12-28 18:14,neutral,0,academic_affairs
+P0947,dạ anh chị cho em xin cheat sheet môn vật lý 1 với ạ huhu,2026-12-28 16:36,negative,0,study
+P0948,Mình pass nhanh áo khoa với áo thực tập,2026-12-28 13:41,neutral,1,buying_selling
+P0949,Môn LSĐ với CNXH thì mình ôn các file 100 câu thầy cô gửi thì có khả năng đạt 7đ không ạ,2026-12-28 16:24,neutral,0,study
+P0950,"Dạ mấy anh chị ơi, cho em hỏi là sao điểm của em có hết rồi mà web vẫn chia điểm cuối kì ra vậy ạ, em thấy nó lỗi cũng phải hơn 1 tuần rồi, có anh chị nào gặp trường hợp này chưa vậy ạ",2026-07-28 18:35,neutral,0,academic_affairs
+P0951,Dạ cho e hỏi các đề hoá đại cương mấy năm trước lấy ở đâu vậy ạ,2026-12-27 16:22,neutral,0,study
+P0952,Mn cho em hỏi ktra toán 2 của thầy Lê Thanh Cường có căng lắm k ạ. Em cảm ơn,2026-12-28 13:41,neutral,0,study
+P0953,"Xin chào mọi người, vài ngày nữa là tết Tây rùi mà mình chưa có dịp về miền Tây nên nhân dịp này mình nhận chuyến đi từ Sg về Miền Tây hoặc các tỉnh gần HCM giá hạt rẻ hơn Apps ạ. Mục đích về chơi là chính nên nếu bạn nào có nhu cầu đi xe máy thay vì đi xe đò thì cân nhắc liên hệ mình nha
+
+Mình cảm ơn mọi người vì đã đọc bài ạ",2026-12-28 13:41,neutral,1,buying_selling
