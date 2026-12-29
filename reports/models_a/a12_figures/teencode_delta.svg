@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="866" viewBox="0 0 1040 866" role="img"><title>Teencode: ON − OFF</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="32" font-family="Arial, sans-serif" font-size="23" fill="#172554" text-anchor="start">Teencode: ON − OFF</text>
+<text x="24" y="56" font-family="Arial, sans-serif" font-size="15" fill="#475569" text-anchor="start">Macro F1 (điểm phần trăm) • dương: ON tốt hơn</text>
+<rect x="24" y="73" width="17" height="14" rx="3" fill="#2563eb"/>
+<text x="48" y="86" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Train CV</text>
+<rect x="264" y="73" width="17" height="14" rx="3" fill="#d97706"/>
+<text x="288" y="86" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Validation</text>
+<line x1="270.0" y1="110" x2="270.0" y2="835" stroke="#e2e8f0"/>
+<text x="270.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">-5</text>
+<line x1="447.5" y1="110" x2="447.5" y2="835" stroke="#e2e8f0"/>
+<text x="447.5" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">-2.5</text>
+<line x1="625.0" y1="110" x2="625.0" y2="835" stroke="#64748b"/>
+<text x="625.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">0</text>
+<line x1="802.5" y1="110" x2="802.5" y2="835" stroke="#e2e8f0"/>
+<text x="802.5" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">2.5</text>
+<line x1="980.0" y1="110" x2="980.0" y2="835" stroke="#e2e8f0"/>
+<text x="980.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">5</text>
+<text x="24" y="141" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Post Topic</text>
+<rect x="625.00" y="129" width="29.69" height="13" rx="2" fill="#2563eb"/>
+<text x="659.6853323686445" y="140" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.4</text>
+<rect x="617.77" y="148" width="7.23" height="13" rx="2" fill="#d97706"/>
+<text x="612.7686529231155" y="159" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-0.1</text>
+<text x="24" y="199" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Post Topic</text>
+<rect x="619.90" y="187" width="5.10" height="13" rx="2" fill="#2563eb"/>
+<text x="614.8990454584315" y="198" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-0.1</text>
+<rect x="557.50" y="206" width="67.50" height="13" rx="2" fill="#d97706"/>
+<text x="552.4960253107083" y="217" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-1.0</text>
+<text x="24" y="257" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Post Sentiment</text>
+<rect x="625.00" y="245" width="79.48" height="13" rx="2" fill="#2563eb"/>
+<text x="709.4816833887622" y="256" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+1.1</text>
+<rect x="625.00" y="264" width="0.00" height="13" rx="2" fill="#d97706"/>
+<text x="630.0" y="275" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.0</text>
+<text x="24" y="315" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Post Sentiment</text>
+<rect x="625.00" y="303" width="124.31" height="13" rx="2" fill="#2563eb"/>
+<text x="754.3101895250692" y="314" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+1.8</text>
+<rect x="578.73" y="322" width="46.27" height="13" rx="2" fill="#d97706"/>
+<text x="573.7286324786327" y="333" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-0.7</text>
+<text x="24" y="373" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Post Spam</text>
+<rect x="625.00" y="361" width="18.55" height="13" rx="2" fill="#2563eb"/>
+<text x="648.5452580639766" y="372" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.3</text>
+<rect x="625.00" y="380" width="0.00" height="13" rx="2" fill="#d97706"/>
+<text x="630.0" y="391" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.0</text>
+<text x="24" y="431" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Post Spam</text>
+<rect x="625.00" y="419" width="53.32" height="13" rx="2" fill="#2563eb"/>
+<text x="683.3191574472527" y="430" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.8</text>
+<rect x="479.95" y="438" width="145.05" height="13" rx="2" fill="#d97706"/>
+<text x="474.9465612286443" y="449" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-2.0</text>
+<text x="24" y="489" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Comment Role</text>
+<rect x="618.69" y="477" width="6.31" height="13" rx="2" fill="#2563eb"/>
+<text x="613.6866636009502" y="488" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-0.1</text>
+<rect x="625.00" y="496" width="1.63" height="13" rx="2" fill="#d97706"/>
+<text x="631.634835573183" y="507" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.0</text>
+<text x="24" y="547" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Comment Role</text>
+<rect x="625.00" y="535" width="71.69" height="13" rx="2" fill="#2563eb"/>
+<text x="701.6881340910993" y="546" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+1.0</text>
+<rect x="519.97" y="554" width="105.03" height="13" rx="2" fill="#d97706"/>
+<text x="514.9704035156749" y="565" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-1.5</text>
+<text x="24" y="605" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Comment Sentiment</text>
+<rect x="612.42" y="593" width="12.58" height="13" rx="2" fill="#2563eb"/>
+<text x="607.4213985738451" y="604" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-0.2</text>
+<rect x="625.00" y="612" width="54.05" height="13" rx="2" fill="#d97706"/>
+<text x="684.0470151086514" y="623" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.8</text>
+<text x="24" y="663" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Comment Sentiment</text>
+<rect x="592.98" y="651" width="32.02" height="13" rx="2" fill="#2563eb"/>
+<text x="587.9806553169491" y="662" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-0.5</text>
+<rect x="471.17" y="670" width="153.83" height="13" rx="2" fill="#d97706"/>
+<text x="466.17175383177994" y="681" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-2.2</text>
+<text x="24" y="721" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Comment Spam</text>
+<rect x="625.00" y="709" width="60.38" height="13" rx="2" fill="#2563eb"/>
+<text x="690.3789847108501" y="720" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.9</text>
+<rect x="625.00" y="728" width="141.65" height="13" rx="2" fill="#d97706"/>
+<text x="771.6461640474998" y="739" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+2.0</text>
+<text x="24" y="779" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Comment Spam</text>
+<rect x="450.27" y="767" width="174.73" height="13" rx="2" fill="#2563eb"/>
+<text x="445.2706059012255" y="778" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-2.5</text>
+<rect x="625.00" y="786" width="162.20" height="13" rx="2" fill="#d97706"/>
+<text x="792.2018083878415" y="797" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+2.3</text>
+</svg>

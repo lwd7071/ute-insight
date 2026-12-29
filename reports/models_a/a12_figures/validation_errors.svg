@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="518" viewBox="0 0 1040 518" role="img"><title>Tỷ lệ dự đoán sai</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="32" font-family="Arial, sans-serif" font-size="23" fill="#172554" text-anchor="start">Tỷ lệ dự đoán sai</text>
+<text x="24" y="56" font-family="Arial, sans-serif" font-size="15" fill="#475569" text-anchor="start">Provisional Validation (%) • mẫu Post: 141; Comment: 475</text>
+<rect x="24" y="73" width="17" height="14" rx="3" fill="#2563eb"/>
+<text x="48" y="86" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB</text>
+<rect x="264" y="73" width="17" height="14" rx="3" fill="#d97706"/>
+<text x="288" y="86" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN</text>
+<line x1="270.0" y1="110" x2="270.0" y2="487" stroke="#64748b"/>
+<text x="270.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">0</text>
+<line x1="447.5" y1="110" x2="447.5" y2="487" stroke="#e2e8f0"/>
+<text x="447.5" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">25</text>
+<line x1="625.0" y1="110" x2="625.0" y2="487" stroke="#e2e8f0"/>
+<text x="625.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">50</text>
+<line x1="802.5" y1="110" x2="802.5" y2="487" stroke="#e2e8f0"/>
+<text x="802.5" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">75</text>
+<line x1="980.0" y1="110" x2="980.0" y2="487" stroke="#e2e8f0"/>
+<text x="980.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">100</text>
+<text x="24" y="141" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Post Topic</text>
+<rect x="270.00" y="129" width="140.99" height="13" rx="2" fill="#2563eb"/>
+<text x="415.9929078014185" y="140" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">19.9</text>
+<rect x="270.00" y="148" width="191.35" height="13" rx="2" fill="#d97706"/>
+<text x="466.34751773049646" y="159" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">27.0</text>
+<text x="24" y="199" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Post Sentiment</text>
+<rect x="270.00" y="187" width="90.64" height="13" rx="2" fill="#2563eb"/>
+<text x="365.63829787234044" y="198" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">12.8</text>
+<rect x="270.00" y="206" width="80.57" height="13" rx="2" fill="#d97706"/>
+<text x="355.5673758865248" y="217" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">11.3</text>
+<text x="24" y="257" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Post Spam</text>
+<rect x="270.00" y="245" width="40.28" height="13" rx="2" fill="#2563eb"/>
+<text x="315.2836879432624" y="256" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">5.7</text>
+<rect x="270.00" y="264" width="40.28" height="13" rx="2" fill="#d97706"/>
+<text x="315.2836879432624" y="275" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">5.7</text>
+<text x="24" y="315" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Comment Role</text>
+<rect x="270.00" y="303" width="343.79" height="13" rx="2" fill="#2563eb"/>
+<text x="618.7894736842105" y="314" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">48.4</text>
+<rect x="270.00" y="322" width="310.91" height="13" rx="2" fill="#d97706"/>
+<text x="585.9052631578948" y="333" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">43.8</text>
+<text x="24" y="373" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Comment Sentiment</text>
+<rect x="270.00" y="361" width="152.46" height="13" rx="2" fill="#2563eb"/>
+<text x="427.46315789473687" y="372" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">21.5</text>
+<rect x="270.00" y="380" width="103.14" height="13" rx="2" fill="#d97706"/>
+<text x="378.13684210526316" y="391" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">14.5</text>
+<text x="24" y="431" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Comment Spam</text>
+<rect x="270.00" y="419" width="35.87" height="13" rx="2" fill="#2563eb"/>
+<text x="310.87368421052633" y="430" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">5.1</text>
+<rect x="270.00" y="438" width="37.37" height="13" rx="2" fill="#d97706"/>
+<text x="312.36842105263156" y="449" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">5.3</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="518" viewBox="0 0 1040 518" role="img"><title>Context: Post + Comment − Comment-only</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="32" font-family="Arial, sans-serif" font-size="23" fill="#172554" text-anchor="start">Context: Post + Comment − Comment-only</text>
+<text x="24" y="56" font-family="Arial, sans-serif" font-size="15" fill="#475569" text-anchor="start">Macro F1 (điểm phần trăm) • dương: ON tốt hơn</text>
+<rect x="24" y="73" width="17" height="14" rx="3" fill="#2563eb"/>
+<text x="48" y="86" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Train CV</text>
+<rect x="264" y="73" width="17" height="14" rx="3" fill="#d97706"/>
+<text x="288" y="86" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">Validation</text>
+<line x1="270.0" y1="110" x2="270.0" y2="487" stroke="#e2e8f0"/>
+<text x="270.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">-10</text>
+<line x1="447.5" y1="110" x2="447.5" y2="487" stroke="#e2e8f0"/>
+<text x="447.5" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">-5</text>
+<line x1="625.0" y1="110" x2="625.0" y2="487" stroke="#64748b"/>
+<text x="625.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">0</text>
+<line x1="802.5" y1="110" x2="802.5" y2="487" stroke="#e2e8f0"/>
+<text x="802.5" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">5</text>
+<line x1="980.0" y1="110" x2="980.0" y2="487" stroke="#e2e8f0"/>
+<text x="980.0" y="106" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">10</text>
+<text x="24" y="141" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Comment Role</text>
+<rect x="581.33" y="129" width="43.67" height="13" rx="2" fill="#2563eb"/>
+<text x="576.3310917520479" y="140" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-1.2</text>
+<rect x="616.96" y="148" width="8.04" height="13" rx="2" fill="#d97706"/>
+<text x="611.9628656327684" y="159" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-0.2</text>
+<text x="24" y="199" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Comment Role</text>
+<rect x="557.67" y="187" width="67.33" height="13" rx="2" fill="#2563eb"/>
+<text x="552.6733654721295" y="198" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-1.9</text>
+<rect x="625.00" y="206" width="73.70" height="13" rx="2" fill="#d97706"/>
+<text x="703.7048399794022" y="217" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+2.1</text>
+<text x="24" y="257" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Comment Sentiment</text>
+<rect x="560.11" y="245" width="64.89" height="13" rx="2" fill="#2563eb"/>
+<text x="555.1050914109916" y="256" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-1.8</text>
+<rect x="351.91" y="264" width="273.09" height="13" rx="2" fill="#d97706"/>
+<text x="346.9097518038838" y="275" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-7.7</text>
+<text x="24" y="315" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Comment Sentiment</text>
+<rect x="573.39" y="303" width="51.61" height="13" rx="2" fill="#2563eb"/>
+<text x="568.3908203228465" y="314" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-1.5</text>
+<rect x="570.92" y="322" width="54.08" height="13" rx="2" fill="#d97706"/>
+<text x="565.9239690190747" y="333" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-1.5</text>
+<text x="24" y="373" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">NB / Comment Spam</text>
+<rect x="561.01" y="361" width="63.99" height="13" rx="2" fill="#2563eb"/>
+<text x="556.0088669075001" y="372" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-1.8</text>
+<rect x="625.00" y="380" width="1.51" height="13" rx="2" fill="#d97706"/>
+<text x="631.5136674919281" y="391" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="start">+0.0</text>
+<text x="24" y="431" font-family="Arial, sans-serif" font-size="15" fill="#172554" text-anchor="start">KNN / Comment Spam</text>
+<rect x="551.29" y="419" width="73.71" height="13" rx="2" fill="#2563eb"/>
+<text x="546.2893974562821" y="430" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-2.1</text>
+<rect x="468.26" y="438" width="156.74" height="13" rx="2" fill="#d97706"/>
+<text x="463.25661358874254" y="449" font-family="Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">-4.4</text>
+</svg>
