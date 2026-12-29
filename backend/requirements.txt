@@ -1,0 +1,6 @@
+# Install alongside requirements-data.txt from the repository root.
+fastapi==0.170.1
+pydantic==2.14.4
+uvicorn==0.58.0
+httpx==0.28.1
+pytest==9.2.0

@@ -1,0 +1,864 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "UTE Insight",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/posts": {
+      "get": {
+        "summary": "Posts",
+        "operationId": "posts_api_v1_posts_get",
+        "parameters": [
+          {
+            "name": "entity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "post",
+                "comment"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Entity"
+            }
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "train",
+                "validation"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Split"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "default": "",
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "post": {
+        "summary": "Search",
+        "operationId": "search_api_v1_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predict": {
+      "post": {
+        "summary": "Predict",
+        "operationId": "predict_api_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "naive_bayes",
+                  "knn",
+                  "logistic_regression",
+                  "svm",
+                  "decision_tree",
+                  "random_forest"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "post_topic",
+                  "post_sentiment",
+                  "post_spam",
+                  "comment_role",
+                  "comment_sentiment",
+                  "comment_spam"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ApiError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "dataset_version": {
+            "type": "string",
+            "title": "Dataset Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset_version"
+        ],
+        "title": "HealthResponse"
+      },
+      "PostListItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "entity": {
+            "type": "string",
+            "enum": [
+              "post",
+              "comment"
+            ],
+            "title": "Entity"
+          },
+          "post_id": {
+            "type": "string",
+            "title": "Post Id"
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "train",
+              "validation"
+            ],
+            "title": "Split"
+          },
+          "text_basic": {
+            "type": "string",
+            "title": "Text Basic"
+          },
+          "text_clean": {
+            "type": "string",
+            "title": "Text Clean"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "academic_affairs",
+                  "study",
+                  "buying_selling",
+                  "daily_life",
+                  "events",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "comment_role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "answer",
+                  "follow_up_question",
+                  "other_opinion",
+                  "thank_you"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment Role"
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "title": "Sentiment"
+          },
+          "is_spam": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "title": "Is Spam"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "entity",
+          "post_id",
+          "split",
+          "text_basic",
+          "text_clean",
+          "sentiment",
+          "is_spam"
+        ],
+        "title": "PostListItem"
+      },
+      "PostsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PostListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "PostsResponse"
+      },
+      "PredictRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "post",
+              "comment"
+            ],
+            "title": "Entity Type",
+            "default": "post"
+          },
+          "model_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "naive_bayes",
+                "knn",
+                "logistic_regression",
+                "svm",
+                "decision_tree",
+                "random_forest"
+              ]
+            },
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Model Ids"
+          },
+          "task_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "post_topic",
+                "post_sentiment",
+                "post_spam",
+                "comment_role",
+                "comment_sentiment",
+                "comment_spam"
+              ]
+            },
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Task Ids"
+          },
+          "selection": {
+            "type": "string",
+            "enum": [
+              "compare",
+              "best"
+            ],
+            "title": "Selection",
+            "default": "compare"
+          },
+          "include_explanation": {
+            "type": "boolean",
+            "title": "Include Explanation",
+            "default": false
+          },
+          "parent_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "model_ids",
+          "task_ids"
+        ],
+        "title": "PredictRequest"
+      },
+      "PredictResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "post",
+              "comment"
+            ],
+            "title": "Entity Type"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/PredictionItem"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiError"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "entity_type",
+          "predictions"
+        ],
+        "title": "PredictResponse"
+      },
+      "PredictionItem": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "enum": [
+              "naive_bayes",
+              "knn",
+              "logistic_regression",
+              "svm",
+              "decision_tree",
+              "random_forest"
+            ],
+            "title": "Model Id"
+          },
+          "task_id": {
+            "type": "string",
+            "enum": [
+              "post_topic",
+              "post_sentiment",
+              "post_spam",
+              "comment_role",
+              "comment_sentiment",
+              "comment_spam"
+            ],
+            "title": "Task Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "score_type": {
+            "type": "string",
+            "enum": [
+              "probability_uncalibrated",
+              "decision_score",
+              "not_available"
+            ],
+            "title": "Score Type",
+            "default": "not_available"
+          },
+          "score_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Value"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "context_used": {
+            "type": "boolean",
+            "title": "Context Used",
+            "default": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "planned",
+              "unavailable",
+              "error"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "task_id",
+          "status"
+        ],
+        "title": "PredictionItem"
+      },
+      "SearchFilters": {
+        "properties": {
+          "hide_spam": {
+            "type": "boolean",
+            "title": "Hide Spam",
+            "default": true
+          },
+          "prefer_answers": {
+            "type": "boolean",
+            "title": "Prefer Answers",
+            "default": true
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "academic_affairs",
+                  "study",
+                  "buying_selling",
+                  "daily_life",
+                  "events",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SearchFilters"
+      },
+      "SearchHit": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "post_id": {
+            "type": "string",
+            "title": "Post Id"
+          },
+          "doc_type": {
+            "type": "string",
+            "enum": [
+              "post",
+              "comment"
+            ],
+            "title": "Doc Type"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "parent_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Text"
+          },
+          "relevance_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Relevance Score"
+          },
+          "label_source": {
+            "type": "string",
+            "enum": [
+              "gold",
+              "predicted"
+            ],
+            "title": "Label Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "post_id",
+          "doc_type",
+          "text",
+          "relevance_score",
+          "label_source"
+        ],
+        "title": "SearchHit"
+      },
+      "SearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Query"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 10
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "post_and_comment",
+              "post_only",
+              "comment_only"
+            ],
+            "title": "Mode",
+            "default": "post_and_comment"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/SearchFilters"
+          },
+          "label_source": {
+            "type": "string",
+            "enum": [
+              "gold",
+              "predicted"
+            ],
+            "title": "Label Source",
+            "default": "gold"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "SearchRequest"
+      },
+      "SearchResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SearchHit"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiError"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "results",
+          "total"
+        ],
+        "title": "SearchResponse"
+      },
+      "ValidationErrorResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "const": "invalid_request",
+            "title": "Code",
+            "default": "invalid_request"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationIssue"
+            },
+            "type": "array",
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message",
+          "details"
+        ],
+        "title": "ValidationErrorResponse"
+      },
+      "ValidationIssue": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "type"
+        ],
+        "title": "ValidationIssue"
+      }
+    }
+  }
+}
