@@ -1,0 +1,203 @@
+/**
+ * Typed /api/v1 client for UTE Insight FastAPI backend (Owner B contract in PROJECT_SPEC.md §9).
+ * Uses NEXT_PUBLIC_API_BASE_URL (default: http://127.0.0.1:8000/api/v1).
+ */
+
+export const API_BASE_URL =
+  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_API_BASE_URL) ||
+  "http://127.0.0.1:8000/api/v1";
+
+export type DataSource = "api" | "local-data" | "mock";
+
+export interface ApiResult<T> {
+  ok: boolean;
+  source: DataSource;
+  data: T | null;
+  error?: string;
+}
+
+export interface HealthResponse {
+  status: string;
+  version?: string;
+  dataset_version?: string;
+}
+
+export interface SearchRequest {
+  query: string;
+  top_k?: number;
+  mode?: "post_and_comment" | "post_only" | "comment_only";
+  filters?: {
+    hide_spam?: boolean;
+    prefer_answers?: boolean;
+    topic?: string;
+  };
+  label_source?: "gold" | "predicted";
+}
+
+export interface SearchHit {
+  doc_id: string;
+  post_id?: string;
+  doc_type: "post" | "comment";
+  text: string;
+  parent_text?: string | null;
+  relevance_score: number;
+  label_source?: string;
+}
+
+export interface SearchResponse {
+  query: string;
+  results: SearchHit[];
+  total?: number;
+}
+
+export interface PredictRequest {
+  text: string;
+  entity_type?: "post" | "comment";
+  model_ids: string[];
+  task_ids: string[];
+  selection?: "compare" | "best";
+  include_explanation?: boolean;
+}
+
+export interface PredictionItem {
+  model_id: string;
+  task_id: string;
+  run_id: string | null;
+  model_version?: string | null;
+  label: string | null;
+  score_type: "probability_uncalibrated" | "decision_score" | "not_available";
+  score_value: number | null;
+  latency_ms?: number | null;
+  context_used?: boolean;
+  status: "ok" | "planned" | "unavailable" | "error";
+}
+
+export interface PredictResponse {
+  request_id?: string;
+  entity_type: "post" | "comment";
+  predictions: PredictionItem[];
+  errors?: Array<{ code: string; message: string; model_id?: string; task_id?: string }>;
+}
+
+export interface PostsListItem {
+  id: string;
+  entity: "post" | "comment";
+  post_id: string;
+  split: "train" | "validation";
+  text_basic: string;
+  text_clean: string;
+  topic?: string;
+  comment_role?: string;
+  sentiment: string;
+  is_spam: "0" | "1" | number;
+}
+
+export interface PostsListResponse {
+  items: PostsListItem[];
+  total: number;
+}
+
+async function requestJson<T>(
+  path: string,
+  init?: RequestInit,
+  timeoutMs = 3500,
+): Promise<ApiResult<T>> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...(init?.headers ?? {}),
+      },
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      return {
+        ok: false,
+        source: "mock",
+        data: null,
+        error: `HTTP ${response.status}`,
+      };
+    }
+    const payload = (await response.json()) as T;
+    return { ok: true, source: "api", data: payload };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Network unavailable";
+    return { ok: false, source: "mock", data: null, error: message };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function requestLocalJson<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> {
+  try {
+    const response = await fetch(path, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...(init?.headers ?? {}),
+      },
+    });
+    if (!response.ok) {
+      return { ok: false, source: "mock", data: null, error: `Local HTTP ${response.status}` };
+    }
+    const payload = (await response.json()) as T;
+    return { ok: true, source: "local-data", data: payload };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Local API unavailable";
+    return { ok: false, source: "mock", data: null, error: message };
+  }
+}
+
+export async function checkHealth(): Promise<ApiResult<HealthResponse>> {
+  const remote = await requestJson<HealthResponse>("/health", { method: "GET" }, 1500);
+  if (remote.ok) return remote;
+  const local = await requestLocalJson<{ available?: boolean; dataset_version?: string }>(
+    "/api/local/overview",
+    { method: "GET" },
+  );
+  if (local.ok && local.data?.available) {
+    return {
+      ok: true,
+      source: "local-data",
+      data: { status: "ok", dataset_version: local.data.dataset_version },
+    };
+  }
+  return remote;
+}
+
+export async function searchDocuments(body: SearchRequest): Promise<ApiResult<SearchResponse>> {
+  const remote = await requestJson<SearchResponse>("/search", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+  if (remote.ok) return remote;
+  return requestLocalJson<SearchResponse>("/api/local/search", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export function predictText(body: PredictRequest): Promise<ApiResult<PredictResponse>> {
+  return requestJson<PredictResponse>("/predict", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function fetchPosts(params?: {
+  entity?: "all" | "post" | "comment";
+  q?: string;
+  limit?: number;
+}): Promise<ApiResult<PostsListResponse>> {
+  const query = new URLSearchParams();
+  if (params?.entity && params.entity !== "all") query.set("entity", params.entity);
+  if (params?.q) query.set("q", params.q);
+  if (params?.limit) query.set("limit", String(params.limit));
+  const qs = query.toString() ? `?${query.toString()}` : "";
+  const remote = await requestJson<PostsListResponse>(`/posts${qs}`, { method: "GET" });
+  if (remote.ok) return remote;
+  return requestLocalJson<PostsListResponse>(`/api/local/posts${qs}`, { method: "GET" });
+}

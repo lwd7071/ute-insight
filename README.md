@@ -63,3 +63,39 @@ See [training interface v1](contracts/training.md) for model adapter/config owne
 ## Shared Registry & Inference (Validation-only)
 
 See [inference interface v1](contracts/inference.md) for the local Python provider used by Backend and Frontend integration. Run `python -m ml.registry` to build the generated local registry, then `python -m ml.inference.audit` to verify selected Validation pipelines against their saved predictions. The registry never promotes Test results or unselected experiments; missing families return explicit unavailable states. This is provisional until team freeze.
+
+## Chạy Backend và Frontend
+
+### 1. Frontend (`frontend/` — vinext + Tailwind v4)
+
+Yêu cầu Node.js 22+ (khuyến nghị Node 24). Từ thư mục gốc của repository:
+
+```bash
+cd frontend
+npm install
+
+# Chế độ phát triển (Vite + vinext hot-reload)
+npm run dev
+
+# Hoặc chạy bản production bằng vinext start
+npm run build
+npm run start
+```
+
+Mặc định Frontend đọc biến môi trường `NEXT_PUBLIC_API_BASE_URL` (mặc định `http://127.0.0.1:8000/api/v1`, xem `frontend/.env.example`) theo thứ tự ưu tiên:
+1. **FastAPI Backend (`source: api`)**: gọi trực tiếp `/api/v1/health`, `/api/v1/search`, `/api/v1/predict`, `/api/v1/posts` khi backend đang chạy.
+2. **Dữ liệu cục bộ (`source: local-data`)**: khi backend chưa chạy, tự động đọc trực tiếp `data/processed/`, `reports/` và `artifacts/models/` qua các route nội bộ `/api/local/{overview,posts,search}` (ẩn tập Test và chỉ hiển thị nội dung đã ẩn danh).
+3. **Mock fallback (`source: mock`)**: chỉ dùng khi không có cả backend lẫn dữ liệu cục bộ.
+
+### 2. Backend (`backend/` — FastAPI, Thành viên B)
+
+> **Trạng thái:** Thư mục `backend/` và `contracts/openapi.json` đang được triển khai ở workstream Thành viên B (`feat/b-backend-search`) theo `PROJECT_SPEC.md` mục 9.
+
+Sau khi `backend/` được merge vào `main`, chạy song song với Frontend trong một terminal riêng từ thư mục gốc:
+
+```bash
+# Kích hoạt virtualenv đã cài dependencies backend (FastAPI + Uvicorn)
+uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Khi server FastAPI chạy tại `http://127.0.0.1:8000` (bật CORS cho `http://localhost:5173` và `http://localhost:3000`), bấm nút làm mới ở góc dưới sidebar Frontend để tự động chuyển sang chế độ `source: api`.

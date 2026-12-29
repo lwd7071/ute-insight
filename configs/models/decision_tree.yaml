@@ -1,0 +1,14 @@
+model_id: decision_tree
+baseline_params:
+  criterion: gini
+  max_depth: 20
+  min_samples_split: 2
+  min_samples_leaf: 1
+  class_weight: null
+search_space:
+  criterion: [gini, entropy]
+  max_depth: [10, 20, 40, null]
+  min_samples_split: [2, 10]
+  min_samples_leaf: [1, 3, 5]
+  class_weight: [null, balanced]
+  ccp_alpha: [0.0, 0.0005, 0.002]
