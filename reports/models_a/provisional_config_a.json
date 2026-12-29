@@ -1,0 +1,270 @@
+{
+  "dataset_version": "csv-77e7dc2e929b",
+  "raw_sha256": {
+    "post - Sheet1.csv": "9c17696f67bc3e6a67d09852148078e88f7e932bd0f0bc81ce1afe61fe4e896a",
+    "comment - Sheet1.csv": "f6fbbc6f733bd552fd331578a3c0ceb919a2870c2465ae5a71cd6f2c8ba56861"
+  },
+  "processed_sha256": {
+    "post": "819945f93b3adf3ef0c9493fbdf16f8f7d7c9925b57be1dc9f39a5cb0217692d",
+    "comment": "387a75d7c519722b7f3bf929cfc7ed588fd60ac85c6b594ce3133ff00777c7cc"
+  },
+  "split_version": "c735a38fdb6e253952cb38f5d7667f806e8df0f8b6462680ac72cc508e7c3a1b",
+  "cv_version": "4f5020a62be90ec9f4f4e2e72c95b9637741b910bba23bfdb8bdd4c40d708b17",
+  "preprocessing_config_sha256": "93b5926de594c11a11372236d9858802d8b4a8cf697530de3d1e4525cb40cf6e",
+  "dictionary_sha256": "eb0133451296c9c9946dbcd476f6c388aaadf0c151f9698c3c11a319736c6e58",
+  "preprocess_version": "1.0.0",
+  "dictionary_version": "1.0.0",
+  "status": "provisional_pending_team_freeze",
+  "selection_rule": "predeclared candidates; highest outer Validation Macro F1, then higher mean CV Macro F1, lower CV std, context OFF, TCN OFF",
+  "combined_report_sha256": "43b0c20e3c5db64886e3274d681dafce1ac0c8365f0b4b88784e738165b01eff",
+  "batch_id": "16a8f0ec307142da95799c50712c93ed",
+  "test_enabled": false,
+  "configurations": [
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_topic",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "alpha": 0.5,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "basic",
+      "context": false,
+      "run_id": "69a1ea7478a943b89a96ae7ad2077538",
+      "artifact_sha256": "d2c4c0b2a18cde1c9b2f7cd88c4fb6f734ba9e5e76c670110e944bb83907769c",
+      "validation_macro_f1": 0.6948819404449759,
+      "cv_macro_f1_mean": 0.656373152329876,
+      "cv_macro_f1_std": 0.062387026603032504,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_topic",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "run_id": "a99697e009384bb59b9e61edd6662f01",
+      "artifact_sha256": "bfcaf3a2012674ea9a896adf81c15875641ab3f8f0c7b79d91aafe7fcf630a97",
+      "validation_macro_f1": 0.6262027257782775,
+      "cv_macro_f1_mean": 0.6300618542700409,
+      "cv_macro_f1_std": 0.09797599019675167,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "run_id": "50b94000abec4a4ca499cc8e4e88c809",
+      "artifact_sha256": "540eca64cb0b1e3d4087912c7e27e365419c08620a455ad00b9ff2d5efc98336",
+      "validation_macro_f1": 0.4210069444444444,
+      "cv_macro_f1_mean": 0.4422806379743045,
+      "cv_macro_f1_std": 0.028237691344991177,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "n_neighbors": 11,
+        "weights": "uniform",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "capped_random_oversample",
+      "variant": "basic",
+      "context": false,
+      "run_id": "ffa53a1d5dea41f695c673ebcb47b4c7",
+      "artifact_sha256": "5937b85f250086a43dc59525e397e0ab6d54f50d58316e041c99594d5d6256d4",
+      "validation_macro_f1": 0.4458333333333333,
+      "cv_macro_f1_mean": 0.430305131628901,
+      "cv_macro_f1_std": 0.03558517208410443,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_spam",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "run_id": "3a174cea70804c47b9343d919d582619",
+      "artifact_sha256": "c413ab3ef7950d2b25c455400672764d2e9c32d88eec709104b5bc0855fcb367",
+      "validation_macro_f1": 0.888095238095238,
+      "cv_macro_f1_mean": 0.8725172009232279,
+      "cv_macro_f1_std": 0.018960354117057633,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_spam",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "uniform",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "basic",
+      "context": false,
+      "run_id": "f7aa86e0ab6d4edb89103e58925a71ee",
+      "artifact_sha256": "88b31feec8ade93bf4a5acae358a1c2e49c237c59c2de0a9fc75880431b49c3e",
+      "validation_macro_f1": 0.872628726287263,
+      "cv_macro_f1_mean": 0.8625809861325302,
+      "cv_macro_f1_std": 0.027307141679408457,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "basic",
+      "context": false,
+      "run_id": "182c686f47f549a7b39470e47148a33c",
+      "artifact_sha256": "c95bec6ff0c7ebb1e3e4d8af2e29bad69fc878194ce795ca1672f28e16c1b7cc",
+      "validation_macro_f1": 0.543273219012355,
+      "cv_macro_f1_mean": 0.5511026455219922,
+      "cv_macro_f1_std": 0.034224284411972776,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "basic",
+      "context": true,
+      "run_id": "3ce2815d3acc4e29a92d46242aeefa39",
+      "artifact_sha256": "ae96103ea7ca27e16c56d5342faf8bee8b936edef5a47fb972db741296d2cd62",
+      "validation_macro_f1": 0.5173216654836792,
+      "cv_macro_f1_mean": 0.5137158673259973,
+      "cv_macro_f1_std": 0.030988429483138805,
+      "fallback_validation_run_id": "a253cd2b6b8d4bc493286c1a1b35f6dc",
+      "test": null
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "run_id": "dcc31ab766ba41dfa408f82dddfc09ea",
+      "artifact_sha256": "b1bcbbf57a03a5ae14d6bca966594d51e40a75cb6a3419688fcab5a7d33d6449",
+      "validation_macro_f1": 0.5489316239316239,
+      "cv_macro_f1_mean": 0.47450579436813695,
+      "cv_macro_f1_std": 0.05050385062182696,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "run_id": "2eb7dc885e7e4b199402387ae70ecd62",
+      "artifact_sha256": "a051d712f902c9f0f82b83aab06f3c107bd3e089b0195549a44988a0839b858e",
+      "validation_macro_f1": 0.47413685256834553,
+      "cv_macro_f1_mean": 0.49167419507912874,
+      "cv_macro_f1_std": 0.02173465632195527,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "run_id": "26764a323bca46f2925f55b9810255e8",
+      "artifact_sha256": "032faa229c38909c78df7eb04963d14c11888b1c84321e6dfd095c1941bb938d",
+      "validation_macro_f1": 0.8283752860411899,
+      "cv_macro_f1_mean": 0.7493591660275758,
+      "cv_macro_f1_std": 0.02701761922577407,
+      "fallback_validation_run_id": null,
+      "test": null
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "basic",
+      "context": false,
+      "run_id": "76e48a2287f847d4b05b303e9c306003",
+      "artifact_sha256": "18df413611ce686c2a5f9cb8ff718a7a0489b112ea0a5703c5d38e379fd8a95e",
+      "validation_macro_f1": 0.7310244852658044,
+      "cv_macro_f1_mean": 0.6594233092577761,
+      "cv_macro_f1_std": 0.004004472595397576,
+      "fallback_validation_run_id": null,
+      "test": null
+    }
+  ]
+}

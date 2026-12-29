@@ -1,0 +1,5110 @@
+{
+  "dataset_version": "csv-77e7dc2e929b",
+  "raw_sha256": {
+    "post - Sheet1.csv": "9c17696f67bc3e6a67d09852148078e88f7e932bd0f0bc81ce1afe61fe4e896a",
+    "comment - Sheet1.csv": "f6fbbc6f733bd552fd331578a3c0ceb919a2870c2465ae5a71cd6f2c8ba56861"
+  },
+  "processed_sha256": {
+    "post": "819945f93b3adf3ef0c9493fbdf16f8f7d7c9925b57be1dc9f39a5cb0217692d",
+    "comment": "387a75d7c519722b7f3bf929cfc7ed588fd60ac85c6b594ce3133ff00777c7cc"
+  },
+  "split_version": "c735a38fdb6e253952cb38f5d7667f806e8df0f8b6462680ac72cc508e7c3a1b",
+  "cv_version": "4f5020a62be90ec9f4f4e2e72c95b9637741b910bba23bfdb8bdd4c40d708b17",
+  "preprocessing_config_sha256": "93b5926de594c11a11372236d9858802d8b4a8cf697530de3d1e4525cb40cf6e",
+  "dictionary_sha256": "eb0133451296c9c9946dbcd476f6c388aaadf0c151f9698c3c11a319736c6e58",
+  "preprocess_version": "1.0.0",
+  "dictionary_version": "1.0.0",
+  "batch_id": "16a8f0ec307142da95799c50712c93ed",
+  "status": "pass",
+  "source_train_validation_rows_verified": {
+    "post": 808,
+    "comment": 2775
+  },
+  "accepted_duplicate_edges_verified": 31,
+  "duplicate_edge_crossings": 0,
+  "split_group_overlap": 0,
+  "post_group_overlap": 0,
+  "split_counts": {
+    "post": {
+      "train": 667,
+      "validation": 141,
+      "test": 145
+    },
+    "comment": {
+      "train": 2300,
+      "validation": 475,
+      "test": 459
+    }
+  },
+  "test_rows_retained_by_trainer": 0,
+  "test_evaluated": false,
+  "raw_unchanged": true,
+  "predeclared_matrix": true,
+  "new_cv_audits": [
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_topic",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "alpha": 0.5,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 444,
+        "held_count": 223,
+        "train_ids_sha256": "ffb0a61f63cd4246f59c0944985d90d4489e37e4c9a6fa79a7ee60c244ffebbc",
+        "held_ids_sha256": "eeb1385f0f0ed08bfd4c2049933af1be7d736b45d668adc389a51107a82496f1",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9417,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 39417,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_topic",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "alpha": 0.5,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "2182c7d70f7da1af5cdca0f2344f35feaef46d9b202f3f1f5866808c5a7754d1",
+        "held_ids_sha256": "3739de62922a9e1a5d5d6abb59e66745fa6993f85aa788bcce46bacd0b6e3337",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 10128,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 40128,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_topic",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "alpha": 0.5,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "2d1307eff08bdb6a442484a8dac7baf0e32f727463b2a1f1d88e9b70c7c14aff",
+        "held_ids_sha256": "551c89df3373e6e2054d7aafc0fadf7e173a48db7b95f86bd24d836f01afa37a",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 10028,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 40028,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_topic",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 444,
+        "held_count": 223,
+        "train_ids_sha256": "ffb0a61f63cd4246f59c0944985d90d4489e37e4c9a6fa79a7ee60c244ffebbc",
+        "held_ids_sha256": "eeb1385f0f0ed08bfd4c2049933af1be7d736b45d668adc389a51107a82496f1",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9417,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 39417,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_topic",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "2182c7d70f7da1af5cdca0f2344f35feaef46d9b202f3f1f5866808c5a7754d1",
+        "held_ids_sha256": "3739de62922a9e1a5d5d6abb59e66745fa6993f85aa788bcce46bacd0b6e3337",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 10128,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 40128,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_topic",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "2d1307eff08bdb6a442484a8dac7baf0e32f727463b2a1f1d88e9b70c7c14aff",
+        "held_ids_sha256": "551c89df3373e6e2054d7aafc0fadf7e173a48db7b95f86bd24d836f01afa37a",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 10028,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 40028,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 444,
+        "held_count": 223,
+        "train_ids_sha256": "bb08e708864c840e2a7fe2738d32452f46ae4d65af1b74489757d0fda746eb62",
+        "held_ids_sha256": "72222f8f2d03d6372c4f8dde75f9bea6df6a49119cae15e5de07bab607273d39",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9616,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 9616,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "d5e19045020b673ad8741048613162bf51f3327027bc221ecdedee0d1dc708b5",
+        "held_ids_sha256": "cffb75d482a00995ebf74b09776a7432446455edeb21fa4fe71a622aff2853b7",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 10129,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 10129,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "9b96240c710b47a2fbb6077e8894da7a23456efa3e947a0534e2aeb0cc7eba11",
+        "held_ids_sha256": "46908e37c1096c0d21db136faa4366e0a1502e0e286c26cb35987273c1d1d5d3",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9825,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 9825,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "n_neighbors": 11,
+        "weights": "uniform",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "capped_random_oversample",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 444,
+        "held_count": 223,
+        "train_ids_sha256": "bb08e708864c840e2a7fe2738d32452f46ae4d65af1b74489757d0fda746eb62",
+        "held_ids_sha256": "72222f8f2d03d6372c4f8dde75f9bea6df6a49119cae15e5de07bab607273d39",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9616,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 9616,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "n_neighbors": 11,
+        "weights": "uniform",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "capped_random_oversample",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "d5e19045020b673ad8741048613162bf51f3327027bc221ecdedee0d1dc708b5",
+        "held_ids_sha256": "cffb75d482a00995ebf74b09776a7432446455edeb21fa4fe71a622aff2853b7",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 10129,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 10129,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "n_neighbors": 11,
+        "weights": "uniform",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "capped_random_oversample",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "9b96240c710b47a2fbb6077e8894da7a23456efa3e947a0534e2aeb0cc7eba11",
+        "held_ids_sha256": "46908e37c1096c0d21db136faa4366e0a1502e0e286c26cb35987273c1d1d5d3",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9825,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 9825,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_spam",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 444,
+        "held_count": 223,
+        "train_ids_sha256": "c22ca309627f569cb38bc718429ce6490d2c55a42540574d768ddf1db9ae6140",
+        "held_ids_sha256": "618276f8a62dce79c92242701d7bd4d7b38ee91c56bf74a5b1dec66e279e2082",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9773,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 9773,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_spam",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "ed05eb8ad6c6e2df7351407139d011eca5646626fb48333a3c583fe18e3b3e6d",
+        "held_ids_sha256": "732e5a9dcb30e6bf249e641236b9b039335f5baa117a1ef0a80490b57fcc9669",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9645,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 9645,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "post_spam",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "bc9dbe72fba6ad51988c794b39994896c16fdab5b70904f692ada3bb37c3ed63",
+        "held_ids_sha256": "b8dadfcd6130e663ce84ff39aa1c60a6ec17d470690c543c1fd584b9447e66e2",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 10102,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 10102,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_spam",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "uniform",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 444,
+        "held_count": 223,
+        "train_ids_sha256": "c22ca309627f569cb38bc718429ce6490d2c55a42540574d768ddf1db9ae6140",
+        "held_ids_sha256": "618276f8a62dce79c92242701d7bd4d7b38ee91c56bf74a5b1dec66e279e2082",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9773,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 39773,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_spam",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "uniform",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "ed05eb8ad6c6e2df7351407139d011eca5646626fb48333a3c583fe18e3b3e6d",
+        "held_ids_sha256": "732e5a9dcb30e6bf249e641236b9b039335f5baa117a1ef0a80490b57fcc9669",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 9645,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 39645,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "post_spam",
+      "feature_id": "tfidf_hybrid",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "uniform",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 667,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_hybrid",
+        "train_count": 445,
+        "held_count": 222,
+        "train_ids_sha256": "bc9dbe72fba6ad51988c794b39994896c16fdab5b70904f692ada3bb37c3ed63",
+        "held_ids_sha256": "b8dadfcd6130e663ce84ff39aa1c60a6ec17d470690c543c1fd584b9447e66e2",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 10102,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 40102,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "db27864297346b204af4e6bed1824607aae0ab21a074d1461ab25fff6178bc0b",
+        "held_ids_sha256": "9f5865e178334c9d02f3dd972eeeb146c4a3ed85fd5789414b1c0f3ff0c6f026",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12951,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 42969,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "85be9b8c60a6508d4d8eb1b865d070cc5217f7a33938c2cebf8ee7237096507a",
+        "held_ids_sha256": "562c9df6bf8d5e7ca965856c958ca30539671b7babef75e5712ae694cd1051a1",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12747,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 42765,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "32c4a72c13c40a6206033fb26c8808211d51c6f8ac692e8b551fff18bd08f565",
+        "held_ids_sha256": "98ddad366f2dcb6ee6e7b620a36a7ec3c8a7d1c469f12d993b4c32c333dc937e",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11400,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 41418,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "db27864297346b204af4e6bed1824607aae0ab21a074d1461ab25fff6178bc0b",
+        "held_ids_sha256": "9f5865e178334c9d02f3dd972eeeb146c4a3ed85fd5789414b1c0f3ff0c6f026",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12951,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 4979,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 23672,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 71620,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "85be9b8c60a6508d4d8eb1b865d070cc5217f7a33938c2cebf8ee7237096507a",
+        "held_ids_sha256": "562c9df6bf8d5e7ca965856c958ca30539671b7babef75e5712ae694cd1051a1",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12747,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5467,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 26766,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 74998,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "32c4a72c13c40a6206033fb26c8808211d51c6f8ac692e8b551fff18bd08f565",
+        "held_ids_sha256": "98ddad366f2dcb6ee6e7b620a36a7ec3c8a7d1c469f12d993b4c32c333dc937e",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11400,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5604,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 27087,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 74109,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "db27864297346b204af4e6bed1824607aae0ab21a074d1461ab25fff6178bc0b",
+        "held_ids_sha256": "9f5865e178334c9d02f3dd972eeeb146c4a3ed85fd5789414b1c0f3ff0c6f026",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12951,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 42969,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "85be9b8c60a6508d4d8eb1b865d070cc5217f7a33938c2cebf8ee7237096507a",
+        "held_ids_sha256": "562c9df6bf8d5e7ca965856c958ca30539671b7babef75e5712ae694cd1051a1",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12747,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 42765,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "32c4a72c13c40a6206033fb26c8808211d51c6f8ac692e8b551fff18bd08f565",
+        "held_ids_sha256": "98ddad366f2dcb6ee6e7b620a36a7ec3c8a7d1c469f12d993b4c32c333dc937e",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11400,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 41418,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "db27864297346b204af4e6bed1824607aae0ab21a074d1461ab25fff6178bc0b",
+        "held_ids_sha256": "9f5865e178334c9d02f3dd972eeeb146c4a3ed85fd5789414b1c0f3ff0c6f026",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12951,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 4979,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 23672,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 71620,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "85be9b8c60a6508d4d8eb1b865d070cc5217f7a33938c2cebf8ee7237096507a",
+        "held_ids_sha256": "562c9df6bf8d5e7ca965856c958ca30539671b7babef75e5712ae694cd1051a1",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12747,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5467,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 26766,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 74998,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "32c4a72c13c40a6206033fb26c8808211d51c6f8ac692e8b551fff18bd08f565",
+        "held_ids_sha256": "98ddad366f2dcb6ee6e7b620a36a7ec3c8a7d1c469f12d993b4c32c333dc937e",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11400,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5604,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 27087,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 74109,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "f9e7f53a7783dae9b59a95bff5ba05858d37aebcf502bc329559b9fdbe3209c0",
+        "held_ids_sha256": "978b7d305302d64e55d82d2a8200ba0977d0a0168d2dc67e8e615b65cab41cc2",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12528,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 12528,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "75183c299c54828fb02e3ee49de0252f09c996e4f8d46aac30dcd3d9f7212f2c",
+        "held_ids_sha256": "b2616b2e5c0257dd082deeaa04718a26ad3eb2bdc19e86ae517882f990fc58fa",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11437,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 11437,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "b275909eb3eb303348e4d25e6d7c285cba6af842709a4d1973ac70869d1d69f0",
+        "held_ids_sha256": "bc6cd9025f769fea6f1874a3cff9df2d73e2b9deffbb82dd724b99f5e69713d0",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 13103,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 13103,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": true,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "f9e7f53a7783dae9b59a95bff5ba05858d37aebcf502bc329559b9fdbe3209c0",
+        "held_ids_sha256": "978b7d305302d64e55d82d2a8200ba0977d0a0168d2dc67e8e615b65cab41cc2",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12528,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5413,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 17941,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": true,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "75183c299c54828fb02e3ee49de0252f09c996e4f8d46aac30dcd3d9f7212f2c",
+        "held_ids_sha256": "b2616b2e5c0257dd082deeaa04718a26ad3eb2bdc19e86ae517882f990fc58fa",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11437,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5160,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 16597,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_word",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "imbalance": "balanced_sample_weight",
+      "variant": "teencode",
+      "context": true,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_word",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "b275909eb3eb303348e4d25e6d7c285cba6af842709a4d1973ac70869d1d69f0",
+        "held_ids_sha256": "bc6cd9025f769fea6f1874a3cff9df2d73e2b9deffbb82dd724b99f5e69713d0",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 13103,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5535,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          }
+        ],
+        "feature_dimension": 18638,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "f9e7f53a7783dae9b59a95bff5ba05858d37aebcf502bc329559b9fdbe3209c0",
+        "held_ids_sha256": "978b7d305302d64e55d82d2a8200ba0977d0a0168d2dc67e8e615b65cab41cc2",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12528,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 42546,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "75183c299c54828fb02e3ee49de0252f09c996e4f8d46aac30dcd3d9f7212f2c",
+        "held_ids_sha256": "b2616b2e5c0257dd082deeaa04718a26ad3eb2bdc19e86ae517882f990fc58fa",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11437,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 41455,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "b275909eb3eb303348e4d25e6d7c285cba6af842709a4d1973ac70869d1d69f0",
+        "held_ids_sha256": "bc6cd9025f769fea6f1874a3cff9df2d73e2b9deffbb82dd724b99f5e69713d0",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 13103,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 43121,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "f9e7f53a7783dae9b59a95bff5ba05858d37aebcf502bc329559b9fdbe3209c0",
+        "held_ids_sha256": "978b7d305302d64e55d82d2a8200ba0977d0a0168d2dc67e8e615b65cab41cc2",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12528,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5413,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 26092,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 74051,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1533,
+        "held_count": 767,
+        "train_ids_sha256": "75183c299c54828fb02e3ee49de0252f09c996e4f8d46aac30dcd3d9f7212f2c",
+        "held_ids_sha256": "b2616b2e5c0257dd082deeaa04718a26ad3eb2bdc19e86ae517882f990fc58fa",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11437,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5160,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 25082,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 71697,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "b275909eb3eb303348e4d25e6d7c285cba6af842709a4d1973ac70869d1d69f0",
+        "held_ids_sha256": "bc6cd9025f769fea6f1874a3cff9df2d73e2b9deffbb82dd724b99f5e69713d0",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 13103,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5535,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 26706,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 75362,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "21c8bdfe3fd9429c69413de0ffe04403100b7ea043117d4947e06c0d64a3d17b",
+        "held_ids_sha256": "3db23c7b750823cee21625ce5392deb177fb444abc623f8d121f39a49488a3cb",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12169,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 42187,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "bcebda9d701d39a8a521fe45b751de86558dc9153875e9cc331498ec075486ab",
+        "held_ids_sha256": "24d49ccf5a2f3b547c99bd0ffc51de09c6897118f4852808ebba23bd44b5e03f",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 13092,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 43110,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1532,
+        "held_count": 768,
+        "train_ids_sha256": "f3e0eaeb0016498aedb8b2e493d248e5adf1d42fd62d476119698fef244800eb",
+        "held_ids_sha256": "208f2a2d37392a7120abb8b2ab640490c96588335dfc21ace9154ff3f86dec4b",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11840,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 41858,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "21c8bdfe3fd9429c69413de0ffe04403100b7ea043117d4947e06c0d64a3d17b",
+        "held_ids_sha256": "3db23c7b750823cee21625ce5392deb177fb444abc623f8d121f39a49488a3cb",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12169,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5410,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 25870,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 73467,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "bcebda9d701d39a8a521fe45b751de86558dc9153875e9cc331498ec075486ab",
+        "held_ids_sha256": "24d49ccf5a2f3b547c99bd0ffc51de09c6897118f4852808ebba23bd44b5e03f",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 13092,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5527,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 26784,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 75421,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "alpha": 0.1,
+        "fit_prior": false
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1532,
+        "held_count": 768,
+        "train_ids_sha256": "f3e0eaeb0016498aedb8b2e493d248e5adf1d42fd62d476119698fef244800eb",
+        "held_ids_sha256": "208f2a2d37392a7120abb8b2ab640490c96588335dfc21ace9154ff3f86dec4b",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11840,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5179,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 25302,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 72339,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "21c8bdfe3fd9429c69413de0ffe04403100b7ea043117d4947e06c0d64a3d17b",
+        "held_ids_sha256": "3db23c7b750823cee21625ce5392deb177fb444abc623f8d121f39a49488a3cb",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12169,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 42187,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "bcebda9d701d39a8a521fe45b751de86558dc9153875e9cc331498ec075486ab",
+        "held_ids_sha256": "24d49ccf5a2f3b547c99bd0ffc51de09c6897118f4852808ebba23bd44b5e03f",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 13092,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 43110,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": false,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 0,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1532,
+        "held_count": 768,
+        "train_ids_sha256": "f3e0eaeb0016498aedb8b2e493d248e5adf1d42fd62d476119698fef244800eb",
+        "held_ids_sha256": "208f2a2d37392a7120abb8b2ab640490c96588335dfc21ace9154ff3f86dec4b",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11840,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 41858,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 0,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "21c8bdfe3fd9429c69413de0ffe04403100b7ea043117d4947e06c0d64a3d17b",
+        "held_ids_sha256": "3db23c7b750823cee21625ce5392deb177fb444abc623f8d121f39a49488a3cb",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 12169,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5410,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 25870,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 73467,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 1,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1534,
+        "held_count": 766,
+        "train_ids_sha256": "bcebda9d701d39a8a521fe45b751de86558dc9153875e9cc331498ec075486ab",
+        "held_ids_sha256": "24d49ccf5a2f3b547c99bd0ffc51de09c6897118f4852808ebba23bd44b5e03f",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 13092,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5527,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 26784,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 75421,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    },
+    {
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "feature_id": "tfidf_meta",
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance",
+        "metric": "cosine",
+        "algorithm": "brute",
+        "n_jobs": 1
+      },
+      "imbalance": "none",
+      "variant": "teencode",
+      "context": true,
+      "fold": 2,
+      "row_count": 2300,
+      "parent_text_rows_verified": 2300,
+      "parent_group_overlap": 0,
+      "gold_post_label_fields": 0,
+      "test_ids": 0,
+      "task_specific_fold_verified": true,
+      "feature": {
+        "status": "pass",
+        "feature_id": "tfidf_meta",
+        "train_count": 1532,
+        "held_count": 768,
+        "train_ids_sha256": "f3e0eaeb0016498aedb8b2e493d248e5adf1d42fd62d476119698fef244800eb",
+        "held_ids_sha256": "208f2a2d37392a7120abb8b2ab640490c96588335dfc21ace9154ff3f86dec4b",
+        "blocks": [
+          {
+            "field": "text_clean",
+            "block": "tfidf_word",
+            "dimension": 11840,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "text_clean",
+            "block": "tfidf_char",
+            "dimension": 30000,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_word",
+            "dimension": 5179,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "post_text_clean",
+            "block": "tfidf_char",
+            "dimension": 25302,
+            "vocabulary_train_only": true,
+            "idf_train_only": true
+          },
+          {
+            "field": "metadata_allowlist",
+            "block": "max_abs",
+            "dimension": 18,
+            "scaler_train_only": true
+          }
+        ],
+        "feature_dimension": 72339,
+        "matrix_refit_match": true,
+        "heldout_fit_count": 0,
+        "post_group_overlap": 0
+      },
+      "dictionary": {
+        "dictionary_version": "1.0.0-seed-only",
+        "effective_dictionary_sha256": "99b283d45f0dd7931c017a826b85863347e480e589a7926f663d24c616775e04",
+        "seed_safe_mapping_count": 15,
+        "seed_context_rule_count": 12,
+        "seed_elongated_alias_count": 2,
+        "corpus_safe_rules_removed": 11,
+        "corpus_context_rules_removed": 31,
+        "corpus_reviewed_rules_effective": 0
+      },
+      "estimator_state_match": true
+    }
+  ],
+  "reused_cv_fit_count": 54,
+  "reused_evidence_sha256": {
+    "feature_experiment_report.json": "0576e45d70cfb9f5db1e335a5352fe60c9f4c3153e85d83591548d9002cd0229",
+    "context_report.json": "0a36426a2285e0da1255f72537ce3bb3b084c2692b668cdc7a672cc06ab71378",
+    "teencode_report.json": "542132192ea80d30069d9d7b773193677abfa55c593c69b5f19d0ae282042aa8",
+    "feature_experiment_leakage.json": "8ce67d093178f894f39dad3403c903ada5474737617f6d9a7af6f98973c618e8",
+    "context_leakage.json": "c7b21dbc62486b6ae2c3d905717c2ef9c1cba17ceeccc13f07d42e44a5c5378b"
+  },
+  "validation_artifact_audits": [
+    {
+      "status": "pass",
+      "feature_id": "tfidf_hybrid",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 13531,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 43531,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "69a1ea7478a943b89a96ae7ad2077538",
+      "model_id": "naive_bayes",
+      "task_id": "post_topic",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "feature"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_hybrid",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 13531,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 43531,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "eeacbe600aca4cccb01c1e928ee06047",
+      "model_id": "knn",
+      "task_id": "post_topic",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "feature"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 13531,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 13531,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "50cdce7f3b8c4986a607bfc6868c31c8",
+      "model_id": "naive_bayes",
+      "task_id": "post_sentiment",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "feature"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 13531,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 13531,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "ffa53a1d5dea41f695c673ebcb47b4c7",
+      "model_id": "knn",
+      "task_id": "post_sentiment",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "feature"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 13531,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 13531,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "08241b5403fe4a6e8258db837d4bf10c",
+      "model_id": "naive_bayes",
+      "task_id": "post_spam",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "feature"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_hybrid",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 13531,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 43531,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "f7aa86e0ab6d4edb89103e58925a71ee",
+      "model_id": "knn",
+      "task_id": "post_spam",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "feature"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47276,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "182c686f47f549a7b39470e47148a33c",
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_word",
+          "dimension": 7410,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84686,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "9f912eff3e3a474c80c7b620d096117d",
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "variant": "basic",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47276,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "eacf3657b5fd42ab9c4e26e1cece9516",
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_word",
+          "dimension": 7410,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84686,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "3ce2815d3acc4e29a92d46242aeefa39",
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "variant": "basic",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 17258,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "727f4b6eb4e848f4ab366ecd8ea6c287",
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_word",
+          "dimension": 7410,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 24668,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "7beafa1eaecf4bc7a9f6798b8aeb6658",
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "variant": "basic",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47276,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "3cecfab7324d47ec8277143db17820a7",
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_word",
+          "dimension": 7410,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84686,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "bf61dec0c24a43219382f318678f447d",
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "variant": "basic",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47276,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "6684bec2d436444e880af1ca28948d03",
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_word",
+          "dimension": 7410,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84686,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "789a5f009f4642eab21d9e57b94a7bb2",
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "variant": "basic",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47276,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "76e48a2287f847d4b05b303e9c306003",
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "variant": "basic",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_basic",
+          "block": "tfidf_word",
+          "dimension": 17258,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_word",
+          "dimension": 7410,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_basic",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84686,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "8d8ed23e5b144bf088269137f67a9def",
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "variant": "basic",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": "context"
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_hybrid",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 13382,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 43382,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "9bb1588f6949402cb29d7545416e71f2",
+      "model_id": "naive_bayes",
+      "task_id": "post_topic",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_hybrid",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 13382,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 43382,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "a99697e009384bb59b9e61edd6662f01",
+      "model_id": "knn",
+      "task_id": "post_topic",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 13382,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 13382,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "50b94000abec4a4ca499cc8e4e88c809",
+      "model_id": "naive_bayes",
+      "task_id": "post_sentiment",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 13382,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 13382,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "91006ae5bc7244e9a313b571701a457c",
+      "model_id": "knn",
+      "task_id": "post_sentiment",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 13382,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 13382,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "3a174cea70804c47b9343d919d582619",
+      "model_id": "naive_bayes",
+      "task_id": "post_spam",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_hybrid",
+      "train_count": 667,
+      "held_count": 141,
+      "train_ids_sha256": "f8630d954f55760a410d302ac8050241c22b39aad1ddaeadc86856b495246f9a",
+      "held_ids_sha256": "7d04fe142b273c314f830d07d7208b1f2cd3fe81e9ebb5614b902cb736be0724",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 13382,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 43382,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "f2341550481c4d4883e64cc085ae0d69",
+      "model_id": "knn",
+      "task_id": "post_spam",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47135,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "4c50b29bcee74e4ebe698be093d215bb",
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_word",
+          "dimension": 7322,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84457,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "481b665e9acc487b85569f256970d660",
+      "model_id": "naive_bayes",
+      "task_id": "comment_role",
+      "variant": "teencode",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47135,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "a253cd2b6b8d4bc493286c1a1b35f6dc",
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_word",
+          "dimension": 7322,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84457,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "8f14fdcbc29a46be961e24981ca47537",
+      "model_id": "knn",
+      "task_id": "comment_role",
+      "variant": "teencode",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 17117,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "dcc31ab766ba41dfa408f82dddfc09ea",
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_word",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_word",
+          "dimension": 7322,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        }
+      ],
+      "feature_dimension": 24439,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "2aff3a34cf874e66a902e0bb4c3f6ba6",
+      "model_id": "naive_bayes",
+      "task_id": "comment_sentiment",
+      "variant": "teencode",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47135,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "2eb7dc885e7e4b199402387ae70ecd62",
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_word",
+          "dimension": 7322,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84457,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "5ba89498a9c34bdca9ff5d8b56a8ed2f",
+      "model_id": "knn",
+      "task_id": "comment_sentiment",
+      "variant": "teencode",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47135,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "26764a323bca46f2925f55b9810255e8",
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_word",
+          "dimension": 7322,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84457,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "8344b89ba05b410e8bc620472e7f9532",
+      "model_id": "naive_bayes",
+      "task_id": "comment_spam",
+      "variant": "teencode",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 47135,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "fc53a8eb6adc4085888e411a1531694f",
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "variant": "teencode",
+      "context": false,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    },
+    {
+      "status": "pass",
+      "feature_id": "tfidf_meta",
+      "train_count": 2300,
+      "held_count": 475,
+      "train_ids_sha256": "7bef16203fe92b2388266b065fbded94145c25a0f14b3f40f9d84438ab091c59",
+      "held_ids_sha256": "a19e23fafdf718ca15282c34d09f618c333722468e39457dde4b1f6cf514ccf8",
+      "blocks": [
+        {
+          "field": "text_clean",
+          "block": "tfidf_word",
+          "dimension": 17117,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_word",
+          "dimension": 7322,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "post_text_clean",
+          "block": "tfidf_char",
+          "dimension": 30000,
+          "vocabulary_train_only": true,
+          "idf_train_only": true
+        },
+        {
+          "field": "metadata_allowlist",
+          "block": "max_abs",
+          "dimension": 18,
+          "scaler_train_only": true
+        }
+      ],
+      "feature_dimension": 84457,
+      "matrix_refit_match": true,
+      "heldout_fit_count": 0,
+      "post_group_overlap": 0,
+      "run_id": "553550bbb6a344b6b4668fe269b7c2e0",
+      "model_id": "knn",
+      "task_id": "comment_spam",
+      "variant": "teencode",
+      "context": true,
+      "reload_metrics_match": true,
+      "estimator_state_match": true,
+      "test_ids": 0,
+      "reused_from": null
+    }
+  ]
+}
