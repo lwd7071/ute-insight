@@ -1,0 +1,12 @@
+model_id: svm
+baseline_params:
+  C: 1.0
+  class_weight: null
+  max_iter: 5000
+  tol: 0.0001
+  dual: auto
+  penalty: l2
+  loss: squared_hinge
+search_space:
+  C: [0.01, 0.1, 1.0, 10.0]
+  class_weight: [null, balanced]
