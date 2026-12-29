@@ -6,6 +6,8 @@ import { MODEL_MATRIX } from "../../mocks/uteInsightMock";
 
 export default function PlaygroundPage() {
   const [entity, setEntity] = useState<"post" | "comment">("post");
+  const [parentText, setParentText] = useState("");
+  const [includeExplanation, setIncludeExplanation] = useState(true);
   const [text, setText] = useState("Mn ơi cho e hỏi khi nào mở đăng ký hp học kỳ hè ạ?");
   const [selectedModels, setSelectedModels] = useState<string[]>(["decision_tree", "random_forest"]);
   const [isRunning, setIsRunning] = useState(false);
@@ -34,7 +36,8 @@ export default function PlaygroundPage() {
       model_ids: selectedModels,
       task_ids: taskIds,
       selection: "compare",
-      include_explanation: false,
+      include_explanation: includeExplanation,
+      ...(entity === "comment" && parentText.trim() ? { parent_text: parentText.trim() } : {}),
     });
 
     if (res.ok && res.data) {
@@ -102,6 +105,16 @@ export default function PlaygroundPage() {
             className="w-full rounded-xl bg-light-surface dark:bg-dark-surface p-3.5 text-[15px] border border-light-outline-variant dark:border-dark-outline-variant focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary"
           />
 
+          {entity === "comment" && (
+            <textarea rows={3} aria-label="Nội dung bài viết gốc (tùy chọn)" placeholder="Nội dung bài viết gốc (tùy chọn)"
+              value={parentText} onChange={(e) => setParentText(e.target.value)}
+              className="w-full rounded-xl bg-light-surface dark:bg-dark-surface p-3 text-[14px] border border-light-outline-variant dark:border-dark-outline-variant" />
+          )}
+          <label className="flex items-center gap-2 text-[13px]">
+            <input type="checkbox" checked={includeExplanation} onChange={(e) => setIncludeExplanation(e.target.checked)} />
+            Giải thích dự đoán NB/KNN
+          </label>
+
           <div className="flex flex-wrap gap-2">
             {MODEL_MATRIX.map((m) => {
               const active = selectedModels.includes(m.id);
@@ -153,6 +166,20 @@ export default function PlaygroundPage() {
                   <div className="font-mono text-[12px] text-light-tertiary dark:text-dark-tertiary">
                     label: {p.label ?? "null"} · score: {p.score_value !== null ? p.score_value.toFixed(4) : "null"} · status: {p.status}
                   </div>
+                  {p.fallback_used && <p className="text-[12px]">Đang dùng fallback comment-only đã kiểm chứng.</p>}
+                  {p.explanation?.method === "nb_log_odds" && (
+                    <details className="text-[12px]">
+                      <summary>NB: log-odds {p.explanation.log_odds_margin.toFixed(3)} so với {p.explanation.comparison_label}</summary>
+                      {p.explanation.block_contributions.map((b) => <div key={b.block}>{b.block}: {b.log_odds_contribution.toFixed(3)}</div>)}
+                    </details>
+                  )}
+                  {p.explanation?.method === "knn_neighbor_vote" && (
+                    <details className="text-[12px]">
+                      <summary>KNN: {p.explanation.k} láng giềng · {p.explanation.metric}</summary>
+                      {p.explanation.neighbors.map((n) => <div key={n.rank}>#{n.rank} {n.label} · distance {n.distance.toFixed(3)} · vote {(n.vote_share * 100).toFixed(1)}%</div>)}
+                    </details>
+                  )}
+                  {p.explanation_status === "explanation_failed" && <p className="text-[12px]">Không tạo được giải thích; dự đoán vẫn hợp lệ.</p>}
                 </div>
               ))}
             </div>

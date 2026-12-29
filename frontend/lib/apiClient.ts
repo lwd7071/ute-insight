@@ -57,7 +57,12 @@ export interface PredictRequest {
   task_ids: string[];
   selection?: "compare" | "best";
   include_explanation?: boolean;
+  parent_text?: string;
 }
+
+export type PredictionExplanation =
+  | { method: "nb_log_odds"; predicted_label: string; comparison_label: string; log_odds_margin: number; block_contributions: Array<{ block: string; log_odds_contribution: number }> }
+  | { method: "knn_neighbor_vote"; predicted_label: string; metric: string; weights: string; k: number; neighbors: Array<{ rank: number; label: string; distance: number; vote_share: number }> };
 
 export interface PredictionItem {
   model_id: string;
@@ -69,6 +74,12 @@ export interface PredictionItem {
   score_value: number | null;
   latency_ms?: number | null;
   context_used?: boolean;
+  fallback_used?: boolean;
+  selected_run_id?: string | null;
+  selection_status?: "provisional" | null;
+  explanation?: PredictionExplanation | null;
+  explanation_status?: "ok" | "not_available" | "explanation_failed" | null;
+  explanation_latency_ms?: number | null;
   status: "ok" | "planned" | "unavailable" | "error";
 }
 

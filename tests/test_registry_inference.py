@@ -213,6 +213,48 @@ class RegistryInferenceTests(unittest.TestCase):
             self.assertEqual(p["score_type"], "decision_score" if p["model_id"] == "svm" else "probability_uncalibrated")
         self.assertEqual(result["agreement_by_task"]["post_spam"]["successful_models"], 6)
 
+    def test_g1_bridge_compare_and_best(self):
+        from types import SimpleNamespace
+        from backend.app.prediction import PredictionService
+        service = PredictionService(self.root, self.provenance['dataset_version'])
+        req = SimpleNamespace(text='synthetic demo 0', entity_type='post', model_ids=['naive_bayes', 'knn', 'svm'],
+                              task_ids=['post_spam'], selection='compare', include_explanation=True, parent_text=None)
+        got = service.predict_payload(req)
+        self.assertEqual([p['status'] for p in got['predictions']], ['ok', 'ok', 'ok'])
+        self.assertEqual([p['explanation_status'] for p in got['predictions']], ['ok', 'ok', 'not_available'])
+        self.assertEqual(got['predictions'][0]['run_id'], 'naive_bayes-spam')
+        req.selection = 'best'
+        best = service.predict_payload(req)
+        self.assertEqual([p['model_id'] for p in best['predictions']], ['svm'])
+
+    def test_g1_bridge_missing_context_fallback_and_mismatch(self):
+        from types import SimpleNamespace
+        from backend.app.prediction import PredictionService
+        service = PredictionService(self.root, self.provenance['dataset_version'])
+        req = SimpleNamespace(text='synthetic', entity_type='comment', model_ids=['naive_bayes', 'knn'],
+                              task_ids=['comment_role', 'post_spam'], selection='compare', include_explanation=True, parent_text=None)
+        got = service.predict_payload(req)
+        self.assertEqual(got['predictions'][0]['status'], 'unavailable')
+        self.assertEqual(got['errors'][0]['code'], 'context_required')
+        self.assertTrue(got['predictions'][1]['fallback_used'])
+        self.assertEqual(got['predictions'][1]['run_id'], 'knn-fallback')
+        self.assertEqual(got['predictions'][1]['explanation_status'], 'ok')
+        self.assertEqual(got['errors'][1]['code'], 'entity_task_mismatch')
+
+    def test_g1_bridge_refuses_unselected_and_test_enabled(self):
+        from types import SimpleNamespace
+        from backend.app.prediction import PredictionService
+        service = PredictionService(self.root, self.provenance['dataset_version'])
+        req = SimpleNamespace(text='synthetic', entity_type='post', model_ids=['knn'], task_ids=['post_topic'],
+                              selection='compare', include_explanation=False, parent_text=None)
+        got = service.predict_payload(req)
+        self.assertEqual(got['predictions'][0]['status'], 'unavailable')
+        self.assertEqual(got['errors'][0]['code'], 'artifact_unavailable')
+        cfg = self.root / 'configs/experiments.yaml'
+        cfg.write_text(cfg.read_text(encoding='utf-8').replace('enabled: false', 'enabled: true'), encoding='utf-8')
+        with self.assertRaises(RegistryError):
+            PredictionService(self.root, self.provenance['dataset_version'])
+
     def test_optional_explanation_is_private_and_preserves_predictions(self):
         c = InferenceCore(ModelRegistry(self.root))
         options = dict(task_ids=["post_spam"])
