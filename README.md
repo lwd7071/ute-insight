@@ -59,3 +59,7 @@ Git theo dõi mã nguồn, cấu hình, tài liệu, manifest ID, báo cáo tổ
 ## Shared training (G0)
 
 See [training interface v1](contracts/training.md) for model adapter/config ownership, CLI, grouped CV and artifacts. Six model adapters are implemented independently by their owners. Test evaluation remains disabled pending group freeze.
+
+## Shared Registry & Inference (Validation-only)
+
+See [inference interface v1](contracts/inference.md) for the local Python provider used by Backend and Frontend integration. Run `python -m ml.registry` to build the generated local registry, then `python -m ml.inference.audit` to verify selected Validation pipelines against their saved predictions. The registry never promotes Test results or unselected experiments; missing families return explicit unavailable states. This is provisional until team freeze.
