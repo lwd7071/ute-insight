@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from ml.inference.core import InferenceCore, predict_rows
+from ml.inference.explain import SUPPORTED
 from ml.preprocessing.data import ROOT, digest, read_csv, write_json, raw_hashes
 from ml.registry import ModelRegistry
 
@@ -78,9 +79,9 @@ def audit_registry(root=ROOT):
     comment = "Cam on ban nha!"
     models = [m for m in registry.models if sum(r["model_id"] == m and r["selected_run_id"] is not None for r in coverage) == len(registry.tasks)]
     require(models, "No complete provisional family for end-to-end smoke")
-    post = core.predict_post(text, model_ids=models)
-    thread = core.predict_thread(text, [comment, "Minh cung muon hoi"], model_ids=models)
-    missing_context = core.predict_comment(comment, model_ids=models)
+    post = core.predict_post(text, model_ids=models, include_explanation=True)
+    thread = core.predict_thread(text, [comment, "Minh cung muon hoi"], model_ids=models, include_explanation=True)
+    missing_context = core.predict_comment(comment, model_ids=models, include_explanation=True)
     best = core.predict_post(text, model_ids=models, selection="best_per_task")
     require(not post["errors"] and not thread["errors"] and all(e["code"] == "context_required" for e in missing_context["errors"]) and not best["errors"], "Real-artifact smoke failed")
     all_models = core.predict_post(text)
@@ -88,9 +89,13 @@ def audit_registry(root=ROOT):
     require(len(all_models["predictions"]) == 18 and len(all_models["errors"]) == expected_missing and all(e["code"] == "model_unavailable" for e in all_models["errors"]), "Missing-family behavior mismatch")
     fallback_predictions = [r for r in missing_context["predictions"] if r["fallback_used"]]
     require(all(not r["context_used"] and r["run_id"] != r["selected_run_id"] for r in fallback_predictions), "Fallback not disclosed")
+    explained = [p for output in (post, thread["post"], *thread["comments"], missing_context) for p in output["predictions"] if p["status"] == "ok" and p["model_id"] in SUPPORTED]
+    require(all(p["explanation_status"] == "ok" and p["explanation"]["predicted_label"] == p["label"] for p in explained), "Real-artifact explanation failed")
     require(raw_before == (raw_hashes() if root == ROOT else {f.name: digest(f) for f in (root / "data/raw").glob("*.csv")}) and before == {p: digest(p) for p in locked}, "Locked data changed")
     index_path = registry.publish()
     result = {"status": "pass", "stage": "validation_only", "test_evaluated": False, "training_performed": False, "raw_unchanged": True, "split_manifests_unchanged": True, "registry_index_sha256": digest(index_path), "registry_runs": registry.index()["run_count"], "selected_pairs": registry.index()["selected_count"], "coverage_pairs": len(coverage), "registry_issues": len(registry.index()["issues"]), "validation_artifacts_audited": len(audits), "validation_predictions_verified": sum(r["validation_rows"] for r in audits), "reload_verified": True, "audits": audits, "smoke": {"post_predictions": len(post["predictions"]), "thread_post_predictions": len(thread["post"]["predictions"]), "thread_comment_predictions": sum(len(c["predictions"]) for c in thread["comments"]), "fallback_predictions": len(fallback_predictions), "best_per_task_predictions": len(best["predictions"]), "all_model_post_rows": len(all_models["predictions"]), "missing_model_errors": expected_missing}, "source_sha256": {name: digest(root / name) for name in ("ml/registry/registry.py", "ml/inference/core.py", "ml/inference/audit.py")}}
+    result["smoke"]["explanations_verified"] = len(explained)
+    result["source_sha256"]["ml/inference/explain.py"] = digest(root / "ml/inference/explain.py")
     write_json(root / "reports/models_a/inference_integration_audit.json", result)
     print(f"PASS: {len(audits)} Validation artifacts, {result['validation_predictions_verified']} predictions; Test locked", flush=True)
     return result

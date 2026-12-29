@@ -213,6 +213,42 @@ class RegistryInferenceTests(unittest.TestCase):
             self.assertEqual(p["score_type"], "decision_score" if p["model_id"] == "svm" else "probability_uncalibrated")
         self.assertEqual(result["agreement_by_task"]["post_spam"]["successful_models"], 6)
 
+    def test_optional_explanation_is_private_and_preserves_predictions(self):
+        c = InferenceCore(ModelRegistry(self.root))
+        options = dict(task_ids=["post_spam"])
+        plain = c.predict_post("synthetic demo 0", **options)["predictions"]
+        with patch.object(SparseFeatures, "fit", side_effect=AssertionError("fit forbidden")):
+            explained = c.predict_post("synthetic demo 0", include_explanation=True, **options)["predictions"]
+        for a, b in zip(plain, explained):
+            self.assertEqual((a["label"], a["score_value"], a["run_id"]), (b["label"], b["score_value"], b["run_id"]))
+            self.assertNotIn("explanation", a)
+            if b["model_id"] in {"naive_bayes", "knn"}:
+                self.assertEqual(b["explanation_status"], "ok")
+                self.assertNotIn("synthetic", json.dumps(b["explanation"], allow_nan=False))
+                self.assertNotIn("entity_id", str(b["explanation"]))
+            else:
+                self.assertEqual(b["explanation_status"], "not_available")
+                self.assertIsNone(b["explanation"])
+
+    def test_explanation_failure_is_not_prediction_failure(self):
+        c = InferenceCore(ModelRegistry(self.root))
+        with patch("ml.inference.core.explain_prediction", side_effect=ValueError("sensitive detail")):
+            result = c.predict_post("synthetic", model_ids=["knn"], task_ids=["post_spam"], include_explanation=True)
+        p = result["predictions"][0]
+        self.assertFalse(result["errors"])
+        self.assertEqual(p["status"], "ok")
+        self.assertEqual(p["explanation_status"], "explanation_failed")
+        self.assertNotIn("sensitive detail", str(result))
+
+    def test_explain_context_and_fallback_actual_pipeline(self):
+        c = InferenceCore(ModelRegistry(self.root))
+        opts = dict(model_ids=["knn"], task_ids=["comment_role"], include_explanation=True)
+        for post, expected in [(None, "knn-fallback"), ("synthetic context", "knn-context")]:
+            p = c.predict_comment("synthetic", post_text=post, **opts)["predictions"][0]
+            self.assertEqual(p["run_id"], expected)
+            self.assertEqual(p["explanation_status"], "ok")
+            self.assertEqual(p["label"], p["explanation"]["predicted_label"])
+
     def test_best_by_validation_and_missing_models(self):
         c = InferenceCore(ModelRegistry(self.root))
         result = c.predict_post("synthetic", task_ids=["post_spam"], selection="best_per_task")

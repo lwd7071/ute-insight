@@ -178,11 +178,13 @@
     "fallback_predictions": 1,
     "best_per_task_predictions": 3,
     "all_model_post_rows": 18,
-    "missing_model_errors": 12
+    "missing_model_errors": 12,
+    "explanations_verified": 30
   },
   "source_sha256": {
-    "ml/registry/registry.py": "174654eb41c03664984b223c1102085b7956a25a9c1b6f50a3903820a130b991",
-    "ml/inference/core.py": "f84e5bbf55453be8ad5761dcf0e4355cb70019da4c9a24114b985279696397cf",
-    "ml/inference/audit.py": "bb2fe759b4e483c94b178aa20c1b477195a372e430884096e7c23f85f55a5a91"
+    "ml/registry/registry.py": "396cf790ca0a622c4fc40d50f5b94137cf331adf4c9deb2e504cdcc008575ee2",
+    "ml/inference/core.py": "2e5c4fcd224d90f406edb5e2a40828799a5931f24dad45871ea8c0c43fa4fba5",
+    "ml/inference/audit.py": "f685dddaa5a17d27831a232243ddde6240c9f66fc0f1ebebac1f26edab0547e3",
+    "ml/inference/explain.py": "894cbb16c453cdb4f05e46ecb17acc26f2018ee6c245a6801d86e0be232d29d8"
   }
 }

@@ -10,6 +10,7 @@ import math
 from ml.preprocessing.text import anonymize, features, normalize
 from ml.registry import ModelRegistry, RegistryError
 from ml.training.runner import evaluate_scores
+from .explain import SUPPORTED, explain_prediction
 
 MAX_TEXT_CHARS = 20_000
 MAX_THREAD_COMMENTS = 100
@@ -145,6 +146,16 @@ class InferenceCore:
             result = {"model_id": model, "task_id": task, "run_id": effective["run_id"], "model_version": effective["model_version"], **value, "score_type": effective["score_type"], "latency_ms": elapsed, "context_used": effective["context_required"], "fallback_used": effective["run_id"] != primary["run_id"], "selected_run_id": primary["run_id"], "selection_status": "provisional", "status": "ok"}
             if include_explanation:
                 result.update(explanation=None, explanation_status="not_available")
+                if model in SUPPORTED:
+                    # Explanation failures must never discard an otherwise valid prediction.
+                    try:
+                        explanation_start = perf_counter()
+                        matrix = bundle["features"].transform([prepare_row(text, bundle, post_text=post_text)])
+                        result["explanation"] = explain_prediction(bundle, matrix, value["label"])
+                        result["explanation_status"] = "ok"
+                        result["explanation_latency_ms"] = (perf_counter() - explanation_start) * 1000
+                    except Exception:
+                        result["explanation_status"] = "explanation_failed"
             return result
         except (RegistryError, InferenceError) as exc:
             return self._error_prediction(model, task, exc.code, effective)
