@@ -1,0 +1,68 @@
+{
+  "stage": "validation_only",
+  "dataset_version": "csv-77e7dc2e929b",
+  "selected_runs": 12,
+  "environment": {
+    "platform": "Windows",
+    "processor": "AMD64",
+    "python": "3.11.9",
+    "sklearn": "1.9.1"
+  },
+  "warmup_requests_per_suite": 3,
+  "measured_requests_per_suite": 30,
+  "suites": {
+    "search_gold": {
+      "p50_ms": 30.42,
+      "p95_ms": 41.02,
+      "max_ms": 47.58,
+      "statuses": {
+        "ok": 30
+      },
+      "target_ms": 1000,
+      "target_p95_met": true
+    },
+    "search_predicted_lr": {
+      "p50_ms": 31.01,
+      "p95_ms": 46.76,
+      "max_ms": 71.7,
+      "statuses": {
+        "ok": 30
+      },
+      "target_ms": 1000,
+      "target_p95_met": true
+    },
+    "post_six_families": {
+      "p50_ms": 31.38,
+      "p95_ms": 42.06,
+      "max_ms": 49.18,
+      "statuses": {
+        "unavailable": 360,
+        "ok": 180
+      },
+      "target_ms": 3000,
+      "target_p95_met": true,
+      "actual_ok_families": [
+        "logistic_regression",
+        "svm"
+      ],
+      "all_six_available": false
+    },
+    "comment_six_families": {
+      "p50_ms": 29.66,
+      "p95_ms": 42.32,
+      "max_ms": 44.8,
+      "statuses": {
+        "unavailable": 360,
+        "ok": 180
+      },
+      "target_ms": 3000,
+      "target_p95_met": true,
+      "actual_ok_families": [
+        "logistic_regression",
+        "svm"
+      ],
+      "all_six_available": false
+    }
+  },
+  "limitation": "Six families requested; only verified local artifacts contribute successful predictions. Cannot claim all-six latency until all six are available."
+}

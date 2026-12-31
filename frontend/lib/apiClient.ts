@@ -184,7 +184,7 @@ export async function searchDocuments(body: SearchRequest): Promise<ApiResult<Se
     method: "POST",
     body: JSON.stringify(body),
   });
-  if (remote.ok) return remote;
+  if (remote.ok || body.label_source === "predicted") return remote;
   return requestLocalJson<SearchResponse>("/api/local/search", {
     method: "POST",
     body: JSON.stringify(body),

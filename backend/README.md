@@ -25,3 +25,69 @@ Run tests from root:
 ```
 
 The checked-in contract includes the additional PredictionItem properties; regenerate from FastAPI and run the API suite before accepting the G1 integration. No Test evaluation or team freeze is implied.
+
+
+## B07 - Dataset and thread APIs
+
+All endpoints below use the same read-only, anonymized processed corpus as G1.
+They serve Train/Validation only; Test content, labels, IDs and examples remain
+unavailable. Saved split-audit metadata provides only aggregate locked Test
+counts; it is explicitly marked as saved evidence, not a new Test evaluation.
+
+| Method/path (base /api/v1) | Purpose |
+| --- | --- |
+| GET /datasets | Available dataset version, visible record counts and split counts, test_locked |
+| GET /datasets/{version}/stats | Visible split and gold-label counts, low-signal counts, group-overlap check, safe saved audit aggregates |
+| GET /posts | Existing G1 response; optional post_id, topic, comment_role, sentiment, is_spam in addition to entity/split/q/limit/offset |
+| GET /posts/{post_id} | Anonymized post detail and total associated comments |
+| GET /posts/{post_id}/comments | Paginated comment details, q/comment_role/sentiment/is_spam filters |
+| GET /comments/{comment_id} | Anonymized individual comment detail (for Dataset Explorer) |
+
+List topic and comment_role filter the corresponding entity label; use
+post_id to group a thread. Limit 1–200; offsets start at zero. Unknown or
+held-out IDs return the same generic 404. No raw text, raw paths, user IDs
+from source systems, or raw audit examples are returned. Detail responses
+use safe text_display/text_basic/text_clean and allowlisted processed
+metadata (including group IDs, dictionary/preprocess version and rule IDs).
+Do not treat regex masking as proof that every personal name or identifying
+context is removed; manual privacy review is required before public release.
+
+Local verification:
+    python -m backend.app.export_openapi
+    python -m pytest tests/test_api_b07.py tests/test_api_g1.py -q
+
+The API schema is generated from FastAPI. Frontend changes are not included;
+Owner C can use the new endpoints without changing the existing G1 paths.
+
+## B08–B12 — Search, registry, prediction and export
+
+All endpoints use the same Validation-only registry. To enable predicted labels
+locally from verified selected artifacts, run:
+
+    python -m backend.app.search_labels --model logistic_regression
+    python -m backend.app.search_labels --model svm
+    python -m backend.app.search_labels
+    python -m backend.app.export_openapi
+
+Restart FastAPI after refreshing artifacts. Missing selections/snapshots yield
+explicit unavailable, never gold fallback. No training or Test on request.
+
+| Method/path (base /api/v1) | Purpose |
+| --- | --- |
+| GET /models | 36 model-task coverage, selected run IDs, registry issues |
+| GET /models/{run_id} | Verified metadata and metrics |
+| GET /experiments | Paginated runs, model/task/mode and selected_only filters |
+| GET /evaluation | Validation metrics, model/task/run, selected_only |
+| GET /evaluation/{run_id}/errors | Validation-only anonymized errors |
+| GET /analytics | Gold/predicted label counts, dataset/run provenance |
+| POST /predict/post, /predict/comment | Explicit entity adapters; optional parent text for comment |
+| POST /predict/thread | Post with up to 100 comments, shared inference, per-entity outputs |
+| POST /predict/batch | Up to 50 same-entity texts with partial failures |
+| GET /exports/evaluation | Validation CSV or JSON; dataset version, model/task/run, metrics |
+
+The existing G1 endpoints remain compatible. Health reports registry and index
+readiness; score semantics remain probability_uncalibrated vs decision_score.
+Use the shared API contract for UI; local fallback is not the same ranker.
+B09 independent retrieval evaluation instructions: reports/retrieval/README.md.
+B12: python -m backend.app.benchmark_b. The measured six-family request does
+not imply all six families are available.

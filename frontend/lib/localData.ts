@@ -146,6 +146,17 @@ function tokenize(text: string): string[] {
     .filter((t) => t.length >= 2);
 }
 
+// Defense in depth for the shared local fallback; source CSV is already anonymized.
+export function safeProcessedText(value: string): string {
+  return value.normalize("NFC")
+    .replace(/\b[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "[EMAIL]")
+    .replace(/(?:https?:\/\/|www\.)[^\s<>\[\]]+|\b(?:[\w-]+\.)+(?:com|vn|net|org|edu|io|me)(?:\/[^\s<>\[\]]*)?\b/gi, "[URL]")
+    .replace(/(?<![\p{L}\p{N}_])(?:\+?84|0)(?:[ .-]?\d){8,10}(?![\p{L}\p{N}_])/gu, "[PHONE]")
+    .replace(/(?<![\p{L}\p{N}_@])@[\p{L}\p{N}_.]+/gu, "[TAG]")
+    .replace(/(?<![\p{L}\p{N}_])(?:2\d{7}|(?:mssv|mã\s+sinh\s+viên)\s*[:=]?\s*\d{8})(?![\p{L}\p{N}_])/giu, "[USER]")
+    .replace(/\s+/g," ").trim();
+}
+
 export function loadProcessedRecords(): ProcessedRecord[] {
   if (cachedRecords) return cachedRecords;
   const root = resolveRepoRoot();
@@ -162,8 +173,9 @@ export function loadProcessedRecords(): ProcessedRecord[] {
   const postMap = new Map<string, string>();
 
   for (const r of postsRaw) {
-    const textBasic = r.text_basic || "";
-    const textClean = r.text_clean || textBasic;
+    if (r.split !== "train" && r.split !== "validation") continue; // locked Test never indexed
+    const textBasic = safeProcessedText(r.text_basic || "");
+    const textClean = safeProcessedText(r.text_clean || textBasic);
     postMap.set(r.post_id, textClean);
     records.push({
       id: r.post_id,
@@ -179,13 +191,14 @@ export function loadProcessedRecords(): ProcessedRecord[] {
   }
 
   for (const r of commentsRaw) {
+    if ((r.split !== "train" && r.split !== "validation") || !postMap.has(r.post_id)) continue;
     records.push({
       id: r.comment_id,
       entity: "comment",
       post_id: r.post_id,
       split: (r.split as ProcessedRecord["split"]) || "train",
-      text_basic: r.text_basic || "",
-      text_clean: r.text_clean || r.text_basic || "",
+      text_basic: safeProcessedText(r.text_basic || ""),
+      text_clean: safeProcessedText(r.text_clean || r.text_basic || ""),
       comment_role: r.comment_role,
       sentiment: r.sentiment,
       is_spam: r.is_spam === "1" ? "1" : "0",
@@ -207,13 +220,15 @@ function ensureSearchIndex() {
     for (const tok of tokens) {
       tf.set(tok, (tf.get(tok) ?? 0) + 1);
     }
-    for (const tok of tf.keys()) {
-      df.set(tok, (df.get(tok) ?? 0) + 1);
+    if (record.split === "train") {
+      for (const tok of tf.keys()) {
+        df.set(tok, (df.get(tok) ?? 0) + 1);
+      }
     }
     return { record, tf };
   });
 
-  const nDocs = Math.max(1, records.length);
+  const nDocs = Math.max(1, records.filter(r => r.split === "train").length);
   const idf = new Map<string, number>();
   for (const [tok, freq] of df.entries()) {
     idf.set(tok, Math.log((1 + nDocs) / (1 + freq)) + 1);
@@ -222,7 +237,7 @@ function ensureSearchIndex() {
   cachedDocVectors = rawDocs.map(({ record, tf }) => {
     let sumSq = 0;
     for (const [tok, count] of tf.entries()) {
-      const w = (1 + Math.log(count)) * (idf.get(tok) ?? 1);
+      const w = (1 + Math.log(count)) * (idf.get(tok) ?? 0);
       sumSq += w * w;
     }
     return { record, tf, norm: Math.sqrt(sumSq) || 1 };
@@ -250,38 +265,40 @@ export function searchLocalCorpus(options: {
   let qSumSq = 0;
   const qWeights = new Map<string, number>();
   for (const [t, c] of qTf.entries()) {
-    const w = (1 + Math.log(c)) * (cachedIdf.get(t) ?? 1);
+    const w = (1 + Math.log(c)) * (cachedIdf.get(t) ?? 0);
     qWeights.set(t, w);
     qSumSq += w * w;
   }
   const qNorm = Math.sqrt(qSumSq) || 1;
 
   const scored: Array<{ record: ProcessedRecord; score: number }> = [];
+  const spamPosts = new Set(cachedDocVectors.filter(d => d.record.entity === "post" && d.record.is_spam === "1").map(d => d.record.post_id));
   for (const doc of cachedDocVectors) {
     const r = doc.record;
     if (options.mode === "post_only" && r.entity !== "post") continue;
     if (options.mode === "comment_only" && r.entity !== "comment") continue;
-    if (options.hideSpam && r.is_spam === "1") continue;
+    if (options.hideSpam && (r.is_spam === "1" || spamPosts.has(r.post_id))) continue;
 
     let dot = 0;
     for (const [t, qw] of qWeights.entries()) {
       const count = doc.tf.get(t);
       if (count) {
-        const dw = (1 + Math.log(count)) * (cachedIdf.get(t) ?? 1);
+        const dw = (1 + Math.log(count)) * (cachedIdf.get(t) ?? 0);
         dot += qw * dw;
       }
     }
     if (dot <= 0) continue;
 
-    let cosine = dot / (qNorm * doc.norm);
+    let cosine = Math.max(0, Math.min(1, dot / (qNorm * doc.norm)));
     if (options.preferAnswers && r.entity === "comment" && r.comment_role === "answer") {
-      cosine *= 1.15;
+      cosine = Math.min(1, cosine * 1.15);
     }
     scored.push({ record: r, score: cosine });
   }
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, options.topK).map(({ record, score }) => ({
+  const seen = new Set<string>();
+  return scored.filter(({record}) => { if (seen.has(record.post_id)) return false; seen.add(record.post_id); return true; }).slice(0, options.topK).map(({ record, score }) => ({
     doc_id: record.id,
     post_id: record.post_id,
     doc_type: record.entity,
@@ -328,7 +345,7 @@ export function findNearestNeighbors(options: {
   let qSumSq = 0;
   const qWeights = new Map<string, number>();
   for (const [t, c] of qTf.entries()) {
-    const w = (1 + Math.log(c)) * (cachedIdf.get(t) ?? 1);
+    const w = (1 + Math.log(c)) * (cachedIdf.get(t) ?? 0);
     qWeights.set(t, w);
     qSumSq += w * w;
   }
@@ -342,7 +359,7 @@ export function findNearestNeighbors(options: {
     for (const [t, qw] of qWeights.entries()) {
       const count = doc.tf.get(t);
       if (count) {
-        const dw = (1 + Math.log(count)) * (cachedIdf.get(t) ?? 1);
+        const dw = (1 + Math.log(count)) * (cachedIdf.get(t) ?? 0);
         dot += qw * dw;
       }
     }

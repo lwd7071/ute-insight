@@ -1,0 +1,2109 @@
+{
+  "owner": "B",
+  "created_at": "2026-12-29T09:09:39.162138+00:00",
+  "dataset_version": "csv-77e7dc2e929b",
+  "raw_sha256": {
+    "post - Sheet1.csv": "9c17696f67bc3e6a67d09852148078e88f7e932bd0f0bc81ce1afe61fe4e896a",
+    "comment - Sheet1.csv": "f6fbbc6f733bd552fd331578a3c0ceb919a2870c2465ae5a71cd6f2c8ba56861"
+  },
+  "processed_sha256": {
+    "post": "819945f93b3adf3ef0c9493fbdf16f8f7d7c9925b57be1dc9f39a5cb0217692d",
+    "comment": "387a75d7c519722b7f3bf929cfc7ed588fd60ac85c6b594ce3133ff00777c7cc"
+  },
+  "split_version": "c735a38fdb6e253952cb38f5d7667f806e8df0f8b6462680ac72cc508e7c3a1b",
+  "cv_version": "4f5020a62be90ec9f4f4e2e72c95b9637741b910bba23bfdb8bdd4c40d708b17",
+  "preprocessing_config_sha256": "ffa8f27cf43b1bcb98bcfb37edae06c9cfb1cc899850152bce99a72e3021b6f8",
+  "dictionary_sha256": "279902f0de5979dd91980d3303bd136f55db14f09efe519d2b16f56501833608",
+  "preprocess_version": "1.0.0",
+  "dictionary_version": "1.0.0",
+  "baseline": {
+    "variant": "basic",
+    "feature_id": "tfidf_word",
+    "context": false,
+    "low_signal": "LS01"
+  },
+  "seed": 42,
+  "test_evaluated": false,
+  "tuning_performed": false,
+  "completed_pairs": 12,
+  "runs": [
+    {
+      "model_id": "logistic_regression",
+      "task_id": "post_topic",
+      "run_id": "3f552ba537b74160b8a9c01f3c62534f",
+      "artifact_dir": "artifacts/models/logistic_regression/post_topic/3f552ba537b74160b8a9c01f3c62534f",
+      "artifact_sha256": "8470c69dc90d03260db999b5352ec0b90e6ec82270a05109fa856b68b3a84f3f",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "solver": "lbfgs",
+        "l1_ratio": 0.0
+      },
+      "score_type": "probability_uncalibrated",
+      "metrics": {
+        "accuracy": 0.723404255319149,
+        "macro_precision": 0.5174924924924925,
+        "macro_recall": 0.48501789668456335,
+        "macro_f1": 0.4622713414634146,
+        "weighted_f1": 0.6799591333679295,
+        "labels": [
+          "academic_affairs",
+          "study",
+          "buying_selling",
+          "daily_life",
+          "events",
+          "other"
+        ],
+        "per_class": {
+          "academic_affairs": {
+            "precision": 0.7333333333333333,
+            "recall": 0.8918918918918919,
+            "f1": 0.8048780487804879,
+            "support": 37
+          },
+          "study": {
+            "precision": 0.75,
+            "recall": 0.8863636363636364,
+            "f1": 0.8125,
+            "support": 44
+          },
+          "buying_selling": {
+            "precision": 0.6216216216216216,
+            "recall": 0.8518518518518519,
+            "f1": 0.71875,
+            "support": 27
+          },
+          "daily_life": {
+            "precision": 1.0,
+            "recall": 0.28,
+            "f1": 0.4375,
+            "support": 25
+          },
+          "events": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            33,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            39,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            23,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            11,
+            7,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.8918918918918919,
+            0.10810810810810811,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.09090909090909091,
+            0.8863636363636364,
+            0.022727272727272728,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.14814814814814814,
+            0.8518518518518519,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.16,
+            0.12,
+            0.44,
+            0.28,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing_support": [],
+        "fit_time_ms": 362.02899999625515,
+        "evaluation_batch_ms": 10.338399995816872,
+        "feature_dimension": 13531,
+        "train_count": 667,
+        "evaluation_count": 141,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 667,
+          "effective_train_count": 667,
+          "original_class_counts": {
+            "buying_selling": 157,
+            "events": 22,
+            "study": 202,
+            "academic_affairs": 192,
+            "daily_life": 79,
+            "other": 15
+          },
+          "effective_class_counts": {
+            "buying_selling": 157,
+            "events": 22,
+            "study": 202,
+            "academic_affairs": 192,
+            "daily_life": 79,
+            "other": 15
+          },
+          "effective_class_weight_sums": {
+            "buying_selling": 157.0,
+            "events": 22.0,
+            "study": 202.0,
+            "academic_affairs": 192.0,
+            "daily_life": 79.0,
+            "other": 15.0
+          }
+        },
+        "pipeline_size_bytes": 483127
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "academic_affairs",
+          "buying_selling",
+          "daily_life",
+          "events",
+          "other",
+          "study"
+        ],
+        "coefficient_rows": [
+          "academic_affairs",
+          "buying_selling",
+          "daily_life",
+          "events",
+          "other",
+          "study"
+        ],
+        "coef_shape": [
+          6,
+          13531
+        ],
+        "coef_l2_norms": [
+          9.774517551761372,
+          9.592211885462183,
+          7.511058014074596,
+          4.436151807916206,
+          3.8722329955299846,
+          10.193258169585436
+        ],
+        "intercept": [
+          0.7682123094986801,
+          0.7379386723796764,
+          0.20419876670256001,
+          -1.0659965745380657,
+          -1.3826170475691149,
+          0.7382638735263984
+        ],
+        "n_iter": [
+          25
+        ],
+        "max_iter": 2000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "Logistic Regression exposes uncalibrated predicted probabilities."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "post_sentiment",
+      "run_id": "6ebdd6bf00eb49f7911b612aa3cc5954",
+      "artifact_dir": "artifacts/models/logistic_regression/post_sentiment/6ebdd6bf00eb49f7911b612aa3cc5954",
+      "artifact_sha256": "f1991b68090a7c3fb40bcb51c6a2c6d3f23e4cee725190e25c9ae486a2464aa2",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "solver": "lbfgs",
+        "l1_ratio": 0.0
+      },
+      "score_type": "probability_uncalibrated",
+      "metrics": {
+        "accuracy": 0.8865248226950354,
+        "macro_precision": 0.29550827423167847,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.3132832080200501,
+        "weighted_f1": 0.8332000213299205,
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 15
+          },
+          "neutral": {
+            "precision": 0.8865248226950354,
+            "recall": 1.0,
+            "f1": 0.9398496240601504,
+            "support": 125
+          },
+          "positive": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            125,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing_support": [],
+        "fit_time_ms": 168.05659999954514,
+        "evaluation_batch_ms": 7.426800002576783,
+        "feature_dimension": 13531,
+        "train_count": 667,
+        "evaluation_count": 141,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 667,
+          "effective_train_count": 667,
+          "original_class_counts": {
+            "neutral": 607,
+            "negative": 55,
+            "positive": 5
+          },
+          "effective_class_counts": {
+            "neutral": 607,
+            "negative": 55,
+            "positive": 5
+          },
+          "effective_class_weight_sums": {
+            "neutral": 607.0,
+            "negative": 55.0,
+            "positive": 5.0
+          }
+        },
+        "pipeline_size_bytes": 286271
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "coefficient_rows": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "coef_shape": [
+          3,
+          13531
+        ],
+        "coef_l2_norms": [
+          5.928832379223181,
+          6.220315766709217,
+          2.1558277495500464
+        ],
+        "intercept": [
+          0.016317145760028802,
+          2.3130629487138545,
+          -2.3293800944738803
+        ],
+        "n_iter": [
+          19
+        ],
+        "max_iter": 2000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "Logistic Regression exposes uncalibrated predicted probabilities."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "post_spam",
+      "run_id": "de602ea1401b4534ac84cbb90e6c44ae",
+      "artifact_dir": "artifacts/models/logistic_regression/post_spam/de602ea1401b4534ac84cbb90e6c44ae",
+      "artifact_sha256": "991dffab4826a15e1c4af31f03ec08069e6df5f63661d88aa0800f20a30f97e2",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "solver": "lbfgs",
+        "l1_ratio": 0.0
+      },
+      "score_type": "probability_uncalibrated",
+      "metrics": {
+        "accuracy": 0.8581560283687943,
+        "macro_precision": 0.42907801418439717,
+        "macro_recall": 0.5,
+        "macro_f1": 0.4618320610687023,
+        "weighted_f1": 0.7926479346001841,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "per_class": {
+          "0": {
+            "precision": 0.8581560283687943,
+            "recall": 1.0,
+            "f1": 0.9236641221374046,
+            "support": 121
+          },
+          "1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 20
+          }
+        },
+        "confusion_matrix": [
+          [
+            121,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "missing_support": [],
+        "spam_precision": 0.0,
+        "spam_recall": 0.0,
+        "spam_f1": 0.0,
+        "roc_auc": 0.9867768595041322,
+        "average_precision": 0.9412190197716515,
+        "fit_time_ms": 95.55220000038389,
+        "evaluation_batch_ms": 8.764999998675194,
+        "feature_dimension": 13531,
+        "train_count": 667,
+        "evaluation_count": 141,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 667,
+          "effective_train_count": 667,
+          "original_class_counts": {
+            "0": 578,
+            "1": 89
+          },
+          "effective_class_counts": {
+            "0": 578,
+            "1": 89
+          },
+          "effective_class_weight_sums": {
+            "0": 578.0,
+            "1": 89.0
+          }
+        },
+        "pipeline_size_bytes": 186353
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "0",
+          "1"
+        ],
+        "coefficient_rows": [
+          "1"
+        ],
+        "coef_shape": [
+          1,
+          13531
+        ],
+        "coef_l2_norms": [
+          9.425169383034724
+        ],
+        "intercept": [
+          -1.8107007439267457
+        ],
+        "n_iter": [
+          12
+        ],
+        "max_iter": 2000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "Logistic Regression exposes uncalibrated predicted probabilities."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "comment_role",
+      "run_id": "9b58288ecb2245d486caf655e508751a",
+      "artifact_dir": "artifacts/models/logistic_regression/comment_role/9b58288ecb2245d486caf655e508751a",
+      "artifact_sha256": "10e7943c23591873d70e0081880b50ef52e7b87a60e86f9c713baffc0a4ebb20",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "solver": "lbfgs",
+        "l1_ratio": 0.0
+      },
+      "score_type": "probability_uncalibrated",
+      "metrics": {
+        "accuracy": 0.5915789473684211,
+        "macro_precision": 0.7086232527007253,
+        "macro_recall": 0.4803932493540052,
+        "macro_f1": 0.5274049200044469,
+        "weighted_f1": 0.5718279009126467,
+        "labels": [
+          "answer",
+          "follow_up_question",
+          "other_opinion",
+          "thank_you"
+        ],
+        "per_class": {
+          "answer": {
+            "precision": 0.40310077519379844,
+            "recall": 0.40310077519379844,
+            "f1": 0.40310077519379844,
+            "support": 129
+          },
+          "follow_up_question": {
+            "precision": 0.7777777777777778,
+            "recall": 0.14,
+            "f1": 0.23728813559322035,
+            "support": 50
+          },
+          "other_opinion": {
+            "precision": 0.6536144578313253,
+            "recall": 0.7534722222222222,
+            "f1": 0.7,
+            "support": 288
+          },
+          "thank_you": {
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1": 0.7692307692307693,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            52,
+            1,
+            76,
+            0
+          ],
+          [
+            5,
+            7,
+            38,
+            0
+          ],
+          [
+            70,
+            1,
+            217,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            5
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.40310077519379844,
+            0.007751937984496124,
+            0.5891472868217055,
+            0.0
+          ],
+          [
+            0.1,
+            0.14,
+            0.76,
+            0.0
+          ],
+          [
+            0.24305555555555555,
+            0.003472222222222222,
+            0.7534722222222222,
+            0.0
+          ],
+          [
+            0.25,
+            0.0,
+            0.125,
+            0.625
+          ]
+        ],
+        "missing_support": [],
+        "fit_time_ms": 401.4050000041607,
+        "evaluation_batch_ms": 11.988199992629234,
+        "feature_dimension": 17258,
+        "train_count": 2300,
+        "evaluation_count": 475,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 2300,
+          "effective_train_count": 2300,
+          "original_class_counts": {
+            "other_opinion": 1366,
+            "answer": 706,
+            "follow_up_question": 184,
+            "thank_you": 44
+          },
+          "effective_class_counts": {
+            "other_opinion": 1366,
+            "answer": 706,
+            "follow_up_question": 184,
+            "thank_you": 44
+          },
+          "effective_class_weight_sums": {
+            "other_opinion": 1366.0,
+            "answer": 706.0,
+            "follow_up_question": 184.0,
+            "thank_you": 44.0
+          }
+        },
+        "pipeline_size_bytes": 513441
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "answer",
+          "follow_up_question",
+          "other_opinion",
+          "thank_you"
+        ],
+        "coefficient_rows": [
+          "answer",
+          "follow_up_question",
+          "other_opinion",
+          "thank_you"
+        ],
+        "coef_shape": [
+          4,
+          17258
+        ],
+        "coef_l2_norms": [
+          15.763528788423745,
+          12.062616836913278,
+          16.60504560342284,
+          7.390588818317086
+        ],
+        "intercept": [
+          0.8776806830878913,
+          -0.5443755320307093,
+          2.017752619090679,
+          -2.3510577701474675
+        ],
+        "n_iter": [
+          35
+        ],
+        "max_iter": 2000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "Logistic Regression exposes uncalibrated predicted probabilities."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "comment_sentiment",
+      "run_id": "1db1336c5d1c4168bbd82553a776aea1",
+      "artifact_dir": "artifacts/models/logistic_regression/comment_sentiment/1db1336c5d1c4168bbd82553a776aea1",
+      "artifact_sha256": "e8314e4c836ec1748d2f092aa5ed48ac71cc4875deff78f3aa8bb173f0c6c602",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "solver": "lbfgs",
+        "l1_ratio": 0.0
+      },
+      "score_type": "probability_uncalibrated",
+      "metrics": {
+        "accuracy": 0.8694736842105263,
+        "macro_precision": 0.5286935286935287,
+        "macro_recall": 0.3793263646922183,
+        "macro_f1": 0.38916006797555774,
+        "weighted_f1": 0.8197498301562561,
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 30
+          },
+          "neutral": {
+            "precision": 0.8717948717948718,
+            "recall": 0.9951219512195122,
+            "f1": 0.929384965831435,
+            "support": 410
+          },
+          "positive": {
+            "precision": 0.7142857142857143,
+            "recall": 0.14285714285714285,
+            "f1": 0.23809523809523808,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            30,
+            0
+          ],
+          [
+            0,
+            408,
+            2
+          ],
+          [
+            0,
+            30,
+            5
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9951219512195122,
+            0.004878048780487805
+          ],
+          [
+            0.0,
+            0.8571428571428571,
+            0.14285714285714285
+          ]
+        ],
+        "missing_support": [],
+        "fit_time_ms": 283.99529999296647,
+        "evaluation_batch_ms": 9.908100000757258,
+        "feature_dimension": 17258,
+        "train_count": 2300,
+        "evaluation_count": 475,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 2300,
+          "effective_train_count": 2300,
+          "original_class_counts": {
+            "negative": 156,
+            "positive": 153,
+            "neutral": 1991
+          },
+          "effective_class_counts": {
+            "negative": 156,
+            "positive": 153,
+            "neutral": 1991
+          },
+          "effective_class_weight_sums": {
+            "negative": 156.0,
+            "positive": 153.0,
+            "neutral": 1991.0
+          }
+        },
+        "pipeline_size_bytes": 415867
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "coefficient_rows": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "coef_shape": [
+          3,
+          17258
+        ],
+        "coef_l2_norms": [
+          10.556676208189295,
+          13.231133405697951,
+          10.359108843385389
+        ],
+        "intercept": [
+          -0.7427786816615474,
+          1.7670247919117033,
+          -1.0242461102506115
+        ],
+        "n_iter": [
+          30
+        ],
+        "max_iter": 2000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "Logistic Regression exposes uncalibrated predicted probabilities."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "comment_spam",
+      "run_id": "500bdf20328248e8bd1c9f056662bdf8",
+      "artifact_dir": "artifacts/models/logistic_regression/comment_spam/500bdf20328248e8bd1c9f056662bdf8",
+      "artifact_sha256": "493ddbc73786ce2099851bbe126ee57dab77681d33588230b83762863056d347",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "solver": "lbfgs",
+        "l1_ratio": 0.0
+      },
+      "score_type": "probability_uncalibrated",
+      "metrics": {
+        "accuracy": 0.9389473684210526,
+        "macro_precision": 0.8599189318073439,
+        "macro_recall": 0.6006736027744431,
+        "macro_f1": 0.6468039281044076,
+        "weighted_f1": 0.9220409193286542,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "per_class": {
+          "0": {
+            "precision": 0.9420600858369099,
+            "recall": 0.9954648526077098,
+            "f1": 0.9680264608599779,
+            "support": 441
+          },
+          "1": {
+            "precision": 0.7777777777777778,
+            "recall": 0.20588235294117646,
+            "f1": 0.32558139534883723,
+            "support": 34
+          }
+        },
+        "confusion_matrix": [
+          [
+            439,
+            2
+          ],
+          [
+            27,
+            7
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.9954648526077098,
+            0.0045351473922902496
+          ],
+          [
+            0.7941176470588235,
+            0.20588235294117646
+          ]
+        ],
+        "missing_support": [],
+        "spam_precision": 0.7777777777777778,
+        "spam_recall": 0.20588235294117646,
+        "spam_f1": 0.32558139534883723,
+        "roc_auc": 0.9568160597572363,
+        "average_precision": 0.7009829254680273,
+        "fit_time_ms": 264.7052000029362,
+        "evaluation_batch_ms": 11.000500002410263,
+        "feature_dimension": 17258,
+        "train_count": 2300,
+        "evaluation_count": 475,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 2300,
+          "effective_train_count": 2300,
+          "original_class_counts": {
+            "0": 2156,
+            "1": 144
+          },
+          "effective_class_counts": {
+            "0": 2156,
+            "1": 144
+          },
+          "effective_class_weight_sums": {
+            "0": 2156.0,
+            "1": 144.0
+          }
+        },
+        "pipeline_size_bytes": 245944
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "0",
+          "1"
+        ],
+        "coefficient_rows": [
+          "1"
+        ],
+        "coef_shape": [
+          1,
+          17258
+        ],
+        "coef_l2_norms": [
+          12.581815482740812
+        ],
+        "intercept": [
+          -3.086537459787325
+        ],
+        "n_iter": [
+          17
+        ],
+        "max_iter": 2000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "Logistic Regression exposes uncalibrated predicted probabilities."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "svm",
+      "task_id": "post_topic",
+      "run_id": "9542faacdd0743a881a9d921642046df",
+      "artifact_dir": "artifacts/models/svm/post_topic/9542faacdd0743a881a9d921642046df",
+      "artifact_sha256": "6f26f3d44b4aa7a8f23659bd6353ce3d9c232141936101fc49f5c14c49164e7c",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "dual": "auto",
+        "penalty": "l2",
+        "loss": "squared_hinge"
+      },
+      "score_type": "decision_score",
+      "metrics": {
+        "accuracy": 0.7588652482269503,
+        "macro_precision": 0.6958026236499327,
+        "macro_recall": 0.5751598568265236,
+        "macro_f1": 0.5942869494448862,
+        "weighted_f1": 0.7409052641640457,
+        "labels": [
+          "academic_affairs",
+          "study",
+          "buying_selling",
+          "daily_life",
+          "events",
+          "other"
+        ],
+        "per_class": {
+          "academic_affairs": {
+            "precision": 0.7111111111111111,
+            "recall": 0.8648648648648649,
+            "f1": 0.7804878048780488,
+            "support": 37
+          },
+          "study": {
+            "precision": 0.7872340425531915,
+            "recall": 0.8409090909090909,
+            "f1": 0.8131868131868132,
+            "support": 44
+          },
+          "buying_selling": {
+            "precision": 0.6764705882352942,
+            "recall": 0.8518518518518519,
+            "f1": 0.7540983606557377,
+            "support": 27
+          },
+          "daily_life": {
+            "precision": 1.0,
+            "recall": 0.56,
+            "f1": 0.717948717948718,
+            "support": 25
+          },
+          "events": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "other": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            32,
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            37,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            23,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            6,
+            14,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.8648648648648649,
+            0.10810810810810811,
+            0.02702702702702703,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.11363636363636363,
+            0.8409090909090909,
+            0.045454545454545456,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.14814814814814814,
+            0.8518518518518519,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.16,
+            0.04,
+            0.24,
+            0.56,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.6666666666666666,
+            0.0,
+            0.0,
+            0.3333333333333333
+          ]
+        ],
+        "missing_support": [],
+        "fit_time_ms": 133.25980000081472,
+        "evaluation_batch_ms": 10.356999999203254,
+        "feature_dimension": 13531,
+        "train_count": 667,
+        "evaluation_count": 141,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 667,
+          "effective_train_count": 667,
+          "original_class_counts": {
+            "buying_selling": 157,
+            "events": 22,
+            "study": 202,
+            "academic_affairs": 192,
+            "daily_life": 79,
+            "other": 15
+          },
+          "effective_class_counts": {
+            "buying_selling": 157,
+            "events": 22,
+            "study": 202,
+            "academic_affairs": 192,
+            "daily_life": 79,
+            "other": 15
+          },
+          "effective_class_weight_sums": {
+            "buying_selling": 157.0,
+            "events": 22.0,
+            "study": 202.0,
+            "academic_affairs": 192.0,
+            "daily_life": 79.0,
+            "other": 15.0
+          }
+        },
+        "pipeline_size_bytes": 460815
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "academic_affairs",
+          "buying_selling",
+          "daily_life",
+          "events",
+          "other",
+          "study"
+        ],
+        "coefficient_rows": [
+          "academic_affairs",
+          "buying_selling",
+          "daily_life",
+          "events",
+          "other",
+          "study"
+        ],
+        "coef_shape": [
+          6,
+          13531
+        ],
+        "coef_l2_norms": [
+          13.477688301736732,
+          11.84087518183282,
+          10.24703393292326,
+          6.01781906159525,
+          4.9579767018921475,
+          12.7730832365575
+        ],
+        "intercept": [
+          -0.5518434648003548,
+          -0.5066209658604867,
+          -0.630779145379816,
+          -0.8884599789642228,
+          -0.8669274638730528,
+          -0.511109982459316
+        ],
+        "n_iter": [
+          34
+        ],
+        "max_iter": 5000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "LinearSVC exposes coefficients and margins, not support vectors."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "svm",
+      "task_id": "post_sentiment",
+      "run_id": "bd6f1023b6174c3d979bbe151504a28f",
+      "artifact_dir": "artifacts/models/svm/post_sentiment/bd6f1023b6174c3d979bbe151504a28f",
+      "artifact_sha256": "1e13af872f7bddba3f0034d63a94dab078bba9fc9ae1152ccccc18073bdb2d54",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "dual": "auto",
+        "penalty": "l2",
+        "loss": "squared_hinge"
+      },
+      "score_type": "decision_score",
+      "metrics": {
+        "accuracy": 0.8865248226950354,
+        "macro_precision": 0.29550827423167847,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.3132832080200501,
+        "weighted_f1": 0.8332000213299205,
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 15
+          },
+          "neutral": {
+            "precision": 0.8865248226950354,
+            "recall": 1.0,
+            "f1": 0.9398496240601504,
+            "support": 125
+          },
+          "positive": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            125,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing_support": [],
+        "fit_time_ms": 83.55199999641627,
+        "evaluation_batch_ms": 11.239799998293165,
+        "feature_dimension": 13531,
+        "train_count": 667,
+        "evaluation_count": 141,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 667,
+          "effective_train_count": 667,
+          "original_class_counts": {
+            "neutral": 607,
+            "negative": 55,
+            "positive": 5
+          },
+          "effective_class_counts": {
+            "neutral": 607,
+            "negative": 55,
+            "positive": 5
+          },
+          "effective_class_weight_sums": {
+            "neutral": 607.0,
+            "negative": 55.0,
+            "positive": 5.0
+          }
+        },
+        "pipeline_size_bytes": 272340
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "coefficient_rows": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "coef_shape": [
+          3,
+          13531
+        ],
+        "coef_l2_norms": [
+          9.135208446286914,
+          9.494296833758282,
+          2.9720558527836314
+        ],
+        "intercept": [
+          -0.7176550641284365,
+          0.6717182301301108,
+          -0.9412775933300426
+        ],
+        "n_iter": [
+          31
+        ],
+        "max_iter": 5000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "LinearSVC exposes coefficients and margins, not support vectors."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "svm",
+      "task_id": "post_spam",
+      "run_id": "467a1da954f04681bb6f4e1876981135",
+      "artifact_dir": "artifacts/models/svm/post_spam/467a1da954f04681bb6f4e1876981135",
+      "artifact_sha256": "7614b9160c71eb08bae40230f4a818369883fb26597bc98010f703251b431dd1",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "dual": "auto",
+        "penalty": "l2",
+        "loss": "squared_hinge"
+      },
+      "score_type": "decision_score",
+      "metrics": {
+        "accuracy": 0.9574468085106383,
+        "macro_precision": 0.94875,
+        "macro_recall": 0.8708677685950413,
+        "macro_f1": 0.9044715447154472,
+        "weighted_f1": 0.9554287032232025,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "per_class": {
+          "0": {
+            "precision": 0.96,
+            "recall": 0.9917355371900827,
+            "f1": 0.975609756097561,
+            "support": 121
+          },
+          "1": {
+            "precision": 0.9375,
+            "recall": 0.75,
+            "f1": 0.8333333333333334,
+            "support": 20
+          }
+        },
+        "confusion_matrix": [
+          [
+            120,
+            1
+          ],
+          [
+            5,
+            15
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.9917355371900827,
+            0.008264462809917356
+          ],
+          [
+            0.25,
+            0.75
+          ]
+        ],
+        "missing_support": [],
+        "spam_precision": 0.9375,
+        "spam_recall": 0.75,
+        "spam_f1": 0.8333333333333334,
+        "roc_auc": 0.9925619834710744,
+        "average_precision": 0.9657691409897293,
+        "fit_time_ms": 90.85619999677874,
+        "evaluation_batch_ms": 7.2722999975667335,
+        "feature_dimension": 13531,
+        "train_count": 667,
+        "evaluation_count": 141,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 667,
+          "effective_train_count": 667,
+          "original_class_counts": {
+            "0": 578,
+            "1": 89
+          },
+          "effective_class_counts": {
+            "0": 578,
+            "1": 89
+          },
+          "effective_class_weight_sums": {
+            "0": 578.0,
+            "1": 89.0
+          }
+        },
+        "pipeline_size_bytes": 182902
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "0",
+          "1"
+        ],
+        "coefficient_rows": [
+          "1"
+        ],
+        "coef_shape": [
+          1,
+          13531
+        ],
+        "coef_l2_norms": [
+          9.940351057644936
+        ],
+        "intercept": [
+          -0.6487868301375189
+        ],
+        "n_iter": [
+          33
+        ],
+        "max_iter": 5000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "LinearSVC exposes coefficients and margins, not support vectors."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "svm",
+      "task_id": "comment_role",
+      "run_id": "4202690d36a241fe8623e29e064b2f48",
+      "artifact_dir": "artifacts/models/svm/comment_role/4202690d36a241fe8623e29e064b2f48",
+      "artifact_sha256": "c12c04beaf9f904851785cd351368e220a103f6df6a64260474c5b818ea7aae5",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "dual": "auto",
+        "penalty": "l2",
+        "loss": "squared_hinge"
+      },
+      "score_type": "decision_score",
+      "metrics": {
+        "accuracy": 0.5810526315789474,
+        "macro_precision": 0.6983143495475862,
+        "macro_recall": 0.5888355943152455,
+        "macro_f1": 0.6226027397260274,
+        "weighted_f1": 0.5842845469838981,
+        "labels": [
+          "answer",
+          "follow_up_question",
+          "other_opinion",
+          "thank_you"
+        ],
+        "per_class": {
+          "answer": {
+            "precision": 0.3803680981595092,
+            "recall": 0.4806201550387597,
+            "f1": 0.4246575342465753,
+            "support": 129
+          },
+          "follow_up_question": {
+            "precision": 0.7391304347826086,
+            "recall": 0.34,
+            "f1": 0.4657534246575342,
+            "support": 50
+          },
+          "other_opinion": {
+            "precision": 0.6737588652482269,
+            "recall": 0.6597222222222222,
+            "f1": 0.6666666666666666,
+            "support": 288
+          },
+          "thank_you": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            62,
+            2,
+            65,
+            0
+          ],
+          [
+            7,
+            17,
+            26,
+            0
+          ],
+          [
+            94,
+            4,
+            190,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.4806201550387597,
+            0.015503875968992248,
+            0.5038759689922481,
+            0.0
+          ],
+          [
+            0.14,
+            0.34,
+            0.52,
+            0.0
+          ],
+          [
+            0.3263888888888889,
+            0.013888888888888888,
+            0.6597222222222222,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.125,
+            0.875
+          ]
+        ],
+        "missing_support": [],
+        "fit_time_ms": 136.6600000037579,
+        "evaluation_batch_ms": 9.390300001541618,
+        "feature_dimension": 17258,
+        "train_count": 2300,
+        "evaluation_count": 475,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 2300,
+          "effective_train_count": 2300,
+          "original_class_counts": {
+            "other_opinion": 1366,
+            "answer": 706,
+            "follow_up_question": 184,
+            "thank_you": 44
+          },
+          "effective_class_counts": {
+            "other_opinion": 1366,
+            "answer": 706,
+            "follow_up_question": 184,
+            "thank_you": 44
+          },
+          "effective_class_weight_sums": {
+            "other_opinion": 1366.0,
+            "answer": 706.0,
+            "follow_up_question": 184.0,
+            "thank_you": 44.0
+          }
+        },
+        "pipeline_size_bytes": 464306
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "answer",
+          "follow_up_question",
+          "other_opinion",
+          "thank_you"
+        ],
+        "coefficient_rows": [
+          "answer",
+          "follow_up_question",
+          "other_opinion",
+          "thank_you"
+        ],
+        "coef_shape": [
+          4,
+          17258
+        ],
+        "coef_l2_norms": [
+          27.136324813221783,
+          15.381322223978572,
+          28.37971576762415,
+          5.286205623115791
+        ],
+        "intercept": [
+          -0.6928965731677252,
+          -0.9595860203117166,
+          0.6332695301530478,
+          -0.9961475868457298
+        ],
+        "n_iter": [
+          45
+        ],
+        "max_iter": 5000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "LinearSVC exposes coefficients and margins, not support vectors."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "svm",
+      "task_id": "comment_sentiment",
+      "run_id": "535e903e10cf46708364a5513fb6d502",
+      "artifact_dir": "artifacts/models/svm/comment_sentiment/535e903e10cf46708364a5513fb6d502",
+      "artifact_sha256": "80b7c0d9a845bc3d17ca37c6f4add501cdd3e410ac9f1fb17cf916d6316aafc8",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "dual": "auto",
+        "penalty": "l2",
+        "loss": "squared_hinge"
+      },
+      "score_type": "decision_score",
+      "metrics": {
+        "accuracy": 0.8778947368421053,
+        "macro_precision": 0.783176669076886,
+        "macro_recall": 0.432481610530391,
+        "macro_f1": 0.47861889354426673,
+        "weighted_f1": 0.8412028819570061,
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "per_class": {
+          "negative": {
+            "precision": 0.8,
+            "recall": 0.13333333333333333,
+            "f1": 0.22857142857142856,
+            "support": 30
+          },
+          "neutral": {
+            "precision": 0.8828633405639913,
+            "recall": 0.9926829268292683,
+            "f1": 0.9345579793340988,
+            "support": 410
+          },
+          "positive": {
+            "precision": 0.6666666666666666,
+            "recall": 0.17142857142857143,
+            "f1": 0.2727272727272727,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            26,
+            0
+          ],
+          [
+            0,
+            407,
+            3
+          ],
+          [
+            1,
+            28,
+            6
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.13333333333333333,
+            0.8666666666666667,
+            0.0
+          ],
+          [
+            0.0,
+            0.9926829268292683,
+            0.007317073170731708
+          ],
+          [
+            0.02857142857142857,
+            0.8,
+            0.17142857142857143
+          ]
+        ],
+        "missing_support": [],
+        "fit_time_ms": 120.19430000509601,
+        "evaluation_batch_ms": 9.812500000407454,
+        "feature_dimension": 17258,
+        "train_count": 2300,
+        "evaluation_count": 475,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 2300,
+          "effective_train_count": 2300,
+          "original_class_counts": {
+            "negative": 156,
+            "positive": 153,
+            "neutral": 1991
+          },
+          "effective_class_counts": {
+            "negative": 156,
+            "positive": 153,
+            "neutral": 1991
+          },
+          "effective_class_weight_sums": {
+            "negative": 156.0,
+            "positive": 153.0,
+            "neutral": 1991.0
+          }
+        },
+        "pipeline_size_bytes": 392796
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "coefficient_rows": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "coef_shape": [
+          3,
+          17258
+        ],
+        "coef_l2_norms": [
+          15.284627416329567,
+          19.930887329976212,
+          13.945932296162384
+        ],
+        "intercept": [
+          -0.8820393516633649,
+          0.8091818551220649,
+          -0.9328971407455333
+        ],
+        "n_iter": [
+          43
+        ],
+        "max_iter": 5000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "LinearSVC exposes coefficients and margins, not support vectors."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    },
+    {
+      "model_id": "svm",
+      "task_id": "comment_spam",
+      "run_id": "e5164262eecd447c9dba71981782eb3a",
+      "artifact_dir": "artifacts/models/svm/comment_spam/e5164262eecd447c9dba71981782eb3a",
+      "artifact_sha256": "d6a228d4181811437bf23717543bba6d0672b084a4182f304a721d8f30f849e6",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "dual": "auto",
+        "penalty": "l2",
+        "loss": "squared_hinge"
+      },
+      "score_type": "decision_score",
+      "metrics": {
+        "accuracy": 0.9368421052631579,
+        "macro_precision": 0.8209677419354838,
+        "macro_recall": 0.5995398159263705,
+        "macro_f1": 0.6425346177001806,
+        "weighted_f1": 0.9204537532874933,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "per_class": {
+          "0": {
+            "precision": 0.9419354838709677,
+            "recall": 0.9931972789115646,
+            "f1": 0.9668874172185431,
+            "support": 441
+          },
+          "1": {
+            "precision": 0.7,
+            "recall": 0.20588235294117646,
+            "f1": 0.3181818181818182,
+            "support": 34
+          }
+        },
+        "confusion_matrix": [
+          [
+            438,
+            3
+          ],
+          [
+            27,
+            7
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.9931972789115646,
+            0.006802721088435374
+          ],
+          [
+            0.7941176470588235,
+            0.20588235294117646
+          ]
+        ],
+        "missing_support": [],
+        "spam_precision": 0.7,
+        "spam_recall": 0.20588235294117646,
+        "spam_f1": 0.3181818181818182,
+        "roc_auc": 0.9361411231159131,
+        "average_precision": 0.5874459919874087,
+        "fit_time_ms": 115.95500000112224,
+        "evaluation_batch_ms": 10.435099997266661,
+        "feature_dimension": 17258,
+        "train_count": 2300,
+        "evaluation_count": 475,
+        "imbalance_adjustment": {
+          "policy": "none",
+          "original_train_count": 2300,
+          "effective_train_count": 2300,
+          "original_class_counts": {
+            "0": 2156,
+            "1": 144
+          },
+          "effective_class_counts": {
+            "0": 2156,
+            "1": 144
+          },
+          "effective_class_weight_sums": {
+            "0": 2156.0,
+            "1": 144.0
+          }
+        },
+        "pipeline_size_bytes": 226167
+      },
+      "environment": {
+        "python": "3.11.9",
+        "sklearn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "parameters": {
+        "class_order": [
+          "0",
+          "1"
+        ],
+        "coefficient_rows": [
+          "1"
+        ],
+        "coef_shape": [
+          1,
+          17258
+        ],
+        "coef_l2_norms": [
+          12.623340745662563
+        ],
+        "intercept": [
+          -0.9596681244339682
+        ],
+        "n_iter": [
+          47
+        ],
+        "max_iter": 5000,
+        "converged": true,
+        "convergence_warnings": [],
+        "note": "LinearSVC exposes coefficients and margins, not support vectors."
+      },
+      "audit": {
+        "train_only_vocabulary_idf": true,
+        "validation_predictions_reproduced": true,
+        "metrics_recomputed": true,
+        "artifact_checksum_verified": true,
+        "group_overlap": 0,
+        "test_evaluated": false
+      }
+    }
+  ]
+}
