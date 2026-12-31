@@ -29,7 +29,7 @@ export function CatalogStatus({ catalog, error, loading, refresh }: ReturnType<t
       <div role="status">
         {loading ? "Đang đọc registry V5…" : error ? `Không đọc được registry V5 (${error}). Không sử dụng dữ liệu giả.` : catalog && (
           <>
-            <div className="font-medium">{catalog.registry_profile === "demo_baseline" ? "DEMO (A/C baseline; B tuned replay) · " : ""}{catalog.dataset_version} · {catalog.selected_count}/36 cặp đã chọn provisional · Test khóa</div>
+            <div className="font-medium">{catalog.registry_profile === "demo_baseline" ? `DEMO (${catalog.items.filter(row => row.selected?.model_version?.includes("baseline-demo")).length} cặp baseline) · ` : ""}{catalog.dataset_version} · {catalog.selected_count}/36 cặp đã chọn provisional · Test khóa</div>
             <div className="font-mono text-[11px] opacity-75">Release {catalog.release_sha256.slice(0, 12)} · Split {catalog.split_version.slice(0, 12)} · CV {catalog.cv_version.slice(0, 12)}</div>
           </>
         )}

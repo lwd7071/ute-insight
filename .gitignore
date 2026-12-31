@@ -33,5 +33,9 @@ data/processed/*
 !/artifacts/v5_playground_demo/models/*/*/*/metadata.json
 !/artifacts/v5_playground_demo/models/*/*/*/metrics.json
 
+# Downloaded private owner bundles (may contain held-out prediction rows).
+/ute-v5-*.zip
+/ute-v5-*.tar.gz
+
 # Local review worksheets contain anonymized source excerpts; regenerate locally.
 reports/retrieval/judgments_*.csv
