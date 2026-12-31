@@ -1,0 +1,2313 @@
+{
+  "selection_rule": "Score a fixed regularized stack on outer locked real Train folds. Confirm only a gain over both pure models on fresh group folds. Score an accepted ensemble once on Validation.",
+  "input_sha256": {
+    "reports/models_a/raw_v5/focus/v5focus02/experiment.json": "7a37662ea4842cb9dbb93ab957e657a3ae258796e7c08fdae148e96eb6ad0012",
+    "ml/training/v5_overnight_stack.py": "72f98b33eb36a7d764fc0878965393c4cb3f57acd991135a99fa4e810f676165",
+    "ml/training/v5_overnight.py": "724648c0f770d52d9cd56ff464cf18fda8673080172609d7f6e55d30577b5600",
+    "ml/training/v5_focus_data.py": "684939ee89a3c90173e7fab865f147bf675f62a5300a02a556c5066e5fd2b6e4",
+    "ml/training/v5_focus_models.py": "2e331ef28ee3030dae3e0664b6549fb74fc0380087a863468677c1a163ec3363",
+    "ml/training/v5_focus_search.py": "e6d3119f9e8a06d98eab00258e45fc554ebdcc89ad6b8884e4e5384f76b5667c",
+    "reports/models_a/raw_v5/be69d7d00a604229b0e507525578ee2e/experiment.json": "6239a999bb236d3d6f6f610efe8f60fe720e4be77c1bbe3caf383791bc0ff40c",
+    "artifacts/raw_v5/be69d7d00a604229b0e507525578ee2e/cv_manifest.csv": "ed52009b03dd4e6d4fac7fd11965424f105649281c20423fdaf6692d1f3268e0",
+    "artifacts/raw_v5/be69d7d00a604229b0e507525578ee2e/manifest_train_validation.csv": "26a4298ff5d9dcaab306e4cf5b6b172fed1a1fcaf116b649415b82a85a553c7c",
+    "artifacts/raw_v5/be69d7d00a604229b0e507525578ee2e/synthetic_fit_manifest.csv": "8650e9edbde5565f38c710986368895f8a71ff6faf953db0a061d18c525b486e",
+    "artifacts/raw_v5/be69d7d00a604229b0e507525578ee2e/processed/posts.csv": "15aa63f9fe6d64a89041b13f0c1a0e282fb9911e599111419234d474fcfde803",
+    "artifacts/raw_v5/be69d7d00a604229b0e507525578ee2e/processed/comments.csv": "204afbbdce3b4a09df85430d4260c52e6fe46806d1a43628af1d2b7e17b5b802",
+    "artifacts/raw_v5/be69d7d00a604229b0e507525578ee2e/synthetic_fit_pool/posts.csv": "400af8a4898e73f6c7597af4fa0a84f25aa34b8c898aebcf8609f11c514cc071",
+    "artifacts/raw_v5/be69d7d00a604229b0e507525578ee2e/synthetic_fit_pool/comments.csv": "181df4599e209b09192d6bb1f3b38b3abbec37df80ac9db2558e186a7c813116",
+    "configs/teencode.json": "eb0133451296c9c9946dbcd476f6c388aaadf0c151f9698c3c11a319736c6e58"
+  },
+  "selected": {
+    "post_sentiment": {
+      "configs": {
+        "naive_bayes": {
+          "candidate_id": "b9c7facf3fc87e491ed7",
+          "task_id": "post_sentiment",
+          "model_id": "naive_bayes",
+          "stage": "refine",
+          "dose": "zero",
+          "feature": {
+            "word": [
+              1,
+              2
+            ],
+            "char": null,
+            "char_weight": 0.6,
+            "cue": 0.65,
+            "seed_norm": false,
+            "min_df": 1,
+            "select": 0,
+            "svd": 0,
+            "word_tokens": "v5",
+            "cue_set": "v5"
+          },
+          "config": {
+            "variant": "multi",
+            "alpha": 0.1,
+            "prior": true,
+            "balance": 0.9,
+            "group_power": 0.5,
+            "synthetic_weight": 1.0,
+            "hierarchy": false
+          },
+          "folds": [
+            {
+              "metrics": {
+                "macro_f1": 0.6452513966480447,
+                "accuracy": 0.8888888888888888,
+                "confusion_matrix": [
+                  [
+                    30,
+                    20,
+                    0
+                  ],
+                  [
+                    16,
+                    335,
+                    4
+                  ],
+                  [
+                    0,
+                    6,
+                    3
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 827,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "bb78567d7bc149c13e56e2682f4f8469d3bcc9d61165ed9e59c337d3e9066f63",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "71c50d6c510f10ff4796f78a1f55c33703c2a81e9bdfffbbcf5a6480b1c1d010",
+                "real_support": {
+                  "neutral": 712,
+                  "negative": 99,
+                  "positive": 16
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 355,
+                  "negative": 50,
+                  "positive": 9
+                },
+                "features": 18884
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.7428894129925058,
+                "accuracy": 0.8910411622276029,
+                "confusion_matrix": [
+                  [
+                    28,
+                    21,
+                    0
+                  ],
+                  [
+                    20,
+                    335,
+                    1
+                  ],
+                  [
+                    0,
+                    3,
+                    5
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 828,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 413,
+                "fit_ids_sha256": "eaf4b9be3608aa0057df5f1555aa60cd407900af87f1225365cedd2b0883a2e0",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "0c766468a26015b3a1e227091ea1bf0e60eaf74fdc1279fc3d802af40106972b",
+                "real_support": {
+                  "neutral": 711,
+                  "positive": 17,
+                  "negative": 100
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 356,
+                  "negative": 49,
+                  "positive": 8
+                },
+                "features": 19128
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.7823618490285158,
+                "accuracy": 0.8888888888888888,
+                "confusion_matrix": [
+                  [
+                    34,
+                    16,
+                    0
+                  ],
+                  [
+                    27,
+                    328,
+                    1
+                  ],
+                  [
+                    0,
+                    2,
+                    6
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 827,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "0238499caea51f589d8f596a1e0abb45175ea8d2d74b1b9281451bb609e542b0",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "3544dbef79003543c6f19e526ddf96ba5bba8ccf2b4b0507c689de1c0d3c6022",
+                "real_support": {
+                  "neutral": 711,
+                  "negative": 99,
+                  "positive": 17
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 356,
+                  "positive": 8,
+                  "negative": 50
+                },
+                "features": 17753
+              }
+            }
+          ],
+          "cv_macro_f1": 0.7235008862230221,
+          "cv_sd": 0.05762959462933723,
+          "cv_accuracy": 0.8896063133351269
+        },
+        "knn": {
+          "candidate_id": "3ee2436da80e631cc464",
+          "task_id": "post_sentiment",
+          "model_id": "knn",
+          "stage": "refine",
+          "dose": "zero",
+          "feature": {
+            "word": [
+              1,
+              3
+            ],
+            "char": null,
+            "char_weight": 0.6,
+            "cue": 0.35,
+            "seed_norm": true,
+            "min_df": 2,
+            "select": 0,
+            "svd": 0
+          },
+          "config": {
+            "k": 11,
+            "vote": "soft",
+            "balance": 0.45,
+            "group_power": 0.55,
+            "diverse": true,
+            "metric": "cosine",
+            "synthetic_weight": 1.0
+          },
+          "folds": [
+            {
+              "metrics": {
+                "macro_f1": 0.5821323209601014,
+                "accuracy": 0.8719806763285024,
+                "confusion_matrix": [
+                  [
+                    19,
+                    29,
+                    2
+                  ],
+                  [
+                    13,
+                    339,
+                    3
+                  ],
+                  [
+                    0,
+                    6,
+                    3
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 827,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "bb78567d7bc149c13e56e2682f4f8469d3bcc9d61165ed9e59c337d3e9066f63",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "71c50d6c510f10ff4796f78a1f55c33703c2a81e9bdfffbbcf5a6480b1c1d010",
+                "real_support": {
+                  "neutral": 712,
+                  "negative": 99,
+                  "positive": 16
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 355,
+                  "negative": 50,
+                  "positive": 9
+                },
+                "features": 7109
+              },
+              "query_without_usable_neighbor": 0,
+              "held_with_same_class_neighbor": {
+                "negative": 46,
+                "neutral": 355,
+                "positive": 5
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.6910878846362717,
+                "accuracy": 0.8886198547215496,
+                "confusion_matrix": [
+                  [
+                    27,
+                    22,
+                    0
+                  ],
+                  [
+                    16,
+                    335,
+                    5
+                  ],
+                  [
+                    1,
+                    2,
+                    5
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 828,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 413,
+                "fit_ids_sha256": "eaf4b9be3608aa0057df5f1555aa60cd407900af87f1225365cedd2b0883a2e0",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "0c766468a26015b3a1e227091ea1bf0e60eaf74fdc1279fc3d802af40106972b",
+                "real_support": {
+                  "neutral": 711,
+                  "positive": 17,
+                  "negative": 100
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 356,
+                  "negative": 49,
+                  "positive": 8
+                },
+                "features": 6596
+              },
+              "query_without_usable_neighbor": 0,
+              "held_with_same_class_neighbor": {
+                "negative": 46,
+                "neutral": 356,
+                "positive": 7
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.7042569540494852,
+                "accuracy": 0.8840579710144928,
+                "confusion_matrix": [
+                  [
+                    23,
+                    27,
+                    0
+                  ],
+                  [
+                    16,
+                    338,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    5
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 827,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "0238499caea51f589d8f596a1e0abb45175ea8d2d74b1b9281451bb609e542b0",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "3544dbef79003543c6f19e526ddf96ba5bba8ccf2b4b0507c689de1c0d3c6022",
+                "real_support": {
+                  "neutral": 711,
+                  "negative": 99,
+                  "positive": 17
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 356,
+                  "positive": 8,
+                  "negative": 50
+                },
+                "features": 6789
+              },
+              "query_without_usable_neighbor": 0,
+              "held_with_same_class_neighbor": {
+                "negative": 48,
+                "neutral": 356,
+                "positive": 6
+              }
+            }
+          ],
+          "cv_macro_f1": 0.6591590532152861,
+          "cv_sd": 0.05473082135163235,
+          "cv_accuracy": 0.881552834021515
+        }
+      },
+      "cv": {
+        "cv_macro_f1": 0.6237582464613997,
+        "cv_sd": 0.033659412411305066,
+        "folds": [
+          {
+            "metrics": {
+              "macro_f1": 0.6203830744745075,
+              "accuracy": 0.8526570048309179,
+              "confusion_matrix": [
+                [
+                  33,
+                  14,
+                  3
+                ],
+                [
+                  21,
+                  314,
+                  20
+                ],
+                [
+                  1,
+                  2,
+                  6
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "b54f07cfedc0772591a40912a0c9ae713cc33d181b8c7fb8adba3ddef3ce2f95",
+                "28467cbaae3d11e6afd18374b13a970d02d774767c59631a76a795ced3af4ce1",
+                "d0297f73418c69c438c25fdf1fc82694e31cac80d1892663b785bb646c53276e"
+              ],
+              "inner_held_count": 827,
+              "class_weight": {
+                "negative": 1.9457493281059535,
+                "neutral": 0.5396817968039449,
+                "positive": 6.36167937185768
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 827,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "bb78567d7bc149c13e56e2682f4f8469d3bcc9d61165ed9e59c337d3e9066f63",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "71c50d6c510f10ff4796f78a1f55c33703c2a81e9bdfffbbcf5a6480b1c1d010",
+                "real_support": {
+                  "neutral": 712,
+                  "negative": 99,
+                  "positive": 16
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 355,
+                  "negative": 50,
+                  "positive": 9
+                }
+              },
+              "knn": {
+                "real_fit": 827,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "bb78567d7bc149c13e56e2682f4f8469d3bcc9d61165ed9e59c337d3e9066f63",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "71c50d6c510f10ff4796f78a1f55c33703c2a81e9bdfffbbcf5a6480b1c1d010",
+                "real_support": {
+                  "neutral": 712,
+                  "negative": 99,
+                  "positive": 16
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 355,
+                  "negative": 50,
+                  "positive": 9
+                }
+              }
+            }
+          },
+          {
+            "metrics": {
+              "macro_f1": 0.6665662680842946,
+              "accuracy": 0.8668280871670703,
+              "confusion_matrix": [
+                [
+                  32,
+                  17,
+                  0
+                ],
+                [
+                  21,
+                  319,
+                  16
+                ],
+                [
+                  0,
+                  1,
+                  7
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "abaa96ada0a8c80bd8c2b15e95a8637ebb4e9bb9b9ecba744730b5a9939312d9",
+                "ce6216dfefefade071de9a1f8372836d7f422f8d4103b9b4abc67f1eb16588bf",
+                "017df64b2e3a7fe146aa4370c750dec68bdba94a08028ff371ba4c18eb3c5229"
+              ],
+              "inner_held_count": 828,
+              "class_weight": {
+                "neutral": 0.5405995288585642,
+                "positive": 6.120671967326709,
+                "negative": 1.9345987522947938
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 828,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 413,
+                "fit_ids_sha256": "eaf4b9be3608aa0057df5f1555aa60cd407900af87f1225365cedd2b0883a2e0",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "0c766468a26015b3a1e227091ea1bf0e60eaf74fdc1279fc3d802af40106972b",
+                "real_support": {
+                  "neutral": 711,
+                  "positive": 17,
+                  "negative": 100
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 356,
+                  "negative": 49,
+                  "positive": 8
+                }
+              },
+              "knn": {
+                "real_fit": 828,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 413,
+                "fit_ids_sha256": "eaf4b9be3608aa0057df5f1555aa60cd407900af87f1225365cedd2b0883a2e0",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "0c766468a26015b3a1e227091ea1bf0e60eaf74fdc1279fc3d802af40106972b",
+                "real_support": {
+                  "neutral": 711,
+                  "positive": 17,
+                  "negative": 100
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 356,
+                  "negative": 49,
+                  "positive": 8
+                }
+              }
+            }
+          },
+          {
+            "metrics": {
+              "macro_f1": 0.5843253968253969,
+              "accuracy": 0.8188405797101449,
+              "confusion_matrix": [
+                [
+                  33,
+                  13,
+                  4
+                ],
+                [
+                  42,
+                  301,
+                  13
+                ],
+                [
+                  1,
+                  2,
+                  5
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "b1a12adcf28647e13e72594783c6a5cbfc72daf380e514df7779da11afcb4ed6",
+                "e448c5c6106e46ef3d1c18367e04f184381842319446fa6ca8d78f79b2dc1146",
+                "93aa18d62cb90ec8203cafafc6a4923dfcbcf15a1bb3030b76e38e37daf78fd5"
+              ],
+              "inner_held_count": 827,
+              "class_weight": {
+                "negative": 1.9457493281059535,
+                "neutral": 0.5401750554270488,
+                "positive": 6.115866075914565
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 827,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "0238499caea51f589d8f596a1e0abb45175ea8d2d74b1b9281451bb609e542b0",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "3544dbef79003543c6f19e526ddf96ba5bba8ccf2b4b0507c689de1c0d3c6022",
+                "real_support": {
+                  "neutral": 711,
+                  "negative": 99,
+                  "positive": 17
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 356,
+                  "positive": 8,
+                  "negative": 50
+                }
+              },
+              "knn": {
+                "real_fit": 827,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "0238499caea51f589d8f596a1e0abb45175ea8d2d74b1b9281451bb609e542b0",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "3544dbef79003543c6f19e526ddf96ba5bba8ccf2b4b0507c689de1c0d3c6022",
+                "real_support": {
+                  "neutral": 711,
+                  "negative": 99,
+                  "positive": 17
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 356,
+                  "positive": 8,
+                  "negative": 50
+                }
+              }
+            }
+          }
+        ]
+      },
+      "gain": -0.09974263976162245,
+      "confirmation": null,
+      "accepted": false
+    },
+    "comment_sentiment": {
+      "configs": {
+        "naive_bayes": {
+          "candidate_id": "fad6ec3233329fab1c8e",
+          "task_id": "comment_sentiment",
+          "model_id": "naive_bayes",
+          "stage": "synthetic",
+          "dose": "all50",
+          "feature": {
+            "word": [
+              1,
+              2
+            ],
+            "char": [
+              2,
+              5
+            ],
+            "char_weight": 0.35,
+            "cue": 0.85,
+            "seed_norm": false,
+            "min_df": 1,
+            "select": 0,
+            "svd": 0,
+            "word_tokens": "v5"
+          },
+          "config": {
+            "variant": "complement",
+            "alpha": 0.7,
+            "prior": true,
+            "balance": 0.65,
+            "group_power": 0.0,
+            "synthetic_weight": 0.45,
+            "hierarchy": false
+          },
+          "folds": [
+            {
+              "metrics": {
+                "macro_f1": 0.6559706166804674,
+                "accuracy": 0.8291510945008008,
+                "confusion_matrix": [
+                  [
+                    90,
+                    103,
+                    3
+                  ],
+                  [
+                    94,
+                    1369,
+                    50
+                  ],
+                  [
+                    7,
+                    63,
+                    94
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 3751,
+                "synthetic_fit": 544,
+                "synthetic_held": 0,
+                "held_count": 1873,
+                "fit_ids_sha256": "b6437b64b89a43d6929c804f139e41090a28db98921625412a396760657a8732",
+                "synthetic_ids_sha256": "1ba2b25dd665ffbbead225e3ea1e504381887018923d1bf4152d75947ab5a213",
+                "held_ids_sha256": "c2d06bc55ce8136cad29165d170b914c7e860d57956e956975d5bc1f04ab1c42",
+                "real_support": {
+                  "negative": 394,
+                  "positive": 327,
+                  "neutral": 3030
+                },
+                "synthetic_support": {
+                  "negative": 232,
+                  "neutral": 81,
+                  "positive": 231
+                },
+                "held_support": {
+                  "neutral": 1513,
+                  "positive": 164,
+                  "negative": 196
+                },
+                "features": 59031
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.6163560970063172,
+                "accuracy": 0.8256,
+                "confusion_matrix": [
+                  [
+                    85,
+                    102,
+                    10
+                  ],
+                  [
+                    72,
+                    1392,
+                    51
+                  ],
+                  [
+                    10,
+                    82,
+                    71
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 3749,
+                "synthetic_fit": 544,
+                "synthetic_held": 0,
+                "held_count": 1875,
+                "fit_ids_sha256": "16911fd43307a53a349c6f69aadf449aaf0c180f981b32dd5d98cce9d7ad4268",
+                "synthetic_ids_sha256": "1ba2b25dd665ffbbead225e3ea1e504381887018923d1bf4152d75947ab5a213",
+                "held_ids_sha256": "e7d4043a33605f5a4f30391b27d8d97a59b04f4af6c65f2f30be8b5e4aaf8676",
+                "real_support": {
+                  "negative": 393,
+                  "positive": 328,
+                  "neutral": 3028
+                },
+                "synthetic_support": {
+                  "negative": 232,
+                  "neutral": 81,
+                  "positive": 231
+                },
+                "held_support": {
+                  "negative": 197,
+                  "neutral": 1515,
+                  "positive": 163
+                },
+                "features": 59031
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.6136943344664049,
+                "accuracy": 0.8219616204690832,
+                "confusion_matrix": [
+                  [
+                    76,
+                    117,
+                    4
+                  ],
+                  [
+                    75,
+                    1390,
+                    50
+                  ],
+                  [
+                    7,
+                    81,
+                    76
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 3748,
+                "synthetic_fit": 544,
+                "synthetic_held": 0,
+                "held_count": 1876,
+                "fit_ids_sha256": "91e4fd5c9f33b8f531defe7ce0951dab261b3e01b2d62affc53fa028a01afd10",
+                "synthetic_ids_sha256": "1ba2b25dd665ffbbead225e3ea1e504381887018923d1bf4152d75947ab5a213",
+                "held_ids_sha256": "375ae97c83ba5eaf84a9bf466d59c8e439f07a9ce5e9925898112ab24d27e0d3",
+                "real_support": {
+                  "negative": 393,
+                  "neutral": 3028,
+                  "positive": 327
+                },
+                "synthetic_support": {
+                  "negative": 232,
+                  "neutral": 81,
+                  "positive": 231
+                },
+                "held_support": {
+                  "negative": 197,
+                  "positive": 164,
+                  "neutral": 1515
+                },
+                "features": 59031
+              }
+            }
+          ],
+          "cv_macro_f1": 0.6286736827177298,
+          "cv_sd": 0.019332411433984162,
+          "cv_accuracy": 0.8255709049899614
+        },
+        "knn": {
+          "candidate_id": "18ff343b62e3c1572301",
+          "task_id": "comment_sentiment",
+          "model_id": "knn",
+          "stage": "screen",
+          "dose": "zero",
+          "feature": {
+            "word": [
+              1,
+              2
+            ],
+            "char": null,
+            "char_weight": 0.6,
+            "cue": 0.65,
+            "seed_norm": false,
+            "min_df": 1,
+            "select": 0,
+            "svd": 0,
+            "word_tokens": "v5",
+            "cue_set": "v5"
+          },
+          "config": {
+            "k": 15,
+            "vote": "inverse",
+            "balance": 0.45,
+            "group_power": 0.0,
+            "diverse": false,
+            "metric": "cosine",
+            "synthetic_weight": 1.0
+          },
+          "folds": [
+            {
+              "metrics": {
+                "macro_f1": 0.6354349058238182,
+                "accuracy": 0.8441003737319808,
+                "confusion_matrix": [
+                  [
+                    64,
+                    127,
+                    5
+                  ],
+                  [
+                    38,
+                    1432,
+                    43
+                  ],
+                  [
+                    4,
+                    75,
+                    85
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 3751,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 1873,
+                "fit_ids_sha256": "b6437b64b89a43d6929c804f139e41090a28db98921625412a396760657a8732",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "c2d06bc55ce8136cad29165d170b914c7e860d57956e956975d5bc1f04ab1c42",
+                "real_support": {
+                  "negative": 394,
+                  "positive": 327,
+                  "neutral": 3030
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 1513,
+                  "positive": 164,
+                  "negative": 196
+                },
+                "features": 26012
+              },
+              "query_without_usable_neighbor": 104,
+              "held_with_same_class_neighbor": {
+                "negative": 166,
+                "neutral": 1409,
+                "positive": 141
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.5889697294992561,
+                "accuracy": 0.8304,
+                "confusion_matrix": [
+                  [
+                    57,
+                    131,
+                    9
+                  ],
+                  [
+                    36,
+                    1431,
+                    48
+                  ],
+                  [
+                    6,
+                    88,
+                    69
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 3749,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 1875,
+                "fit_ids_sha256": "16911fd43307a53a349c6f69aadf449aaf0c180f981b32dd5d98cce9d7ad4268",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "e7d4043a33605f5a4f30391b27d8d97a59b04f4af6c65f2f30be8b5e4aaf8676",
+                "real_support": {
+                  "negative": 393,
+                  "positive": 328,
+                  "neutral": 3028
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "negative": 197,
+                  "neutral": 1515,
+                  "positive": 163
+                },
+                "features": 26012
+              },
+              "query_without_usable_neighbor": 36,
+              "held_with_same_class_neighbor": {
+                "negative": 152,
+                "neutral": 1480,
+                "positive": 136
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.5604298714313222,
+                "accuracy": 0.8246268656716418,
+                "confusion_matrix": [
+                  [
+                    47,
+                    145,
+                    5
+                  ],
+                  [
+                    28,
+                    1439,
+                    48
+                  ],
+                  [
+                    2,
+                    101,
+                    61
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 3748,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 1876,
+                "fit_ids_sha256": "91e4fd5c9f33b8f531defe7ce0951dab261b3e01b2d62affc53fa028a01afd10",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "375ae97c83ba5eaf84a9bf466d59c8e439f07a9ce5e9925898112ab24d27e0d3",
+                "real_support": {
+                  "negative": 393,
+                  "neutral": 3028,
+                  "positive": 327
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "negative": 197,
+                  "positive": 164,
+                  "neutral": 1515
+                },
+                "features": 26012
+              },
+              "query_without_usable_neighbor": 30,
+              "held_with_same_class_neighbor": {
+                "negative": 152,
+                "neutral": 1477,
+                "positive": 135
+              }
+            }
+          ],
+          "cv_macro_f1": 0.5949448355847989,
+          "cv_sd": 0.030910787929189564,
+          "cv_accuracy": 0.833042413134541
+        }
+      },
+      "cv": {
+        "cv_macro_f1": 0.6116562501586561,
+        "cv_sd": 0.02307765230356568,
+        "folds": [
+          {
+            "metrics": {
+              "macro_f1": 0.6442122781566614,
+              "accuracy": 0.799786438868126,
+              "confusion_matrix": [
+                [
+                  107,
+                  83,
+                  6
+                ],
+                [
+                  126,
+                  1283,
+                  104
+                ],
+                [
+                  7,
+                  49,
+                  108
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "41a3bb3cef68e52fea0c4241ce1b2e64775ada8097e1e8fb174d3fc0c4660130",
+                "9434bff01d3146bee067ea19bc41e7fad14db5afc76de775e25884049c0fc9ce",
+                "442ad717a640a082de506269a1af40fc6e23710139d682cd8f32db1f139b58f5"
+              ],
+              "inner_held_count": 3751,
+              "class_weight": {
+                "negative": 2.11833300054741,
+                "positive": 2.391171561264409,
+                "neutral": 0.5625084717611505
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 3751,
+                "synthetic_fit": 544,
+                "synthetic_held": 0,
+                "held_count": 1873,
+                "fit_ids_sha256": "b6437b64b89a43d6929c804f139e41090a28db98921625412a396760657a8732",
+                "synthetic_ids_sha256": "1ba2b25dd665ffbbead225e3ea1e504381887018923d1bf4152d75947ab5a213",
+                "held_ids_sha256": "c2d06bc55ce8136cad29165d170b914c7e860d57956e956975d5bc1f04ab1c42",
+                "real_support": {
+                  "negative": 394,
+                  "positive": 327,
+                  "neutral": 3030
+                },
+                "synthetic_support": {
+                  "negative": 232,
+                  "neutral": 81,
+                  "positive": 231
+                },
+                "held_support": {
+                  "neutral": 1513,
+                  "positive": 164,
+                  "negative": 196
+                }
+              },
+              "knn": {
+                "real_fit": 3751,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 1873,
+                "fit_ids_sha256": "b6437b64b89a43d6929c804f139e41090a28db98921625412a396760657a8732",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "c2d06bc55ce8136cad29165d170b914c7e860d57956e956975d5bc1f04ab1c42",
+                "real_support": {
+                  "negative": 394,
+                  "positive": 327,
+                  "neutral": 3030
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "neutral": 1513,
+                  "positive": 164,
+                  "negative": 196
+                }
+              }
+            }
+          },
+          {
+            "metrics": {
+              "macro_f1": 0.5933918236870714,
+              "accuracy": 0.792,
+              "confusion_matrix": [
+                [
+                  90,
+                  97,
+                  10
+                ],
+                [
+                  130,
+                  1318,
+                  67
+                ],
+                [
+                  16,
+                  70,
+                  77
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "d3958e9c318f75bd6b6a2b8525f5d1a53bd2f9643a0ff01c2933e98e44d6bce7",
+                "6d349e87cbd3a3ba68d2f4a498353e23554096eeb00ca02c62432c102932c3fe",
+                "af29114c868c4aa03e91469d0bcb48f9e2749fa25e4973cf23eb9d2681e5e23e"
+              ],
+              "inner_held_count": 3749,
+              "class_weight": {
+                "neutral": 0.5625548906885537,
+                "negative": 2.12109960438523,
+                "positive": 2.3856032748729157
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 3749,
+                "synthetic_fit": 544,
+                "synthetic_held": 0,
+                "held_count": 1875,
+                "fit_ids_sha256": "16911fd43307a53a349c6f69aadf449aaf0c180f981b32dd5d98cce9d7ad4268",
+                "synthetic_ids_sha256": "1ba2b25dd665ffbbead225e3ea1e504381887018923d1bf4152d75947ab5a213",
+                "held_ids_sha256": "e7d4043a33605f5a4f30391b27d8d97a59b04f4af6c65f2f30be8b5e4aaf8676",
+                "real_support": {
+                  "negative": 393,
+                  "positive": 328,
+                  "neutral": 3028
+                },
+                "synthetic_support": {
+                  "negative": 232,
+                  "neutral": 81,
+                  "positive": 231
+                },
+                "held_support": {
+                  "negative": 197,
+                  "neutral": 1515,
+                  "positive": 163
+                }
+              },
+              "knn": {
+                "real_fit": 3749,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 1875,
+                "fit_ids_sha256": "16911fd43307a53a349c6f69aadf449aaf0c180f981b32dd5d98cce9d7ad4268",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "e7d4043a33605f5a4f30391b27d8d97a59b04f4af6c65f2f30be8b5e4aaf8676",
+                "real_support": {
+                  "negative": 393,
+                  "positive": 328,
+                  "neutral": 3028
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "negative": 197,
+                  "neutral": 1515,
+                  "positive": 163
+                }
+              }
+            }
+          },
+          {
+            "metrics": {
+              "macro_f1": 0.5973646486322356,
+              "accuracy": 0.802771855010661,
+              "confusion_matrix": [
+                [
+                  78,
+                  111,
+                  8
+                ],
+                [
+                  93,
+                  1348,
+                  74
+                ],
+                [
+                  5,
+                  79,
+                  80
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "0797c3fbafe17797e5ebf43ef22579ffe5ee39d1e7702598d43a4979a11f6221",
+                "68a5e1c42b39ef149b85aa91fbec201aa54330a14d118e594ff4c5a1fe2604ac",
+                "ece1f139074c2d26c7543f786547c90780931ee7ea670e01d1381f43e0578e0d"
+              ],
+              "inner_held_count": 3748,
+              "class_weight": {
+                "neutral": 0.5624573506112761,
+                "negative": 2.120731831883827,
+                "positive": 2.389928309492812
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 3748,
+                "synthetic_fit": 544,
+                "synthetic_held": 0,
+                "held_count": 1876,
+                "fit_ids_sha256": "91e4fd5c9f33b8f531defe7ce0951dab261b3e01b2d62affc53fa028a01afd10",
+                "synthetic_ids_sha256": "1ba2b25dd665ffbbead225e3ea1e504381887018923d1bf4152d75947ab5a213",
+                "held_ids_sha256": "375ae97c83ba5eaf84a9bf466d59c8e439f07a9ce5e9925898112ab24d27e0d3",
+                "real_support": {
+                  "negative": 393,
+                  "neutral": 3028,
+                  "positive": 327
+                },
+                "synthetic_support": {
+                  "negative": 232,
+                  "neutral": 81,
+                  "positive": 231
+                },
+                "held_support": {
+                  "negative": 197,
+                  "positive": 164,
+                  "neutral": 1515
+                }
+              },
+              "knn": {
+                "real_fit": 3748,
+                "synthetic_fit": 0,
+                "synthetic_held": 0,
+                "held_count": 1876,
+                "fit_ids_sha256": "91e4fd5c9f33b8f531defe7ce0951dab261b3e01b2d62affc53fa028a01afd10",
+                "synthetic_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "held_ids_sha256": "375ae97c83ba5eaf84a9bf466d59c8e439f07a9ce5e9925898112ab24d27e0d3",
+                "real_support": {
+                  "negative": 393,
+                  "neutral": 3028,
+                  "positive": 327
+                },
+                "synthetic_support": {},
+                "held_support": {
+                  "negative": 197,
+                  "positive": 164,
+                  "neutral": 1515
+                }
+              }
+            }
+          }
+        ]
+      },
+      "gain": -0.01701743255907373,
+      "confirmation": null,
+      "accepted": false
+    },
+    "post_topic": {
+      "configs": {
+        "naive_bayes": {
+          "candidate_id": "1e4af4a3cebd72ec329b",
+          "task_id": "post_topic",
+          "model_id": "naive_bayes",
+          "stage": "synthetic",
+          "dose": "rare100",
+          "feature": {
+            "word": [
+              1,
+              2
+            ],
+            "char": null,
+            "char_weight": 0.6,
+            "cue": 0.6,
+            "seed_norm": false,
+            "min_df": 1,
+            "select": 0,
+            "svd": 0
+          },
+          "config": {
+            "variant": "complement",
+            "alpha": 0.15,
+            "prior": true,
+            "balance": 1.0,
+            "group_power": 0.5,
+            "synthetic_weight": 1.0,
+            "hierarchy": false
+          },
+          "folds": [
+            {
+              "metrics": {
+                "macro_f1": 0.687388903652388,
+                "accuracy": 0.8140096618357487,
+                "confusion_matrix": [
+                  [
+                    98,
+                    10,
+                    2,
+                    9,
+                    0,
+                    7
+                  ],
+                  [
+                    4,
+                    61,
+                    1,
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    4,
+                    2,
+                    39,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    5,
+                    1,
+                    3,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    5,
+                    3,
+                    10,
+                    1
+                  ],
+                  [
+                    5,
+                    4,
+                    0,
+                    2,
+                    2,
+                    126
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 827,
+                "synthetic_fit": 132,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "24103ed4e2476132d24d86b6751852d0713ad6d0d9669232e540ad57bb24107c",
+                "synthetic_ids_sha256": "420ba5bdb97663f4bb4588e8514a22a7d3ace6daedae36ac74d5e1a36082bfd8",
+                "held_ids_sha256": "97093fd621c5cbd64cf5cc61fa95afbfb5ae28c905432d9656e71ff9011f0c41",
+                "real_support": {
+                  "study": 278,
+                  "academic_affairs": 251,
+                  "buying_selling": 140,
+                  "events": 28,
+                  "daily_life": 92,
+                  "other": 38
+                },
+                "synthetic_support": {
+                  "events": 70,
+                  "daily_life": 52,
+                  "other": 10
+                },
+                "held_support": {
+                  "buying_selling": 70,
+                  "study": 139,
+                  "daily_life": 46,
+                  "academic_affairs": 126,
+                  "other": 20,
+                  "events": 13
+                },
+                "features": 20879
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.6612545311607886,
+                "accuracy": 0.7820823244552058,
+                "confusion_matrix": [
+                  [
+                    102,
+                    3,
+                    4,
+                    3,
+                    0,
+                    13
+                  ],
+                  [
+                    3,
+                    53,
+                    4,
+                    0,
+                    3,
+                    7
+                  ],
+                  [
+                    6,
+                    3,
+                    30,
+                    3,
+                    3,
+                    1
+                  ],
+                  [
+                    7,
+                    2,
+                    0,
+                    4,
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    3,
+                    2,
+                    10,
+                    1
+                  ],
+                  [
+                    5,
+                    6,
+                    1,
+                    3,
+                    0,
+                    124
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 828,
+                "synthetic_fit": 132,
+                "synthetic_held": 0,
+                "held_count": 413,
+                "fit_ids_sha256": "06eece8586b56fc6f6818a1e40f66dfd0fe519987051c4bacfbaaa369d697dc1",
+                "synthetic_ids_sha256": "420ba5bdb97663f4bb4588e8514a22a7d3ace6daedae36ac74d5e1a36082bfd8",
+                "held_ids_sha256": "9c7985066241b30a51db6c261cb72efda46c069736e1394eb264e36fa96758f4",
+                "real_support": {
+                  "buying_selling": 140,
+                  "academic_affairs": 252,
+                  "study": 278,
+                  "daily_life": 92,
+                  "events": 27,
+                  "other": 39
+                },
+                "synthetic_support": {
+                  "events": 70,
+                  "daily_life": 52,
+                  "other": 10
+                },
+                "held_support": {
+                  "study": 139,
+                  "buying_selling": 70,
+                  "events": 14,
+                  "academic_affairs": 125,
+                  "daily_life": 46,
+                  "other": 19
+                },
+                "features": 18831
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.6868609063864377,
+                "accuracy": 0.7898550724637681,
+                "confusion_matrix": [
+                  [
+                    105,
+                    5,
+                    1,
+                    3,
+                    1,
+                    11
+                  ],
+                  [
+                    5,
+                    52,
+                    4,
+                    0,
+                    1,
+                    8
+                  ],
+                  [
+                    6,
+                    1,
+                    31,
+                    1,
+                    5,
+                    2
+                  ],
+                  [
+                    2,
+                    1,
+                    1,
+                    8,
+                    1,
+                    1
+                  ],
+                  [
+                    4,
+                    5,
+                    1,
+                    1,
+                    7,
+                    1
+                  ],
+                  [
+                    5,
+                    6,
+                    1,
+                    2,
+                    1,
+                    124
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 827,
+                "synthetic_fit": 132,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "9e059aa31d099f67ddd4434608e6fd734d7130bf589c210b59a574d531523bde",
+                "synthetic_ids_sha256": "420ba5bdb97663f4bb4588e8514a22a7d3ace6daedae36ac74d5e1a36082bfd8",
+                "held_ids_sha256": "0840979949de329af647e51a053fbeb27b05d0603d96fbc8e15d082cef5e7d25",
+                "real_support": {
+                  "buying_selling": 140,
+                  "study": 278,
+                  "daily_life": 92,
+                  "events": 27,
+                  "academic_affairs": 251,
+                  "other": 39
+                },
+                "synthetic_support": {
+                  "events": 70,
+                  "daily_life": 52,
+                  "other": 10
+                },
+                "held_support": {
+                  "academic_affairs": 126,
+                  "buying_selling": 70,
+                  "events": 14,
+                  "study": 139,
+                  "daily_life": 46,
+                  "other": 19
+                },
+                "features": 20356
+              }
+            }
+          ],
+          "cv_macro_f1": 0.6785014470665381,
+          "cv_sd": 0.012197316001842637,
+          "cv_accuracy": 0.7953156862515742
+        },
+        "knn": {
+          "candidate_id": "5dc6945e3b15cc52dbcd",
+          "task_id": "post_topic",
+          "model_id": "knn",
+          "stage": "synthetic",
+          "dose": "all50",
+          "feature": {
+            "word": [
+              1,
+              2
+            ],
+            "char": [
+              3,
+              5
+            ],
+            "char_weight": 1.15,
+            "cue": 0.45,
+            "seed_norm": false,
+            "min_df": 2,
+            "select": 0,
+            "svd": 0
+          },
+          "config": {
+            "k": 25,
+            "vote": "soft",
+            "balance": 0.45,
+            "group_power": 0.0,
+            "diverse": true,
+            "metric": "cosine",
+            "synthetic_weight": 0.45
+          },
+          "folds": [
+            {
+              "metrics": {
+                "macro_f1": 0.6770969795765701,
+                "accuracy": 0.8115942028985508,
+                "confusion_matrix": [
+                  [
+                    107,
+                    6,
+                    0,
+                    7,
+                    0,
+                    6
+                  ],
+                  [
+                    1,
+                    58,
+                    3,
+                    1,
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    3,
+                    33,
+                    0,
+                    1,
+                    4
+                  ],
+                  [
+                    3,
+                    1,
+                    4,
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    5,
+                    2,
+                    7,
+                    3
+                  ],
+                  [
+                    8,
+                    1,
+                    0,
+                    1,
+                    3,
+                    126
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 827,
+                "synthetic_fit": 136,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "24103ed4e2476132d24d86b6751852d0713ad6d0d9669232e540ad57bb24107c",
+                "synthetic_ids_sha256": "09bbcc4ac9a0a4459b040f602305c2de09d09fdc2538e4febca0d8e0e31a9eb6",
+                "held_ids_sha256": "97093fd621c5cbd64cf5cc61fa95afbfb5ae28c905432d9656e71ff9011f0c41",
+                "real_support": {
+                  "study": 278,
+                  "academic_affairs": 251,
+                  "buying_selling": 140,
+                  "events": 28,
+                  "daily_life": 92,
+                  "other": 38
+                },
+                "synthetic_support": {
+                  "events": 28,
+                  "study": 40,
+                  "buying_selling": 10,
+                  "daily_life": 25,
+                  "academic_affairs": 29,
+                  "other": 4
+                },
+                "held_support": {
+                  "buying_selling": 70,
+                  "study": 139,
+                  "daily_life": 46,
+                  "academic_affairs": 126,
+                  "other": 20,
+                  "events": 13
+                },
+                "features": 37109
+              },
+              "query_without_usable_neighbor": 0,
+              "held_with_same_class_neighbor": {
+                "academic_affairs": 126,
+                "buying_selling": 70,
+                "daily_life": 46,
+                "events": 10,
+                "other": 18,
+                "study": 139
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.6823668366465139,
+                "accuracy": 0.7723970944309927,
+                "confusion_matrix": [
+                  [
+                    114,
+                    2,
+                    0,
+                    2,
+                    1,
+                    6
+                  ],
+                  [
+                    7,
+                    48,
+                    3,
+                    0,
+                    2,
+                    10
+                  ],
+                  [
+                    7,
+                    5,
+                    27,
+                    2,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    1,
+                    0,
+                    6,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    4,
+                    1,
+                    11,
+                    3
+                  ],
+                  [
+                    16,
+                    4,
+                    4,
+                    0,
+                    2,
+                    113
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 828,
+                "synthetic_fit": 136,
+                "synthetic_held": 0,
+                "held_count": 413,
+                "fit_ids_sha256": "06eece8586b56fc6f6818a1e40f66dfd0fe519987051c4bacfbaaa369d697dc1",
+                "synthetic_ids_sha256": "09bbcc4ac9a0a4459b040f602305c2de09d09fdc2538e4febca0d8e0e31a9eb6",
+                "held_ids_sha256": "9c7985066241b30a51db6c261cb72efda46c069736e1394eb264e36fa96758f4",
+                "real_support": {
+                  "buying_selling": 140,
+                  "academic_affairs": 252,
+                  "study": 278,
+                  "daily_life": 92,
+                  "events": 27,
+                  "other": 39
+                },
+                "synthetic_support": {
+                  "events": 28,
+                  "study": 40,
+                  "buying_selling": 10,
+                  "daily_life": 25,
+                  "academic_affairs": 29,
+                  "other": 4
+                },
+                "held_support": {
+                  "study": 139,
+                  "buying_selling": 70,
+                  "events": 14,
+                  "academic_affairs": 125,
+                  "daily_life": 46,
+                  "other": 19
+                },
+                "features": 34990
+              },
+              "query_without_usable_neighbor": 0,
+              "held_with_same_class_neighbor": {
+                "academic_affairs": 125,
+                "buying_selling": 69,
+                "daily_life": 46,
+                "events": 13,
+                "other": 19,
+                "study": 138
+              }
+            },
+            {
+              "metrics": {
+                "macro_f1": 0.6534403381181759,
+                "accuracy": 0.7560386473429952,
+                "confusion_matrix": [
+                  [
+                    100,
+                    6,
+                    0,
+                    6,
+                    2,
+                    12
+                  ],
+                  [
+                    4,
+                    50,
+                    3,
+                    3,
+                    2,
+                    8
+                  ],
+                  [
+                    12,
+                    3,
+                    24,
+                    1,
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    1,
+                    1,
+                    10,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    4,
+                    1,
+                    1,
+                    6,
+                    2
+                  ],
+                  [
+                    9,
+                    4,
+                    1,
+                    0,
+                    2,
+                    123
+                  ]
+                ]
+              },
+              "audit": {
+                "real_fit": 827,
+                "synthetic_fit": 136,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "9e059aa31d099f67ddd4434608e6fd734d7130bf589c210b59a574d531523bde",
+                "synthetic_ids_sha256": "09bbcc4ac9a0a4459b040f602305c2de09d09fdc2538e4febca0d8e0e31a9eb6",
+                "held_ids_sha256": "0840979949de329af647e51a053fbeb27b05d0603d96fbc8e15d082cef5e7d25",
+                "real_support": {
+                  "buying_selling": 140,
+                  "study": 278,
+                  "daily_life": 92,
+                  "events": 27,
+                  "academic_affairs": 251,
+                  "other": 39
+                },
+                "synthetic_support": {
+                  "events": 28,
+                  "study": 40,
+                  "buying_selling": 10,
+                  "daily_life": 25,
+                  "academic_affairs": 29,
+                  "other": 4
+                },
+                "held_support": {
+                  "academic_affairs": 126,
+                  "buying_selling": 70,
+                  "events": 14,
+                  "study": 139,
+                  "daily_life": 46,
+                  "other": 19
+                },
+                "features": 37284
+              },
+              "query_without_usable_neighbor": 0,
+              "held_with_same_class_neighbor": {
+                "academic_affairs": 126,
+                "buying_selling": 70,
+                "daily_life": 45,
+                "events": 14,
+                "other": 17,
+                "study": 139
+              }
+            }
+          ],
+          "cv_macro_f1": 0.6709680514470867,
+          "cv_sd": 0.012579305738388077,
+          "cv_accuracy": 0.7800099815575129
+        }
+      },
+      "cv": {
+        "cv_macro_f1": 0.6623932618186578,
+        "cv_sd": 0.002974221756900624,
+        "folds": [
+          {
+            "metrics": {
+              "macro_f1": 0.6594838526419875,
+              "accuracy": 0.7801932367149759,
+              "confusion_matrix": [
+                [
+                  95,
+                  7,
+                  5,
+                  9,
+                  2,
+                  8
+                ],
+                [
+                  2,
+                  53,
+                  3,
+                  4,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  41,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  2,
+                  3,
+                  4,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  6,
+                  2,
+                  11,
+                  0
+                ],
+                [
+                  8,
+                  3,
+                  2,
+                  1,
+                  6,
+                  119
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "3b03e8cebb0dde975fd97feb5b7fe3100a0a490351ecd8dedbc0f34d2af33ca4",
+                "e021ce1d712fbec20a8ef738ce2c5e26b12c56561410db676a8ddcda527adf95",
+                "1a12ab741a48ef0421841a3c8a8eb36b71c3df915022f6ebd37e504a5b9de8f9"
+              ],
+              "inner_held_count": 827,
+              "class_weight": {
+                "study": 0.6337984184133756,
+                "academic_affairs": 0.6773175823217517,
+                "daily_life": 1.3005234297312749,
+                "buying_selling": 0.9899130401647932,
+                "events": 2.817912788974726,
+                "other": 2.3105795787260854
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 827,
+                "synthetic_fit": 132,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "24103ed4e2476132d24d86b6751852d0713ad6d0d9669232e540ad57bb24107c",
+                "synthetic_ids_sha256": "420ba5bdb97663f4bb4588e8514a22a7d3ace6daedae36ac74d5e1a36082bfd8",
+                "held_ids_sha256": "97093fd621c5cbd64cf5cc61fa95afbfb5ae28c905432d9656e71ff9011f0c41",
+                "real_support": {
+                  "study": 278,
+                  "academic_affairs": 251,
+                  "buying_selling": 140,
+                  "events": 28,
+                  "daily_life": 92,
+                  "other": 38
+                },
+                "synthetic_support": {
+                  "events": 70,
+                  "daily_life": 52,
+                  "other": 10
+                },
+                "held_support": {
+                  "buying_selling": 70,
+                  "study": 139,
+                  "daily_life": 46,
+                  "academic_affairs": 126,
+                  "other": 20,
+                  "events": 13
+                }
+              },
+              "knn": {
+                "real_fit": 827,
+                "synthetic_fit": 136,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "24103ed4e2476132d24d86b6751852d0713ad6d0d9669232e540ad57bb24107c",
+                "synthetic_ids_sha256": "09bbcc4ac9a0a4459b040f602305c2de09d09fdc2538e4febca0d8e0e31a9eb6",
+                "held_ids_sha256": "97093fd621c5cbd64cf5cc61fa95afbfb5ae28c905432d9656e71ff9011f0c41",
+                "real_support": {
+                  "study": 278,
+                  "academic_affairs": 251,
+                  "buying_selling": 140,
+                  "events": 28,
+                  "daily_life": 92,
+                  "other": 38
+                },
+                "synthetic_support": {
+                  "events": 28,
+                  "study": 40,
+                  "buying_selling": 10,
+                  "daily_life": 25,
+                  "academic_affairs": 29,
+                  "other": 4
+                },
+                "held_support": {
+                  "buying_selling": 70,
+                  "study": 139,
+                  "daily_life": 46,
+                  "academic_affairs": 126,
+                  "other": 20,
+                  "events": 13
+                }
+              }
+            }
+          },
+          {
+            "metrics": {
+              "macro_f1": 0.6612172827941536,
+              "accuracy": 0.7627118644067796,
+              "confusion_matrix": [
+                [
+                  103,
+                  1,
+                  9,
+                  3,
+                  0,
+                  9
+                ],
+                [
+                  3,
+                  45,
+                  12,
+                  0,
+                  4,
+                  6
+                ],
+                [
+                  3,
+                  2,
+                  35,
+                  3,
+                  3,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  2,
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  2,
+                  11,
+                  2
+                ],
+                [
+                  11,
+                  4,
+                  2,
+                  2,
+                  5,
+                  115
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "a2cc688928b6371f1283fc58cd84bcf28178d26cbeaa06942a7b9430eec5fa24",
+                "68474bc02d0c7fd548e6988fb2f6a9845f3ae3c701708c3916f0cc3bf81137b8",
+                "a784ab7ac3e6e1bbe64c0e50a2c42a4e7b6c026784477f6d2eb58701d8d8091b"
+              ],
+              "inner_held_count": 828,
+              "class_weight": {
+                "buying_selling": 0.9906909209292584,
+                "academic_affairs": 0.6761001848155185,
+                "daily_life": 1.3015453903668834,
+                "other": 2.2736803663759484,
+                "study": 0.6342964617547888,
+                "events": 2.8875862122237033
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 828,
+                "synthetic_fit": 132,
+                "synthetic_held": 0,
+                "held_count": 413,
+                "fit_ids_sha256": "06eece8586b56fc6f6818a1e40f66dfd0fe519987051c4bacfbaaa369d697dc1",
+                "synthetic_ids_sha256": "420ba5bdb97663f4bb4588e8514a22a7d3ace6daedae36ac74d5e1a36082bfd8",
+                "held_ids_sha256": "9c7985066241b30a51db6c261cb72efda46c069736e1394eb264e36fa96758f4",
+                "real_support": {
+                  "buying_selling": 140,
+                  "academic_affairs": 252,
+                  "study": 278,
+                  "daily_life": 92,
+                  "events": 27,
+                  "other": 39
+                },
+                "synthetic_support": {
+                  "events": 70,
+                  "daily_life": 52,
+                  "other": 10
+                },
+                "held_support": {
+                  "study": 139,
+                  "buying_selling": 70,
+                  "events": 14,
+                  "academic_affairs": 125,
+                  "daily_life": 46,
+                  "other": 19
+                }
+              },
+              "knn": {
+                "real_fit": 828,
+                "synthetic_fit": 136,
+                "synthetic_held": 0,
+                "held_count": 413,
+                "fit_ids_sha256": "06eece8586b56fc6f6818a1e40f66dfd0fe519987051c4bacfbaaa369d697dc1",
+                "synthetic_ids_sha256": "09bbcc4ac9a0a4459b040f602305c2de09d09fdc2538e4febca0d8e0e31a9eb6",
+                "held_ids_sha256": "9c7985066241b30a51db6c261cb72efda46c069736e1394eb264e36fa96758f4",
+                "real_support": {
+                  "buying_selling": 140,
+                  "academic_affairs": 252,
+                  "study": 278,
+                  "daily_life": 92,
+                  "events": 27,
+                  "other": 39
+                },
+                "synthetic_support": {
+                  "events": 28,
+                  "study": 40,
+                  "buying_selling": 10,
+                  "daily_life": 25,
+                  "academic_affairs": 29,
+                  "other": 4
+                },
+                "held_support": {
+                  "study": 139,
+                  "buying_selling": 70,
+                  "events": 14,
+                  "academic_affairs": 125,
+                  "daily_life": 46,
+                  "other": 19
+                }
+              }
+            }
+          },
+          {
+            "metrics": {
+              "macro_f1": 0.6664786500198323,
+              "accuracy": 0.7801932367149759,
+              "confusion_matrix": [
+                [
+                  104,
+                  2,
+                  2,
+                  8,
+                  2,
+                  8
+                ],
+                [
+                  5,
+                  49,
+                  4,
+                  3,
+                  2,
+                  7
+                ],
+                [
+                  5,
+                  2,
+                  31,
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  10,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  5,
+                  4,
+                  1,
+                  7,
+                  0
+                ],
+                [
+                  5,
+                  4,
+                  2,
+                  4,
+                  2,
+                  122
+                ]
+              ]
+            },
+            "calibration": {
+              "inner_seed": 3301,
+              "inner_held_sha256": [
+                "843de5b03a505fd085f9005b11ca595042895454563de6a0665023c89f40b090",
+                "3502c13494a7195da9da6866de3666ca1e4e545fe68f718c2173638f63062b48",
+                "81f1355c9025ffd37c870b22cc9faee1d37760d346524f85245e18eac978e449"
+              ],
+              "inner_held_count": 827,
+              "class_weight": {
+                "buying_selling": 0.9899130401647932,
+                "study": 0.6337984184133756,
+                "other": 2.2718950949212684,
+                "daily_life": 1.3005234297312749,
+                "academic_affairs": 0.6773175823217517,
+                "events": 2.8853189079386126
+              }
+            },
+            "audit": {
+              "naive_bayes": {
+                "real_fit": 827,
+                "synthetic_fit": 132,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "9e059aa31d099f67ddd4434608e6fd734d7130bf589c210b59a574d531523bde",
+                "synthetic_ids_sha256": "420ba5bdb97663f4bb4588e8514a22a7d3ace6daedae36ac74d5e1a36082bfd8",
+                "held_ids_sha256": "0840979949de329af647e51a053fbeb27b05d0603d96fbc8e15d082cef5e7d25",
+                "real_support": {
+                  "buying_selling": 140,
+                  "study": 278,
+                  "daily_life": 92,
+                  "events": 27,
+                  "academic_affairs": 251,
+                  "other": 39
+                },
+                "synthetic_support": {
+                  "events": 70,
+                  "daily_life": 52,
+                  "other": 10
+                },
+                "held_support": {
+                  "academic_affairs": 126,
+                  "buying_selling": 70,
+                  "events": 14,
+                  "study": 139,
+                  "daily_life": 46,
+                  "other": 19
+                }
+              },
+              "knn": {
+                "real_fit": 827,
+                "synthetic_fit": 136,
+                "synthetic_held": 0,
+                "held_count": 414,
+                "fit_ids_sha256": "9e059aa31d099f67ddd4434608e6fd734d7130bf589c210b59a574d531523bde",
+                "synthetic_ids_sha256": "09bbcc4ac9a0a4459b040f602305c2de09d09fdc2538e4febca0d8e0e31a9eb6",
+                "held_ids_sha256": "0840979949de329af647e51a053fbeb27b05d0603d96fbc8e15d082cef5e7d25",
+                "real_support": {
+                  "buying_selling": 140,
+                  "study": 278,
+                  "daily_life": 92,
+                  "events": 27,
+                  "academic_affairs": 251,
+                  "other": 39
+                },
+                "synthetic_support": {
+                  "events": 28,
+                  "study": 40,
+                  "buying_selling": 10,
+                  "daily_life": 25,
+                  "academic_affairs": 29,
+                  "other": 4
+                },
+                "held_support": {
+                  "academic_affairs": 126,
+                  "buying_selling": 70,
+                  "events": 14,
+                  "study": 139,
+                  "daily_life": 46,
+                  "other": 19
+                }
+              }
+            }
+          }
+        ]
+      },
+      "gain": -0.01610818524788038,
+      "confirmation": null,
+      "accepted": false
+    }
+  },
+  "test_evaluated": false,
+  "selection_sha256": "287c703e30220c13f2e684ccd0d1fe2b5325f4e0353b1ee9f0de596b679e482c",
+  "validation": {}
+}
