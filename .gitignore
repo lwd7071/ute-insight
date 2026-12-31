@@ -11,3 +11,6 @@ data/processed/*
 !data/processed/comments_processed.csv
 artifacts/
 *.joblib
+
+# Local review worksheets contain anonymized source excerpts; regenerate locally.
+reports/retrieval/judgments_*.csv

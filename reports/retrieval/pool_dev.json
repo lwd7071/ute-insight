@@ -1,0 +1,2538 @@
+{
+  "dataset_version": "csv-77e7dc2e929b",
+  "split": "dev",
+  "query_sha256": "46cab78fb442bc1144d1996fefadb4e82eee889dc145dc002ffae405675fcf4f",
+  "ranking_config_sha256": "bc0770c1a2857d1fe6806638a32ad3143edf51a804fc28890ae639b4ed7f7fc1",
+  "candidate_config": {
+    "post_only": {
+      "mode": "post_only",
+      "post_weight": 0.5,
+      "comment_weight": 0.5,
+      "prefer_answers": false,
+      "hide_spam": false
+    },
+    "combined_plain": {
+      "mode": "post_and_comment",
+      "post_weight": 0.5,
+      "comment_weight": 0.5,
+      "prefer_answers": false,
+      "hide_spam": false
+    },
+    "combined_filtered_25": {
+      "mode": "post_and_comment",
+      "post_weight": 0.25,
+      "comment_weight": 0.75,
+      "prefer_answers": true,
+      "hide_spam": true
+    },
+    "combined_filtered_50": {
+      "mode": "post_and_comment",
+      "post_weight": 0.5,
+      "comment_weight": 0.5,
+      "prefer_answers": true,
+      "hide_spam": true
+    },
+    "combined_filtered_75": {
+      "mode": "post_and_comment",
+      "post_weight": 0.75,
+      "comment_weight": 0.25,
+      "prefer_answers": true,
+      "hide_spam": true
+    }
+  },
+  "pool_k": 10,
+  "rankings": {
+    "D01": {
+      "post_only": [
+        "P0539",
+        "P0042",
+        "P0565",
+        "P0027",
+        "P0848",
+        "P0362",
+        "P0637",
+        "P0079",
+        "P0612",
+        "P0516"
+      ],
+      "combined_plain": [
+        "P0565",
+        "P0530",
+        "P0812",
+        "P0539",
+        "P0884",
+        "P0627",
+        "P0625",
+        "P0848",
+        "P0526",
+        "P0042"
+      ],
+      "combined_filtered_25": [
+        "P0625",
+        "P0812",
+        "P0884",
+        "P0530",
+        "P0627",
+        "P0687",
+        "P0565",
+        "P0254",
+        "P0682",
+        "P0935"
+      ],
+      "combined_filtered_50": [
+        "P0565",
+        "P0812",
+        "P0884",
+        "P0530",
+        "P0625",
+        "P0539",
+        "P0627",
+        "P0848",
+        "P0526",
+        "P0687"
+      ],
+      "combined_filtered_75": [
+        "P0539",
+        "P0565",
+        "P0042",
+        "P0848",
+        "P0027",
+        "P0362",
+        "P0612",
+        "P0530",
+        "P0637",
+        "P0079"
+      ]
+    },
+    "D02": {
+      "post_only": [
+        "P0278",
+        "P0367",
+        "P0823",
+        "P0468",
+        "P0249",
+        "P0401",
+        "P0158",
+        "P0409",
+        "P0675",
+        "P0085"
+      ],
+      "combined_plain": [
+        "P0661",
+        "P0553",
+        "P0892",
+        "P0359",
+        "P0382",
+        "P0887",
+        "P0409",
+        "P0278",
+        "P0732",
+        "P0848"
+      ],
+      "combined_filtered_25": [
+        "P0661",
+        "P0892",
+        "P0382",
+        "P0887",
+        "P0359",
+        "P0553",
+        "P0581",
+        "P0760",
+        "P0580",
+        "P0304"
+      ],
+      "combined_filtered_50": [
+        "P0892",
+        "P0661",
+        "P0553",
+        "P0887",
+        "P0359",
+        "P0382",
+        "P0409",
+        "P0278",
+        "P0732",
+        "P0848"
+      ],
+      "combined_filtered_75": [
+        "P0278",
+        "P0367",
+        "P0553",
+        "P0823",
+        "P0409",
+        "P0468",
+        "P0249",
+        "P0401",
+        "P0675",
+        "P0158"
+      ]
+    },
+    "D03": {
+      "post_only": [
+        "P0539",
+        "P0627",
+        "P0282",
+        "P0884",
+        "P0812",
+        "P0516",
+        "P0869",
+        "P0526",
+        "P0686",
+        "P0797"
+      ],
+      "combined_plain": [
+        "P0625",
+        "P0627",
+        "P0812",
+        "P0884",
+        "P0542",
+        "P0539",
+        "P0800",
+        "P0530",
+        "P0526",
+        "P0006"
+      ],
+      "combined_filtered_25": [
+        "P0625",
+        "P0800",
+        "P0812",
+        "P0884",
+        "P0542",
+        "P0627",
+        "P0902",
+        "P0769",
+        "P0561",
+        "P0530"
+      ],
+      "combined_filtered_50": [
+        "P0625",
+        "P0627",
+        "P0812",
+        "P0884",
+        "P0542",
+        "P0539",
+        "P0800",
+        "P0530",
+        "P0526",
+        "P0006"
+      ],
+      "combined_filtered_75": [
+        "P0539",
+        "P0627",
+        "P0884",
+        "P0812",
+        "P0542",
+        "P0526",
+        "P0282",
+        "P0516",
+        "P0625",
+        "P0006"
+      ]
+    },
+    "D04": {
+      "post_only": [
+        "P0313",
+        "P0947",
+        "P0286",
+        "P0164",
+        "P0244",
+        "P0928",
+        "P0260",
+        "P0746",
+        "P0054",
+        "P0124"
+      ],
+      "combined_plain": [
+        "P0313",
+        "P0950",
+        "P0947",
+        "P0459",
+        "P0286",
+        "P0337",
+        "P0307",
+        "P0934",
+        "P0746",
+        "P0164"
+      ],
+      "combined_filtered_25": [
+        "P0950",
+        "P0761",
+        "P0936",
+        "P0689",
+        "P0693",
+        "P0337",
+        "P0748",
+        "P0934",
+        "P0302",
+        "P0800"
+      ],
+      "combined_filtered_50": [
+        "P0313",
+        "P0950",
+        "P0947",
+        "P0934",
+        "P0761",
+        "P0689",
+        "P0286",
+        "P0746",
+        "P0337",
+        "P0164"
+      ],
+      "combined_filtered_75": [
+        "P0313",
+        "P0947",
+        "P0286",
+        "P0164",
+        "P0244",
+        "P0928",
+        "P0260",
+        "P0746",
+        "P0054",
+        "P0124"
+      ]
+    },
+    "D05": {
+      "post_only": [
+        "P0203",
+        "P0209",
+        "P0767",
+        "P0540",
+        "P0437",
+        "P0735",
+        "P0156",
+        "P0318",
+        "P0649",
+        "P0842"
+      ],
+      "combined_plain": [
+        "P0203",
+        "P0037",
+        "P0664",
+        "P0475",
+        "P0474",
+        "P0899",
+        "P0394",
+        "P0732",
+        "P0691",
+        "P0612"
+      ],
+      "combined_filtered_25": [
+        "P0474",
+        "P0037",
+        "P0885",
+        "P0612",
+        "P0394",
+        "P0475",
+        "P0899",
+        "P0880",
+        "P0944",
+        "P0440"
+      ],
+      "combined_filtered_50": [
+        "P0037",
+        "P0474",
+        "P0394",
+        "P0475",
+        "P0899",
+        "P0612",
+        "P0732",
+        "P0488",
+        "P0691",
+        "P0885"
+      ],
+      "combined_filtered_75": [
+        "P0209",
+        "P0037",
+        "P0767",
+        "P0540",
+        "P0437",
+        "P0318",
+        "P0732",
+        "P0649",
+        "P0899",
+        "P0475"
+      ]
+    },
+    "D06": {
+      "post_only": [
+        "P0337",
+        "P0075",
+        "P0152",
+        "P0299",
+        "P0661",
+        "P0719",
+        "P0385",
+        "P0144",
+        "P0890",
+        "P0064"
+      ],
+      "combined_plain": [
+        "P0856",
+        "P0890",
+        "P0337",
+        "P0800",
+        "P0733",
+        "P0661",
+        "P0075",
+        "P0300",
+        "P0453",
+        "P0719"
+      ],
+      "combined_filtered_25": [
+        "P0856",
+        "P0800",
+        "P0440",
+        "P0733",
+        "P0930",
+        "P0550",
+        "P0745",
+        "P0885",
+        "P0902",
+        "P0324"
+      ],
+      "combined_filtered_50": [
+        "P0856",
+        "P0337",
+        "P0800",
+        "P0733",
+        "P0661",
+        "P0075",
+        "P0612",
+        "P0719",
+        "P0440",
+        "P0691"
+      ],
+      "combined_filtered_75": [
+        "P0337",
+        "P0075",
+        "P0661",
+        "P0152",
+        "P0299",
+        "P0719",
+        "P0856",
+        "P0385",
+        "P0733",
+        "P0064"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C0138",
+      "post_id": "P0254"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1126",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1127",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1128",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1129",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1131",
+      "post_id": "P0530"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1150",
+      "post_id": "P0539"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1272",
+      "post_id": "P0565"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1273",
+      "post_id": "P0565"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1402",
+      "post_id": "P0612"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1517",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1518",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1519",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1829",
+      "post_id": "P0682"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1832",
+      "post_id": "P0682"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1833",
+      "post_id": "P0682"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1837",
+      "post_id": "P0682"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1840",
+      "post_id": "P0682"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1846",
+      "post_id": "P0687"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1848",
+      "post_id": "P0687"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1850",
+      "post_id": "P0687"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1852",
+      "post_id": "P0687"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C1862",
+      "post_id": "P0687"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2446",
+      "post_id": "P0625"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2447",
+      "post_id": "P0625"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2449",
+      "post_id": "P0812"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2450",
+      "post_id": "P0812"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2585",
+      "post_id": "P0848"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2701",
+      "post_id": "P0884"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2908",
+      "post_id": "P0935"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2933",
+      "post_id": "P0935"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2944",
+      "post_id": "P0935"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2950",
+      "post_id": "P0935"
+    },
+    {
+      "query_id": "D01",
+      "entity": "comment",
+      "doc_id": "C2956",
+      "post_id": "P0935"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0027",
+      "post_id": "P0027"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0042",
+      "post_id": "P0042"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0079",
+      "post_id": "P0079"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0254",
+      "post_id": "P0254"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0362",
+      "post_id": "P0362"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0516",
+      "post_id": "P0516"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0526",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0530",
+      "post_id": "P0530"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0539",
+      "post_id": "P0539"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0565",
+      "post_id": "P0565"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0612",
+      "post_id": "P0612"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0625",
+      "post_id": "P0625"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0627",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0637",
+      "post_id": "P0637"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0682",
+      "post_id": "P0682"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0687",
+      "post_id": "P0687"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0812",
+      "post_id": "P0812"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0848",
+      "post_id": "P0848"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0884",
+      "post_id": "P0884"
+    },
+    {
+      "query_id": "D01",
+      "entity": "post",
+      "doc_id": "P0935",
+      "post_id": "P0935"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C0214",
+      "post_id": "P0304"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C0215",
+      "post_id": "P0304"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C0217",
+      "post_id": "P0304"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C0864",
+      "post_id": "P0382"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C0876",
+      "post_id": "P0409"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C0886",
+      "post_id": "P0359"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C0887",
+      "post_id": "P0359"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1191",
+      "post_id": "P0553"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1209",
+      "post_id": "P0553"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1219",
+      "post_id": "P0553"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1326",
+      "post_id": "P0580"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1328",
+      "post_id": "P0581"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1331",
+      "post_id": "P0581"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1683",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1699",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1711",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1715",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1717",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1793",
+      "post_id": "P0675"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C1797",
+      "post_id": "P0675"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2033",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2034",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2037",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2038",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2199",
+      "post_id": "P0760"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2200",
+      "post_id": "P0760"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2203",
+      "post_id": "P0760"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2205",
+      "post_id": "P0760"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2206",
+      "post_id": "P0760"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2585",
+      "post_id": "P0848"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2712",
+      "post_id": "P0887"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2760",
+      "post_id": "P0892"
+    },
+    {
+      "query_id": "D02",
+      "entity": "comment",
+      "doc_id": "C2768",
+      "post_id": "P0892"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0085",
+      "post_id": "P0085"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0158",
+      "post_id": "P0158"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0249",
+      "post_id": "P0249"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0278",
+      "post_id": "P0278"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0304",
+      "post_id": "P0304"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0359",
+      "post_id": "P0359"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0367",
+      "post_id": "P0367"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0382",
+      "post_id": "P0382"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0401",
+      "post_id": "P0401"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0409",
+      "post_id": "P0409"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0468",
+      "post_id": "P0468"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0553",
+      "post_id": "P0553"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0580",
+      "post_id": "P0580"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0581",
+      "post_id": "P0581"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0661",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0675",
+      "post_id": "P0675"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0732",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0760",
+      "post_id": "P0760"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0823",
+      "post_id": "P0823"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0848",
+      "post_id": "P0848"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0887",
+      "post_id": "P0887"
+    },
+    {
+      "query_id": "D02",
+      "entity": "post",
+      "doc_id": "P0892",
+      "post_id": "P0892"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C0025",
+      "post_id": "P0006"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C0027",
+      "post_id": "P0006"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C0028",
+      "post_id": "P0006"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1112",
+      "post_id": "P0516"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1113",
+      "post_id": "P0516"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1114",
+      "post_id": "P0516"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1126",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1127",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1128",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1129",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1131",
+      "post_id": "P0530"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1150",
+      "post_id": "P0539"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1152",
+      "post_id": "P0542"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1153",
+      "post_id": "P0542"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1267",
+      "post_id": "P0561"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1268",
+      "post_id": "P0561"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1516",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1517",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1518",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C1519",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2227",
+      "post_id": "P0769"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2228",
+      "post_id": "P0769"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2229",
+      "post_id": "P0769"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2236",
+      "post_id": "P0769"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2241",
+      "post_id": "P0769"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2343",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2369",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2371",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2408",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2411",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2446",
+      "post_id": "P0625"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2447",
+      "post_id": "P0625"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2449",
+      "post_id": "P0812"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2450",
+      "post_id": "P0812"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2701",
+      "post_id": "P0884"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2777",
+      "post_id": "P0902"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2779",
+      "post_id": "P0902"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2782",
+      "post_id": "P0902"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2784",
+      "post_id": "P0902"
+    },
+    {
+      "query_id": "D03",
+      "entity": "comment",
+      "doc_id": "C2785",
+      "post_id": "P0902"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0006",
+      "post_id": "P0006"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0282",
+      "post_id": "P0282"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0516",
+      "post_id": "P0516"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0526",
+      "post_id": "P0526"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0530",
+      "post_id": "P0530"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0539",
+      "post_id": "P0539"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0542",
+      "post_id": "P0542"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0561",
+      "post_id": "P0561"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0625",
+      "post_id": "P0625"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0627",
+      "post_id": "P0627"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0686",
+      "post_id": "P0686"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0769",
+      "post_id": "P0769"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0797",
+      "post_id": "P0797"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0800",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0812",
+      "post_id": "P0812"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0869",
+      "post_id": "P0869"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0884",
+      "post_id": "P0884"
+    },
+    {
+      "query_id": "D03",
+      "entity": "post",
+      "doc_id": "P0902",
+      "post_id": "P0902"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0205",
+      "post_id": "P0302"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0206",
+      "post_id": "P0302"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0207",
+      "post_id": "P0302"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0234",
+      "post_id": "P0307"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0235",
+      "post_id": "P0307"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0237",
+      "post_id": "P0307"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0241",
+      "post_id": "P0307"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0721",
+      "post_id": "P0337"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0723",
+      "post_id": "P0337"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0724",
+      "post_id": "P0337"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0725",
+      "post_id": "P0337"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C0727",
+      "post_id": "P0337"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1492",
+      "post_id": "P0459"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1869",
+      "post_id": "P0689"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1870",
+      "post_id": "P0689"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1874",
+      "post_id": "P0689"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1893",
+      "post_id": "P0693"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1909",
+      "post_id": "P0693"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1914",
+      "post_id": "P0693"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1915",
+      "post_id": "P0693"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C1928",
+      "post_id": "P0693"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2145",
+      "post_id": "P0746"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2147",
+      "post_id": "P0748"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2338",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2339",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2368",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2388",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2408",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2632",
+      "post_id": "P0761"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2890",
+      "post_id": "P0934"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2970",
+      "post_id": "P0936"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2973",
+      "post_id": "P0936"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C2975",
+      "post_id": "P0936"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C3181",
+      "post_id": "P0947"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C3194",
+      "post_id": "P0950"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C3197",
+      "post_id": "P0950"
+    },
+    {
+      "query_id": "D04",
+      "entity": "comment",
+      "doc_id": "C3198",
+      "post_id": "P0950"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0054",
+      "post_id": "P0054"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0124",
+      "post_id": "P0124"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0164",
+      "post_id": "P0164"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0244",
+      "post_id": "P0244"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0260",
+      "post_id": "P0260"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0286",
+      "post_id": "P0286"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0302",
+      "post_id": "P0302"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0307",
+      "post_id": "P0307"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0313",
+      "post_id": "P0313"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0337",
+      "post_id": "P0337"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0459",
+      "post_id": "P0459"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0689",
+      "post_id": "P0689"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0693",
+      "post_id": "P0693"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0746",
+      "post_id": "P0746"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0748",
+      "post_id": "P0748"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0761",
+      "post_id": "P0761"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0800",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0928",
+      "post_id": "P0928"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0934",
+      "post_id": "P0934"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0936",
+      "post_id": "P0936"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0947",
+      "post_id": "P0947"
+    },
+    {
+      "query_id": "D04",
+      "entity": "post",
+      "doc_id": "P0950",
+      "post_id": "P0950"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0060",
+      "post_id": "P0037"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0062",
+      "post_id": "P0037"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0063",
+      "post_id": "P0037"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0064",
+      "post_id": "P0037"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0067",
+      "post_id": "P0037"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0866",
+      "post_id": "P0394"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0906",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0957",
+      "post_id": "P0474"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0961",
+      "post_id": "P0475"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0962",
+      "post_id": "P0475"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0990",
+      "post_id": "P0488"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0991",
+      "post_id": "P0488"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0995",
+      "post_id": "P0488"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C0996",
+      "post_id": "P0488"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1402",
+      "post_id": "P0612"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1464",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1465",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1466",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1740",
+      "post_id": "P0664"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1741",
+      "post_id": "P0664"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1878",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1881",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1886",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C1887",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2033",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2034",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2040",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2687",
+      "post_id": "P0880"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2689",
+      "post_id": "P0880"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2692",
+      "post_id": "P0880"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2693",
+      "post_id": "P0880"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2707",
+      "post_id": "P0885"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2772",
+      "post_id": "P0899"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C2774",
+      "post_id": "P0899"
+    },
+    {
+      "query_id": "D05",
+      "entity": "comment",
+      "doc_id": "C3173",
+      "post_id": "P0944"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0037",
+      "post_id": "P0037"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0156",
+      "post_id": "P0156"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0203",
+      "post_id": "P0203"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0209",
+      "post_id": "P0209"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0318",
+      "post_id": "P0318"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0394",
+      "post_id": "P0394"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0437",
+      "post_id": "P0437"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0440",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0474",
+      "post_id": "P0474"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0475",
+      "post_id": "P0475"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0488",
+      "post_id": "P0488"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0540",
+      "post_id": "P0540"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0612",
+      "post_id": "P0612"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0649",
+      "post_id": "P0649"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0664",
+      "post_id": "P0664"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0691",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0732",
+      "post_id": "P0732"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0735",
+      "post_id": "P0735"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0767",
+      "post_id": "P0767"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0842",
+      "post_id": "P0842"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0880",
+      "post_id": "P0880"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0885",
+      "post_id": "P0885"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0899",
+      "post_id": "P0899"
+    },
+    {
+      "query_id": "D05",
+      "entity": "post",
+      "doc_id": "P0944",
+      "post_id": "P0944"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C0154",
+      "post_id": "P0300"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C0155",
+      "post_id": "P0300"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C0537",
+      "post_id": "P0324"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C0552",
+      "post_id": "P0324"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C0557",
+      "post_id": "P0324"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C0563",
+      "post_id": "P0324"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C0575",
+      "post_id": "P0324"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C0726",
+      "post_id": "P0337"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1098",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1100",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1182",
+      "post_id": "P0550"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1402",
+      "post_id": "P0612"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1464",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1465",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1466",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1487",
+      "post_id": "P0453"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1694",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1704",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1724",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1728",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1733",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1878",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1881",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1886",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1887",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C1999",
+      "post_id": "P0719"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2002",
+      "post_id": "P0719"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2045",
+      "post_id": "P0733"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2137",
+      "post_id": "P0745"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2338",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2347",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2388",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2389",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2397",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2614",
+      "post_id": "P0856"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2615",
+      "post_id": "P0856"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2707",
+      "post_id": "P0885"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2731",
+      "post_id": "P0890"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2732",
+      "post_id": "P0890"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2733",
+      "post_id": "P0890"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2735",
+      "post_id": "P0890"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2737",
+      "post_id": "P0890"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2781",
+      "post_id": "P0902"
+    },
+    {
+      "query_id": "D06",
+      "entity": "comment",
+      "doc_id": "C2883",
+      "post_id": "P0930"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0064",
+      "post_id": "P0064"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0075",
+      "post_id": "P0075"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0144",
+      "post_id": "P0144"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0152",
+      "post_id": "P0152"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0299",
+      "post_id": "P0299"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0300",
+      "post_id": "P0300"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0324",
+      "post_id": "P0324"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0337",
+      "post_id": "P0337"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0385",
+      "post_id": "P0385"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0440",
+      "post_id": "P0440"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0453",
+      "post_id": "P0453"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0550",
+      "post_id": "P0550"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0612",
+      "post_id": "P0612"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0661",
+      "post_id": "P0661"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0691",
+      "post_id": "P0691"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0719",
+      "post_id": "P0719"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0733",
+      "post_id": "P0733"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0745",
+      "post_id": "P0745"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0800",
+      "post_id": "P0800"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0856",
+      "post_id": "P0856"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0885",
+      "post_id": "P0885"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0890",
+      "post_id": "P0890"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0902",
+      "post_id": "P0902"
+    },
+    {
+      "query_id": "D06",
+      "entity": "post",
+      "doc_id": "P0930",
+      "post_id": "P0930"
+    }
+  ]
+}

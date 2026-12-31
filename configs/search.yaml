@@ -1,0 +1,5 @@
+version: '1.0.0-provisional'
+post_weight: 0.5
+comment_weight: 0.5
+answer_boost: 1.15
+matched_comments_limit: 5

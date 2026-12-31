@@ -10,7 +10,7 @@ interface RetrievedResult {
   doc_type: "post" | "comment";
   text: string;
   parent_text?: string | null;
-  rrf_score: number;
+  relevance_score: number;
 }
 
 interface ChatTurn {
@@ -47,7 +47,7 @@ const INITIAL_THREAD: ChatTurn[] = [
         text: "Phần ném xiên Vật lý 1 bạn tách chuyển động theo hai trục Ox (thẳng đều, v_x = v_0·cosα) và Oy (biến đổi đều gia tốc -g) là giải ra hết các bài tầm xa, độ cao cực đại nhé.",
         parent_text:
           "Mọi người cho em hỏi Vật lý 1 phần động học chất điểm, đặc biệt là bài toán chuyển động ném xiên cần nhớ những công thức trọng tâm nào để thi giữa kỳ ạ?",
-        rrf_score: 0.0482,
+        relevance_score: 0.0482,
       },
       {
         doc_id: "c_0891",
@@ -55,7 +55,7 @@ const INITIAL_THREAD: ChatTurn[] = [
         text: "Nhớ thêm phương trình quỹ đạo y(x) dạng parabol và góc ném α = 45° cho tầm bay xa lớn nhất khi bỏ qua lực cản không khí.",
         parent_text:
           "Tổng hợp mẹo làm nhanh trắc nghiệm Vật lý 1 chương 1: chuyển động tròn đều và ném xiên.",
-        rrf_score: 0.0441,
+        relevance_score: 0.0441,
       },
     ],
   },
@@ -69,21 +69,21 @@ function getFallbackResults(query: string, source: SourceFilter, topK: number): 
       text: `Với câu hỏi "${query}", bạn nên tách bài toán thành các thành phần độc lập và đối chiếu lại công thức chuẩn trong tài liệu môn học.`,
       parent_text:
         "Thảo luận về phương pháp giải nhanh và tài liệu ôn tập trọng tâm trên diễn đàn sinh viên HCMUTE.",
-      rrf_score: 0.0482,
+      relevance_score: 0.0482,
     },
     {
       doc_id: "p_0318",
       doc_type: "post",
       text: `Tổng hợp ghi chú và ví dụ minh họa liên quan đến "${query}" giúp bạn nắm chắc bản chất trước khi làm bài tập.`,
       parent_text: null,
-      rrf_score: 0.0439,
+      relevance_score: 0.0439,
     },
     {
       doc_id: "c_0891",
       doc_type: "comment",
       text: `Kinh nghiệm ôn tập phần "${query}": ưu tiên làm lại đề các năm trước và kiểm tra kỹ các trường hợp biên.`,
       parent_text: "Tổng hợp kinh nghiệm ôn thi cuối kỳ và mẹo làm bài trắc nghiệm nhanh.",
-      rrf_score: 0.0412,
+      relevance_score: 0.0412,
     },
   ];
   const filtered = source === "all" ? sample : sample.filter((r) => r.doc_type === source);
@@ -146,7 +146,7 @@ export default function SmartSearchChatPage() {
             doc_type: hit.doc_type,
             text: hit.text,
             parent_text: hit.parent_text ?? null,
-            rrf_score: hit.relevance_score,
+            relevance_score: hit.relevance_score,
           }))
         : getFallbackResults(query, activeSource, topK);
 
@@ -177,7 +177,7 @@ export default function SmartSearchChatPage() {
       `Câu hỏi: ${turn.query}`,
       ...turn.results.map(
         (r, i) =>
-          `${i + 1}. [${r.doc_type} ${r.doc_id} | RRF ${r.rrf_score.toFixed(4)}] ${r.text}`,
+          `${i + 1}. [${r.doc_type} ${r.doc_id} | Điểm ${r.relevance_score.toFixed(4)}] ${r.text}`,
       ),
     ].join("\n");
     if (navigator.clipboard) {
@@ -233,7 +233,7 @@ export default function SmartSearchChatPage() {
           <span className="font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant">
             :8000
           </span>
-          <span className="font-medium text-light-tertiary dark:text-dark-tertiary">RRF</span>
+          <span className="font-medium text-light-tertiary dark:text-dark-tertiary">Cosine</span>
         </div>
       </div>
 
@@ -251,7 +251,7 @@ export default function SmartSearchChatPage() {
                 Hỏi đáp &amp; tìm kiếm bài viết, bình luận
               </h1>
               <p className="text-[15px] text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
-                Nhập câu hỏi tiếng Việt để hệ thống truy xuất ứng viên TF-IDF, xếp hạng lại bằng Logistic Regression, Linear SVM, Random Forest và gộp kết quả qua RRF.
+                Nhập câu hỏi tiếng Việt để tìm bài viết và bình luận theo TF-IDF + Cosine.
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
@@ -297,7 +297,7 @@ export default function SmartSearchChatPage() {
                   </header>
 
                   <p className="text-[15px] leading-relaxed">
-                    Đã tìm thấy <strong>{turn.results.length} kết quả</strong> liên quan nhất sau khi truy xuất TF-IDF và xếp hạng lại bằng <strong>RRF</strong>:
+                    Đã tìm thấy <strong>{turn.results.length} kết quả</strong> liên quan nhất theo <strong>TF-IDF + Cosine</strong>:
                   </p>
 
                   <div className="flex flex-col gap-3">
@@ -324,7 +324,7 @@ export default function SmartSearchChatPage() {
                               </span>
                             </div>
                             <span className="font-mono text-[13px] text-light-primary dark:text-dark-primary tabular-nums">
-                              RRF: {r.rrf_score.toFixed(4)}
+                              Điểm: {r.relevance_score.toFixed(4)}
                             </span>
                           </div>
 
@@ -350,7 +350,7 @@ export default function SmartSearchChatPage() {
                       {turn.dataSource === "api"
                         ? "Đã truy xuất từ FastAPI (/api/v1/search)"
                         : turn.dataSource === "local-data"
-                          ? "Đã truy xuất trực tiếp từ dữ liệu thật cục bộ (953 posts + 3.234 comments · TF-IDF Cosine)"
+                          ? "Đã truy xuất từ dữ liệu Train/Validation cục bộ (TF-IDF Cosine; không tương đương FastAPI)"
                           : "Dữ liệu mẫu (source: mock)"}
                     </span>
                     <button
@@ -375,7 +375,7 @@ export default function SmartSearchChatPage() {
                     neurology
                   </span>
                 </span>
-                <span>Đang truy xuất TF-IDF và xếp hạng lại bằng RRF...</span>
+                <span>Đang truy xuất TF-IDF + Cosine...</span>
               </div>
             )}
             <div ref={endRef} />

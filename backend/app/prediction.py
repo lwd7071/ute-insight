@@ -3,6 +3,8 @@ from pathlib import Path
 from uuid import uuid4
 
 from ml.inference import InferenceCore, InferenceError
+from ml.inference.core import agreement
+from .corpus import safe_text
 from ml.registry import ModelRegistry
 
 
@@ -31,8 +33,8 @@ class PredictionService:
                            selection='best_per_task' if req.selection == 'best' else 'compare',
                            include_explanation=req.include_explanation)
             try:
-                result = (self.core.predict_post(req.text, **options) if req.entity_type == 'post' else
-                          self.core.predict_comment(req.text, post_text=req.parent_text, **options))
+                result = (self.core.predict_post(safe_text(req.text), **options) if req.entity_type == 'post' else
+                          self.core.predict_comment(safe_text(req.text), post_text=safe_text(req.parent_text) if req.parent_text is not None else None, **options))
             except InferenceError as exc:
                 for model in models:
                     out['predictions'].append({'model_id': model, 'task_id': task, 'status': 'error'})
@@ -47,6 +49,8 @@ class PredictionService:
                     api_code = 'artifact_unavailable' if code == 'model_unavailable' else code if unavailable else 'inference_failed'
                     out['errors'].append(self.error(p['model_id'], task, api_code, 'Selected Validation prediction unavailable.'))
                 out['predictions'].append(p)
+        out["agreement_by_task"] = agreement(out["predictions"])
+        out["dataset_version"] = self.registry.protocol["dataset_version"]
         return out
 
     def predict(self, req):

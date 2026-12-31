@@ -3,14 +3,18 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, Query, Request, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from .corpus import Corpus
 from .prediction import PredictionService
+from .routes_b import router as b_router
 from .search import SearchService
 from .schemas import (HealthResponse, PostsResponse, PredictRequest, PredictResponse, SearchRequest, SearchResponse, ValidationErrorResponse)
+
+from .schemas import (DatasetsResponse, DatasetStatsResponse, PostDetailResponse, CommentsResponse,
+                      RecordDetail, Topic, CommentRole, Sentiment, Spam)
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "/api/v1"
@@ -20,8 +24,8 @@ def create_app(root: Path = ROOT):
     async def lifespan(app):
         corpus = Corpus(root)
         app.state.corpus = corpus
-        app.state.search = SearchService(corpus, root)
         app.state.prediction = PredictionService(root, corpus.version)
+        app.state.search = SearchService(corpus, root, app.state.prediction.registry)
         yield
 
     app = FastAPI(title="UTE Insight", version="0.1.0", lifespan=lifespan)
@@ -36,17 +40,68 @@ def create_app(root: Path = ROOT):
         return JSONResponse(status_code=422, content={"code": "invalid_request", "message": "Invalid request.",
             "details": [{"loc": ["<extra>" if e["type"] == "extra_forbidden" and i == len(e["loc"])-1 else loc for i, loc in enumerate(e["loc"])], "type": e["type"]} for e in exc.errors()]})
 
+    @app.exception_handler(HTTPException)
+    async def safe_http_error(request: Request, exc: HTTPException):
+        return JSONResponse(status_code=exc.status_code, content={"code": "not_found" if exc.status_code == 404 else "invalid_request", "message": str(exc.detail), "details": []})
+
     @app.get(BASE + "/health", response_model=HealthResponse)
     def health(request: Request):
-        return HealthResponse(dataset_version=request.app.state.corpus.version)
+        index = request.app.state.prediction.registry.index()
+        return HealthResponse(dataset_version=request.app.state.corpus.version, registry_runs=index["run_count"], selected_runs=index["selected_count"], search_ready=True)
 
     @app.get(BASE + "/posts", response_model=PostsResponse, response_model_exclude_none=True, responses={422: {"model": ValidationErrorResponse}})
     def posts(request: Request, entity: Literal["all", "post", "comment"] = "all",
               split: Literal["all", "train", "validation"] = "all",
               limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
-              q: str = Query("", max_length=2000)):
-        items, total = request.app.state.corpus.list(entity=entity, split=split, limit=limit, offset=offset, q=q)
+              q: str = Query("", max_length=2000), post_id: str | None = Query(None, max_length=64),
+              topic: Topic | None = None, comment_role: CommentRole | None = None,
+              sentiment: Sentiment | None = None, is_spam: Spam | None = None):
+        items, total = request.app.state.corpus.list(entity=entity, split=split, limit=limit, offset=offset, q=q,
+                                                   post_id=post_id, topic=topic, comment_role=comment_role,
+                                                   sentiment=sentiment, is_spam=is_spam)
         return PostsResponse(items=items, total=total)
+
+    @app.get(BASE + "/datasets", response_model=DatasetsResponse)
+    def datasets(request: Request):
+        return DatasetsResponse(items=[request.app.state.corpus.dataset_info()])
+
+    @app.get(BASE + "/datasets/{version}/stats", response_model=DatasetStatsResponse)
+    def dataset_stats(version: str, request: Request):
+        corpus = request.app.state.corpus
+        if version != corpus.version:
+            raise HTTPException(status_code=404, detail="Dataset version not found.")
+        return corpus.stats()
+
+    @app.get(BASE + "/posts/{post_id}", response_model=PostDetailResponse,
+             response_model_exclude_none=True)
+    def post_detail(post_id: str, request: Request):
+        corpus = request.app.state.corpus
+        post = corpus.post_detail(post_id)
+        if post is None:
+            raise HTTPException(status_code=404, detail="Post not found.")
+        return PostDetailResponse(dataset_version=corpus.version, post=post,
+                                  comment_count=len(corpus.comments_by_post.get(post_id, [])))
+
+    @app.get(BASE + "/posts/{post_id}/comments", response_model=CommentsResponse,
+             response_model_exclude_none=True, responses={422: {"model": ValidationErrorResponse}})
+    def post_comments(post_id: str, request: Request,
+                      limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+                      q: str = Query("", max_length=2000), comment_role: CommentRole | None = None,
+                      sentiment: Sentiment | None = None, is_spam: Spam | None = None):
+        corpus = request.app.state.corpus
+        if corpus.post_detail(post_id) is None:
+            raise HTTPException(status_code=404, detail="Post not found.")
+        items, total = corpus.comments(post_id, limit=limit, offset=offset, q=q,
+                                       comment_role=comment_role, sentiment=sentiment, is_spam=is_spam)
+        return CommentsResponse(dataset_version=corpus.version, post_id=post_id, items=items,
+                                total=total, limit=limit, offset=offset)
+
+    @app.get(BASE + "/comments/{comment_id}", response_model=RecordDetail, response_model_exclude_none=True)
+    def comment_detail(comment_id: str, request: Request):
+        row = request.app.state.corpus.details.get(("comment", comment_id))
+        if row is None:
+            raise HTTPException(status_code=404, detail="Comment not found.")
+        return row
 
     @app.post(BASE + "/search", response_model=SearchResponse, responses={422: {"model": ValidationErrorResponse}})
     def search(body: SearchRequest, request: Request):
@@ -56,6 +111,7 @@ def create_app(root: Path = ROOT):
     def predict(body: PredictRequest, request: Request):
         return request.app.state.prediction.predict(body)
 
+    app.include_router(b_router)
     return app
 
 app = create_app()

@@ -7,8 +7,12 @@ export async function POST(request: NextRequest) {
       query?: string;
       mode?: "post_and_comment" | "post_only" | "comment_only";
       top_k?: number;
+      label_source?: "gold" | "predicted";
       filters?: { hide_spam?: boolean; prefer_answers?: boolean };
     };
+    if (body.label_source === "predicted") {
+      return NextResponse.json({error:"Predicted labels require FastAPI"}, {status:503});
+    }
     const query = (body.query ?? "").trim();
     if (!query) {
       return NextResponse.json({ query: "", results: [], total: 0 });

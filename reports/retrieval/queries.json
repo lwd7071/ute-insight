@@ -1,0 +1,74 @@
+[
+  {
+    "query_id": "D01",
+    "split": "dev",
+    "intent_group": "registration",
+    "query": "Khi nào đăng ký học phần hè?"
+  },
+  {
+    "query_id": "D02",
+    "split": "dev",
+    "intent_group": "tuition",
+    "query": "Cách kiểm tra và đóng học phí khi chuyển khoản chưa cập nhật?"
+  },
+  {
+    "query_id": "D03",
+    "split": "dev",
+    "intent_group": "retake",
+    "query": "Rớt môn thì đăng ký học lại như thế nào?"
+  },
+  {
+    "query_id": "D04",
+    "split": "dev",
+    "intent_group": "study_material",
+    "query": "Xin tài liệu ôn thi môn Vật lý 1"
+  },
+  {
+    "query_id": "D05",
+    "split": "dev",
+    "intent_group": "housing",
+    "query": "Tìm phòng trọ gần trường UTE giá sinh viên"
+  },
+  {
+    "query_id": "D06",
+    "split": "dev",
+    "intent_group": "internship",
+    "query": "Sinh viên tìm chỗ thực tập ngành công nghệ thông tin"
+  },
+  {
+    "query_id": "T01",
+    "split": "test",
+    "intent_group": "scholarship",
+    "query": "Điều kiện xét học bổng khuyến khích học tập là gì?"
+  },
+  {
+    "query_id": "T02",
+    "split": "test",
+    "intent_group": "military_training",
+    "query": "Học giáo dục quốc phòng cần chuẩn bị gì?"
+  },
+  {
+    "query_id": "T03",
+    "split": "test",
+    "intent_group": "english",
+    "query": "Có cần chứng chỉ tiếng Anh để tốt nghiệp không?"
+  },
+  {
+    "query_id": "T04",
+    "split": "test",
+    "intent_group": "student_card",
+    "query": "Mất thẻ sinh viên phải làm lại ở đâu?"
+  },
+  {
+    "query_id": "T05",
+    "split": "test",
+    "intent_group": "library",
+    "query": "Thư viện mở cửa đến mấy giờ và mượn sách thế nào?"
+  },
+  {
+    "query_id": "T06",
+    "split": "test",
+    "intent_group": "clubs",
+    "query": "Làm sao đăng ký tham gia câu lạc bộ sinh viên?"
+  }
+]
