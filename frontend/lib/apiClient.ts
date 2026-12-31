@@ -212,3 +212,64 @@ export async function fetchPosts(params?: {
   if (remote.ok) return remote;
   return requestLocalJson<PostsListResponse>(`/api/local/posts${qs}`, { method: "GET" });
 }
+
+export interface ValidationPerformance {
+  run_id: string;
+  feature_id: string;
+  context_required: boolean;
+  accuracy: number | null;
+  macro_f1: number | null;
+  weighted_f1: number | null;
+  cv_macro_f1: number | null;
+  cv_accuracy: number | null;
+  evaluation_count: number | null;
+  train_count: number | null;
+  synthetic_percent: number | null;
+}
+
+export interface V5Identity {
+  dataset_version: string;
+  release_sha256: string;
+  split_version: string;
+  cv_version: string;
+  test_locked: true;
+}
+
+export interface V5ModelRow {
+  model_id: string;
+  task_id: string;
+  owner: string;
+  status: "provisional" | "unselected" | "missing";
+  selected: ValidationPerformance | null;
+  fallback: ValidationPerformance | null;
+}
+
+export interface V5ModelsResponse extends V5Identity {
+  selected_count: number;
+  items: V5ModelRow[];
+}
+
+export interface V5PredictionItem extends PredictionItem {
+  validation: ValidationPerformance | null;
+}
+
+export interface V5PredictResponse extends V5Identity, Omit<PredictResponse, "predictions"> {
+  predictions: V5PredictionItem[];
+  agreement_by_task: Record<string, {
+    successful_models: number;
+    mode_labels: string[];
+    agreement_ratio: number | null;
+    distinct_labels: number;
+    tie: boolean;
+  }>;
+}
+
+export function fetchV5Models() {
+  return requestJson<V5ModelsResponse>("/v5/models", { method: "GET" }, 30000);
+}
+
+export function predictV5(body: PredictRequest) {
+  return requestJson<V5PredictResponse>("/v5/predict", {
+    method: "POST", body: JSON.stringify(body),
+  }, 120000);
+}

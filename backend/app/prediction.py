@@ -9,8 +9,8 @@ from ml.registry import ModelRegistry
 
 
 class PredictionService:
-    def __init__(self, root: Path, dataset_version: str):
-        self.registry = ModelRegistry(root)
+    def __init__(self, root: Path, dataset_version: str, *, registry=None):
+        self.registry = registry if registry is not None else ModelRegistry(root)
         if self.registry.protocol['dataset_version'] != dataset_version:
             raise ValueError('Prediction corpus version mismatch')
         self.core = InferenceCore(self.registry)
@@ -23,6 +23,8 @@ class PredictionService:
         """Translate existing HTTP request semantics without training or loading files directly."""
         out = {'request_id': uuid4().hex, 'entity_type': req.entity_type, 'predictions': [], 'errors': []}
         models = list(dict.fromkeys(req.model_ids))
+        # The V5 core applies the pinned public projection itself, as during training.
+        project = (lambda text: text) if self.registry.public_provenance else safe_text
         for task in dict.fromkeys(req.task_ids):
             if self.registry.tasks[task]['entity'] != req.entity_type:
                 for model in models:
@@ -33,8 +35,8 @@ class PredictionService:
                            selection='best_per_task' if req.selection == 'best' else 'compare',
                            include_explanation=req.include_explanation)
             try:
-                result = (self.core.predict_post(safe_text(req.text), **options) if req.entity_type == 'post' else
-                          self.core.predict_comment(safe_text(req.text), post_text=safe_text(req.parent_text) if req.parent_text is not None else None, **options))
+                result = (self.core.predict_post(project(req.text), **options) if req.entity_type == 'post' else
+                          self.core.predict_comment(project(req.text), post_text=project(req.parent_text) if req.parent_text is not None else None, **options))
             except InferenceError as exc:
                 for model in models:
                     out['predictions'].append({'model_id': model, 'task_id': task, 'status': 'error'})

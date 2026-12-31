@@ -91,3 +91,30 @@ Use the shared API contract for UI; local fallback is not the same ranker.
 B09 independent retrieval evaluation instructions: reports/retrieval/README.md.
 B12: python -m backend.app.benchmark_b. The measured six-family request does
 not imply all six families are available.
+
+## Public V5 model APIs (Playground, Model Lab, Evaluation)
+
+The V5 model endpoints are deliberately separate from the legacy corpus/search routes:
+
+- `GET /api/v1/v5/models`: 36 model/task slots, verified provisional selections,
+  exact release/split/CV pins and Validation/Train/CV metrics for each selected run.
+- `POST /api/v1/v5/predict`: same request body as `POST /api/v1/predict`.
+  Compare 1–6 algorithms for the selected entity; each successful row includes
+  the exact effective run's Validation metrics (including a comment-only fallback).
+  Missing/incompatible artifacts are unavailable/errors, never legacy or mock predictions.
+
+Import **trusted** Kaggle outputs using the V5 bundle CLI from the repository root:
+
+    python -m ml.registry.v5 --import-bundle /path/to/ute-v5-c
+
+Restart the backend after import. A missing bundle shows 0/36, while the frontend
+can still request all six families and see explicit unavailable rows.
+The API never trains models or accesses Test. All selected models share the
+public V5 release and real Train/Validation split, but may use different feature
+sets, hyperparameters and fit-only synthetic doses. Accuracy/Macro F1 measure
+the entire real Validation task, not whether the current unlabeled input is correct.
+Latency measures preprocessing + prediction, excluding artifact load and explanation.
+
+Run the frontend from `frontend` with `npm run dev`; open
+`http://localhost:5173/playground`. Model Lab and Evaluation present V5 API metrics
+first, with older snapshot views explicitly labeled legacy.

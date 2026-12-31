@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from .corpus import Corpus
 from .prediction import PredictionService
 from .routes_b import router as b_router
+from .routes_v5 import create_router as v5_router
 from .search import SearchService
 from .schemas import (HealthResponse, PostsResponse, PredictRequest, PredictResponse, SearchRequest, SearchResponse, ValidationErrorResponse)
 
@@ -19,7 +20,7 @@ from .schemas import (DatasetsResponse, DatasetStatsResponse, PostDetailResponse
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "/api/v1"
 
-def create_app(root: Path = ROOT):
+def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
     @asynccontextmanager
     async def lifespan(app):
         corpus = Corpus(root)
@@ -112,6 +113,7 @@ def create_app(root: Path = ROOT):
         return request.app.state.prediction.predict(body)
 
     app.include_router(b_router)
+    app.include_router(v5_router(root, v5_bundle_dir))
     return app
 
 app = create_app()

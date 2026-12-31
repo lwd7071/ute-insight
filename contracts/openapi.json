@@ -1369,6 +1369,68 @@
           }
         }
       }
+    },
+    "/api/v1/v5/models": {
+      "get": {
+        "tags": [
+          "Public V5 models"
+        ],
+        "summary": "Models",
+        "operationId": "models_api_v1_v5_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V5ModelsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/v5/predict": {
+      "post": {
+        "tags": [
+          "Public V5 models"
+        ],
+        "summary": "Predict",
+        "operationId": "predict_api_v1_v5_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V5PredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1679,6 +1741,75 @@
           "offset"
         ],
         "title": "CommentsResponse"
+      },
+      "CoverageRow": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "enum": [
+              "naive_bayes",
+              "knn",
+              "logistic_regression",
+              "svm",
+              "decision_tree",
+              "random_forest"
+            ],
+            "title": "Model Id"
+          },
+          "task_id": {
+            "type": "string",
+            "enum": [
+              "post_topic",
+              "post_sentiment",
+              "post_spam",
+              "comment_role",
+              "comment_sentiment",
+              "comment_spam"
+            ],
+            "title": "Task Id"
+          },
+          "owner": {
+            "type": "string",
+            "title": "Owner"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "unselected",
+              "missing"
+            ],
+            "title": "Status"
+          },
+          "selected": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunPerformance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fallback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunPerformance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "task_id",
+          "owner",
+          "status"
+        ],
+        "title": "CoverageRow"
       },
       "DatasetInfo": {
         "properties": {
@@ -2688,6 +2819,117 @@
         ],
         "title": "RunDetail"
       },
+      "RunPerformance": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "feature_id": {
+            "type": "string",
+            "title": "Feature Id"
+          },
+          "context_required": {
+            "type": "boolean",
+            "title": "Context Required"
+          },
+          "accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy"
+          },
+          "macro_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Macro F1"
+          },
+          "weighted_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weighted F1"
+          },
+          "cv_macro_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Macro F1"
+          },
+          "cv_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Accuracy"
+          },
+          "evaluation_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation Count"
+          },
+          "train_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train Count"
+          },
+          "synthetic_percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Synthetic Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "feature_id",
+          "context_required"
+        ],
+        "title": "RunPerformance"
+      },
       "SearchFilters": {
         "properties": {
           "hide_spam": {
@@ -3382,6 +3624,331 @@
           "comments"
         ],
         "title": "ThreadResponse"
+      },
+      "V5ModelsResponse": {
+        "properties": {
+          "dataset_version": {
+            "type": "string",
+            "title": "Dataset Version"
+          },
+          "release_sha256": {
+            "type": "string",
+            "title": "Release Sha256"
+          },
+          "split_version": {
+            "type": "string",
+            "title": "Split Version"
+          },
+          "cv_version": {
+            "type": "string",
+            "title": "Cv Version"
+          },
+          "test_locked": {
+            "type": "boolean",
+            "const": true,
+            "title": "Test Locked",
+            "default": true
+          },
+          "selected_count": {
+            "type": "integer",
+            "title": "Selected Count"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CoverageRow"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset_version",
+          "release_sha256",
+          "split_version",
+          "cv_version",
+          "selected_count",
+          "items"
+        ],
+        "title": "V5ModelsResponse"
+      },
+      "V5PredictResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "post",
+              "comment"
+            ],
+            "title": "Entity Type"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/V5PredictionItem"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "agreement_by_task": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "propertyNames": {
+              "enum": [
+                "post_topic",
+                "post_sentiment",
+                "post_spam",
+                "comment_role",
+                "comment_sentiment",
+                "comment_spam"
+              ]
+            },
+            "type": "object",
+            "title": "Agreement By Task"
+          },
+          "dataset_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Version"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiError"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "release_sha256": {
+            "type": "string",
+            "title": "Release Sha256"
+          },
+          "split_version": {
+            "type": "string",
+            "title": "Split Version"
+          },
+          "cv_version": {
+            "type": "string",
+            "title": "Cv Version"
+          },
+          "test_locked": {
+            "type": "boolean",
+            "const": true,
+            "title": "Test Locked",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "entity_type",
+          "release_sha256",
+          "split_version",
+          "cv_version"
+        ],
+        "title": "V5PredictResponse"
+      },
+      "V5PredictionItem": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "enum": [
+              "naive_bayes",
+              "knn",
+              "logistic_regression",
+              "svm",
+              "decision_tree",
+              "random_forest"
+            ],
+            "title": "Model Id"
+          },
+          "task_id": {
+            "type": "string",
+            "enum": [
+              "post_topic",
+              "post_sentiment",
+              "post_spam",
+              "comment_role",
+              "comment_sentiment",
+              "comment_spam"
+            ],
+            "title": "Task Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "score_type": {
+            "type": "string",
+            "enum": [
+              "probability_uncalibrated",
+              "decision_score",
+              "not_available"
+            ],
+            "title": "Score Type",
+            "default": "not_available"
+          },
+          "score_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Value"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "context_used": {
+            "type": "boolean",
+            "title": "Context Used",
+            "default": false
+          },
+          "fallback_used": {
+            "type": "boolean",
+            "title": "Fallback Used",
+            "default": false
+          },
+          "selected_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Run Id"
+          },
+          "selection_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "provisional"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selection Status"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          },
+          "explanation_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "not_available",
+                  "explanation_failed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation Status"
+          },
+          "explanation_latency_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation Latency Ms"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "planned",
+              "unavailable",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "validation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunPerformance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "task_id",
+          "status"
+        ],
+        "title": "V5PredictionItem"
       },
       "ValidationError": {
         "properties": {
