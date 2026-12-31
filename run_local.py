@@ -71,7 +71,8 @@ def stop(process):
     if os.name=="nt":
         subprocess.run(["taskkill","/PID",str(process.pid),"/T","/F"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     else:
-        os.killpg(process.pid,signal.SIGTERM)
+        try:os.killpg(process.pid,signal.SIGTERM)
+        except ProcessLookupError:return
     try:process.wait(timeout=10)
     except subprocess.TimeoutExpired:process.kill()
 
@@ -82,6 +83,10 @@ def start(bundle,api_port,frontend_port):
          "OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1",
          "NEXT_PUBLIC_API_BASE_URL":f"http://127.0.0.1:{api_port}/api/v1"}
     processes=[]
+    def interrupt(_signum, _frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGINT, interrupt)
+    signal.signal(signal.SIGTERM, interrupt)
     try:
         processes.append(launch([PY,"-m","uvicorn","backend.app.main:app","--host","127.0.0.1","--port",api_port],ROOT,env))
         deadline=time.monotonic()+120
