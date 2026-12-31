@@ -37,7 +37,7 @@ python -m ml.preprocessing.report
 
 Raw CSV nguyên bản, checksum được xác nhận trong `reports/leakage_report.json`. Không ghi đè raw. Nếu thay đổi dữ liệu nguồn, phải tạo snapshot/version mới, audit và review duplicate lại; các decisions/schema/checksum hiện tại được khóa cho snapshot này.
 
-Git theo dõi mã nguồn, cấu hình, tài liệu, manifest ID, báo cáo tổng hợp và bốn CSV snapshot nêu trên. `.gitignore` vẫn loại các file khác trong `data/raw/` và `data/processed/`, `data/interim/`, artifacts, các file `.joblib`, môi trường ảo và cache; `data/raw/SOURCES.local.md` tiếp tục chỉ lưu cục bộ.
+Git theo dõi mã nguồn, cấu hình, tài liệu, manifest ID, báo cáo tổng hợp và bốn CSV snapshot nêu trên. `.gitignore` vẫn loại các file khác trong `data/raw/` và `data/processed/`, `data/interim/`, artifacts cục bộ, các file `.joblib` ngoài ngoại lệ bundle inference V5, môi trường ảo và cache; `data/raw/SOURCES.local.md` tiếp tục chỉ lưu cục bộ.
 
 ## Outputs
 
@@ -53,7 +53,7 @@ Git theo dõi mã nguồn, cấu hình, tài liệu, manifest ID, báo cáo tổ
 
 - Post sentiment positive chỉ 8 mẫu (Train/Validation/Test: 5/1/2), thiếu độ ổn định; không công bố macro-F1 hoặc khả năng phân loại positive là đáng tin cậy khi chưa có thêm dữ liệu và đánh giá. Comment role có 4 lớp, gồm `thank_you`.
 - Không xóa comment ngắn, không xóa post trùng chỉ dựa text; các substantive duplicates được group cùng split. Ba normalized exact strings xuyên split là template chung/marker sau masking, được ghi exception. Không cam kết mọi dạng paraphrase đều được phát hiện.
-- PII detection sử dụng regex bảo thủ trên phone/email/link/@tag, không bảo đảm bắt hết tên riêng hoặc ngữ cảnh nhận diện. Snapshot thu thập từ cộng đồng công khai được version-control để tái lập huấn luyện; raw vẫn có thể chứa thông tin nhận diện, vì vậy cần rà soát quyền truy cập và privacy trước khi chia sẻ repository công khai. Website/API/export chỉ sử dụng nội dung đã xử lý, không hiển thị PII gốc; vectorizer vocabulary và artifacts không được đưa vào Git.
+- PII detection sử dụng regex bảo thủ trên phone/email/link/@tag, không bảo đảm bắt hết tên riêng hoặc ngữ cảnh nhận diện. Snapshot thu thập từ cộng đồng công khai được version-control để tái lập huấn luyện; raw vẫn có thể chứa thông tin nhận diện, vì vậy cần rà soát quyền truy cập và privacy trước khi chia sẻ repository công khai. Website/API/export chỉ sử dụng nội dung đã xử lý, không hiển thị PII gốc; không đưa vectorizer hoặc artifacts chưa được phê duyệt quyền chia sẻ vào Git.
 - Tokenizer mặc định là Unicode-aware word/marker/emoji, không phải từ tách ngữ nghĩa chuyên sâu Underthesea. Character TF-IDF giúp với dấu/teencode; không tự suy diễn ý nghĩa. Underthesea là feature experiment tùy chọn.
 
 ## Shared training (G0)
@@ -109,3 +109,35 @@ Dữ liệu V5 gồm Train và Validation thật, kèm pool synthetic tách riê
 [Hướng dẫn CPU Kaggle, grouped CV, checkpoint, artifact và registry V5](reports/models_c/V5_KAGGLE.md).
 Chạy đủ 12 cặp bằng `python -m ml.training.v5_tree_forest --jobs 0 --trials 32 --output artifacts/v5_registry`.
 Không fit/tune/evaluate Test; kết quả chọn theo CV Macro F1 và báo Accuracy. Registry V5 tách khỏi snapshot cũ; nhập bundle A/B/C của cùng bản public V5 bằng `python -m ml.registry.v5 --import-bundle <directory>`.
+
+## Chạy UTE Insight từ một bản clone mới (V5, cả 6 thuật toán)
+
+Yêu cầu Python 3.12 (hoặc có uv để tự tạo môi trường) và Node.js 22.12+ / khuyến nghị Node 24.
+Từ thư mục gốc, chạy một lệnh:
+
+```bash
+python run_local.py
+```
+
+Trên Linux có thể dùng `python3 run_local.py`; trên Windows có thể dùng `py -3.12 run_local.py`.
+Script tự tạo/cập nhật `.venv` theo requirements đã pin, cài frontend theo
+`package-lock.json`, xác minh registry Public V5, chạy backend và frontend trên
+loopback. Mở http://localhost:5173/playground; Swagger http://localhost:8000/docs.
+Ctrl+C dừng hai server do script khởi tạo. Nếu cổng đang được dùng, dừng ứng dụng
+đang chạy hoặc dùng `--api-port 8001 --frontend-port 3000`. Chỉ chuẩn bị môi
+trường/artifact mà không bật server: `python run_local.py --setup-only`.
+
+**Model đã train và trạng thái chính thức:** `artifacts/v5_registry/` là registry
+các cấu hình được chọn provisional của nhóm. Nếu có đủ 36 cặp hợp lệ, script
+dùng trực tiếp registry này. Nếu thiếu, script tái lập lựa chọn LR/SVM đã chốt
+của Trí khi chưa có B, và tạo/bổ sung **baseline demo** cho cặp còn thiếu trên
+Train/CV/Validation Public V5. Demo được lưu riêng tại `artifacts/v5_playground_demo/`
+(hoặc thư mục mới nếu cần cập nhật), giao diện có nhãn DEMO. Không mở Test,
+không tuning thay nhóm, không ghi đè registry chính thức. Lần đầu chưa có bundle
+cần thời gian refit; những lần sau tái sử dụng artifact đã kiểm tra.
+
+Bundle inference cần `pipeline.joblib`, `metadata.json`, `metrics.json` theo
+run và `provisional_config_*.json` tương ứng. Chúng có thể được phân phối qua
+kênh riêng của nhóm sau khi xác minh quyền truy cập; `predictions.csv` không cần
+cho inference và vẫn bị Git ignore. Không load joblib không tin cậy.
+Các mô hình baseline demo không phải kết quả tuning chính thức.

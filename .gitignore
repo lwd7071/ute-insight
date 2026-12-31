@@ -9,8 +9,29 @@ data/interim/
 data/processed/*
 !data/processed/posts_processed.csv
 !data/processed/comments_processed.csv
-artifacts/
+
+# Local artifacts remain ignored except verified inference bundles.
+# Publish model bundles only to an explicitly approved audience; no per-row predictions.
+/artifacts/*
 *.joblib
+!/artifacts/v5_registry/
+/artifacts/v5_registry/*
+!/artifacts/v5_registry/provisional_config_[abc].json
+!/artifacts/v5_registry/models/
+/artifacts/v5_registry/models/**
+!/artifacts/v5_registry/models/**/
+!/artifacts/v5_registry/models/*/*/*/pipeline.joblib
+!/artifacts/v5_registry/models/*/*/*/metadata.json
+!/artifacts/v5_registry/models/*/*/*/metrics.json
+!/artifacts/v5_playground_demo/
+/artifacts/v5_playground_demo/*
+!/artifacts/v5_playground_demo/provisional_config_[abc].json
+!/artifacts/v5_playground_demo/models/
+/artifacts/v5_playground_demo/models/**
+!/artifacts/v5_playground_demo/models/**/
+!/artifacts/v5_playground_demo/models/*/*/*/pipeline.joblib
+!/artifacts/v5_playground_demo/models/*/*/*/metadata.json
+!/artifacts/v5_playground_demo/models/*/*/*/metrics.json
 
 # Local review worksheets contain anonymized source excerpts; regenerate locally.
 reports/retrieval/judgments_*.csv
