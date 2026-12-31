@@ -40,6 +40,12 @@ def prepare_row(text, bundle, *, post_text=None):
     """Training parity: row-local metadata from original raw input, masked text blocks."""
     tr = bundle["features"]
     dictionary = bundle["dictionary"]
+    from ml.preprocessing.public_v5_a import VERSION, public_text
+    if bundle.get("dataset_version") == VERSION:
+        # Public V5 models must receive the same projection as their Train input.
+        text = public_text(text)[0]
+        if post_text is not None:
+            post_text = public_text(post_text)[0]
     text_basic = anonymize(text)
     text_clean, rules = normalize(text, dictionary, enabled=tr.variant == "teencode")
     row = {"text_basic": text_basic, "text_clean": text_clean, **features(text, text_clean, rules)}

@@ -58,6 +58,13 @@ def finite_metric(value):
     return type(value) in (float, int) and math.isfinite(value) and 0 <= value <= 1
 
 
+def report_digest_matches(raw, expected):
+    """Check data exactly, permitting only Windows/Unix line-ending normalization."""
+    lf = raw.replace(b"\r\n", b"\n")
+    return expected in {hashlib.sha256(payload).hexdigest()
+                        for payload in (raw, lf, lf.replace(b"\n", b"\r\n"))}
+
+
 def confined(path, root):
     """Reject symlink/junction aliases and paths outside the trusted tree."""
     path = Path(path).absolute()
@@ -67,12 +74,24 @@ def confined(path, root):
 
 
 class ModelRegistry:
-    def __init__(self, root=ROOT, *, selection_files=None):
+    def __init__(self, root=ROOT, *, selection_files=None, dataset="legacy", bundle_dir=None):
         self.root = Path(root).resolve()
         self.tasks, self.models, self.protocol = registries(self.root)
         require(self.protocol["test"]["enabled"] is False, "test_locked", "This registry supports Validation-only operation")
-        self.model_root = self.root / "artifacts/models"
-        self.selection_files = list(selection_files) if selection_files is not None else sorted((self.root / "reports").glob("models_*/provisional_config_*.json"))
+        require(dataset in {"legacy", "public-v5"}, "dataset_mismatch", "Unknown registry dataset")
+        self.public_provenance = None
+        if dataset == "public-v5":
+            from .v5 import BUNDLE, provenance
+            self.public_provenance = provenance(self.root)
+            self.protocol = {**self.protocol, "dataset_version": self.public_provenance["dataset_version"]}
+            self.bundle_dir = confined(bundle_dir or self.root / BUNDLE, self.root)
+            self.model_root = self.bundle_dir / "models"
+            default_files = sorted(self.bundle_dir.glob("provisional_config_*.json"))
+        else:
+            self.bundle_dir = self.root / "artifacts/registry"
+            self.model_root = self.root / "artifacts/models"
+            default_files = sorted((self.root / "reports").glob("models_*/provisional_config_*.json"))
+        self.selection_files = list(selection_files) if selection_files is not None else default_files
         self._runs = {}
         self._selected = {}
         self._fallbacks = {}
@@ -102,10 +121,14 @@ class ModelRegistry:
             return m
         require(m.get("mode") in {"cv", "validation"}, "invalid_schema", "Unsupported evaluation mode")
         require(m.get("feature_id") in FEATURES and type(m.get("teencode_enabled")) is bool and type(m.get("context_required")) is bool and (not m["context_required"] or self.tasks[task_id]["entity"] == "comment"), "invalid_schema", "Invalid feature/context configuration")
-        require(isinstance(m.get("hyperparameters"), dict) and isinstance(m.get("model_version"), str) and isinstance(m.get("dictionary_version"), str) and m.get("preprocess_version") == "1.0.0", "invalid_schema", "Unsupported preprocessing or parameters")
+        require(isinstance(m.get("hyperparameters"), dict) and isinstance(m.get("model_version"), str) and isinstance(m.get("dictionary_version"), str) and m.get("preprocess_version") == (self.public_provenance["preprocess_version"] if self.public_provenance else "1.0.0"), "invalid_schema", "Unsupported preprocessing or parameters")
         for k in ("split_version", "cv_version", "dictionary_sha256", "feature_version", "preprocessing_config_sha256"):
             require(sha256(m.get(k)), "invalid_schema", "Missing provenance checksum")
-        require(m["split_version"] == digest(self.root / "data/splits/split_manifest.csv") and m["cv_version"] == digest(self.root / "data/splits/cv_manifest.csv"), "dataset_mismatch", "Split/CV version differs from the locked manifest")
+        if self.public_provenance:
+            require(all(m.get(k) == v for k, v in self.public_provenance.items()),
+                    "dataset_mismatch", "Run differs from the pinned public V5 release")
+        else:
+            require(m["split_version"] == digest(self.root / "data/splits/split_manifest.csv") and m["cv_version"] == digest(self.root / "data/splits/cv_manifest.csv"), "dataset_mismatch", "Split/CV version differs from the locked manifest")
         for key in ("raw_sha256", "processed_sha256"):
             require(isinstance(m.get(key), dict) and m[key] and all(sha256(v) for v in m[key].values()), "invalid_schema", "Missing dataset provenance checksums")
         metrics_path = confined(path.parent / "metrics.json", self.root)
@@ -146,6 +169,13 @@ class ModelRegistry:
         require(c.get("artifact_sha256") == m["artifact_sha256"] and c.get("feature_id") == m["feature_id"] and c.get("params") == m["hyperparameters"] and c.get("imbalance") == m["imbalance_policy"] and c["context"] == m["context_required"] and (c["variant"] == "teencode") == m["teencode_enabled"] and c.get("validation_macro_f1") == m["metrics"]["validation"]["macro_f1"], "selection_mismatch", "Selected configuration does not match metadata")
         for k in ("dataset_version", "split_version", "cv_version", "dictionary_sha256", "preprocess_version", "dictionary_version", "raw_sha256", "processed_sha256", "preprocessing_config_sha256"):
             require(k in document and document[k] == m.get(k), "selection_mismatch", "Selected provenance does not match metadata")
+        if self.public_provenance:
+            require(all(document.get(k) == v for k, v in self.public_provenance.items()) and
+                    document.get("owner") == m["owner"], "selection_mismatch",
+                    "Selection differs from pinned V5 release or owner")
+            cv = m.get("selection_cv", {})
+            require(isinstance(cv, dict) and all(finite_metric(cv.get(k)) for k in ("cv_macro_f1","cv_accuracy","cv_std")),
+                    "selection_mismatch", "Missing valid grouped CV evidence")
         fallback_id = c.get("fallback_validation_run_id")
         if fallback_id is not None:
             fb = self._runs.get(fallback_id)
@@ -161,7 +191,9 @@ class ModelRegistry:
                 require(doc.get("status") == "provisional_pending_team_freeze" and doc.get("test_enabled") is False and isinstance(doc.get("configurations"), list), "invalid_selection", "Only provisional Validation selections accepted")
                 if "combined_report_sha256" in doc:
                     report = confined(path.parent / "combined_report.json", self.root)
-                    require(report.is_file() and digest(report) == doc["combined_report_sha256"], "selection_mismatch", "Combined report checksum mismatch")
+                    # Git on Linux may check out the exact Windows report with LF instead of CRLF.
+                    raw = report.read_bytes() if report.is_file() else b""
+                    require(report.is_file() and report_digest_matches(raw, doc["combined_report_sha256"]), "selection_mismatch", "Combined report checksum mismatch")
                     require(load_json(report).get("provisional_selection") == doc["configurations"], "selection_mismatch", "Selection differs from combined report")
                 for c in doc["configurations"]:
                     try:
@@ -183,7 +215,7 @@ class ModelRegistry:
         if run_id not in self._runs:
             raise RegistryError("run_not_found", "Run not found")
         m = self._runs[run_id]
-        allowed = ("schema_version", "run_id", "model_id", "task_id", "owner", "status", "model_version", "mode", "dataset_version", "split_version", "cv_version", "preprocess_version", "dictionary_version", "dictionary_policy", "dictionary_sha256", "artifact_sha256", "feature_version", "feature_id", "teencode_enabled", "context_required", "low_signal", "imbalance_policy", "seed", "labels", "hyperparameters", "score_type", "metrics", "created_at", "environment")
+        allowed = ("schema_version", "run_id", "model_id", "task_id", "owner", "status", "model_version", "mode", "dataset_version", "dataset_release_sha256", "selection_cv", "synthetic_percent", "split_version", "cv_version", "preprocess_version", "dictionary_version", "dictionary_policy", "dictionary_sha256", "artifact_sha256", "feature_version", "feature_id", "teencode_enabled", "context_required", "low_signal", "imbalance_policy", "seed", "labels", "hyperparameters", "score_type", "metrics", "created_at", "environment")
         result = {k: copy.deepcopy(m[k]) for k in allowed if k in m}
         result["selection_status"] = "provisional" if run_id in self._selected.values() else "experimental"
         result["fallback_run_id"] = self._fallbacks.get((m["model_id"], m["task_id"])) if result["selection_status"] == "provisional" else None
@@ -211,7 +243,7 @@ class ModelRegistry:
 
     def publish(self):
         """Atomically replace generated index only; never write any run directory."""
-        path = confined(self.root / "artifacts/registry/index.json", self.root)
+        path = confined(self.bundle_dir / "index.json", self.root)
         path.parent.mkdir(parents=True, exist_ok=True)
         temp = path.with_name(f"index-{uuid4().hex}.tmp")
         try:
@@ -238,6 +270,11 @@ class ModelRegistry:
             tr, estimator, dictionary = b["features"], b["estimator"], b["dictionary"]
             require((b["model_id"], b["task_id"], b["labels"], b["score_type"]) == (m["model_id"], m["task_id"], m["labels"], m["score_type"]), "bundle_mismatch", "Pipeline identity mismatch")
             require(isinstance(tr, SparseFeatures) and tr.feature_id == m["feature_id"] and tr.variant == ("teencode" if m["teencode_enabled"] else "basic") and tr.context == m["context_required"] and dictionary["dictionary_version"] == m["dictionary_version"], "bundle_mismatch", "Pipeline preprocessing mismatch")
+            if self.public_provenance:
+                from ml.preprocessing.text import independent_seed, load_dictionary
+                require(b.get("dataset_version") == self.public_provenance["dataset_version"] and
+                        dictionary == independent_seed(load_dictionary(self.root / "configs/teencode.json")),
+                        "bundle_mismatch", "V5 preprocessing identity mismatch")
             require(set(estimator.classes_) == set(m["labels"]) and isinstance(estimator, ESTIMATOR_TYPES[self.models[m["model_id"]]["estimator"]]), "bundle_mismatch", "Estimator type or labels mismatch")
             require(all(estimator.get_params().get(k) == v for k, v in m["hyperparameters"].items()) and estimator.n_features_in_ == m["metrics"]["validation"]["feature_dimension"], "bundle_mismatch", "Estimator configuration or dimension mismatch")
         except RegistryError:

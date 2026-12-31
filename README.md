@@ -103,3 +103,9 @@ Khi server FastAPI chạy tại `http://127.0.0.1:8000` (bật CORS cho `http://
 ## Huấn luyện trên V5 công khai
 
 Dữ liệu V5 gồm Train và Validation thật, kèm pool synthetic tách riêng. Xem [cấu trúc dữ liệu, kiểm tra checksum và lệnh huấn luyện A/B/C](data/releases/v5-public-20261231/README.md). [Test V5 có nhãn](data/releases/v5-public-20261231-test/README.md) nằm ở gói đánh giá riêng và chưa được chấm.
+
+### Thành viên C · Kaggle DT/RF trên V5
+
+[Hướng dẫn CPU Kaggle, grouped CV, checkpoint, artifact và registry V5](reports/models_c/V5_KAGGLE.md).
+Chạy đủ 12 cặp bằng `python -m ml.training.v5_tree_forest --jobs 0 --trials 32 --output artifacts/v5_registry`.
+Không fit/tune/evaluate Test; kết quả chọn theo CV Macro F1 và báo Accuracy. Registry V5 tách khỏi snapshot cũ; nhập bundle A/B/C của cùng bản public V5 bằng `python -m ml.registry.v5 --import-bundle <directory>`.
