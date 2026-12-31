@@ -379,3 +379,4 @@ Cả ba hiểu sáu nhiệm vụ và sáu thuật toán ở mức khái niệm, 
 
 - [Dataset V5 và cách chạy CV/Validation chung](data/releases/v5-public-20261231/README.md). Giữ nhóm, split và fold với bản văn bản rút gọn. Synthetic chỉ phía fit. [Gói Test kèm nhãn](data/releases/v5-public-20261231-test/README.md) được công bố riêng cho đánh giá sau freeze.
 - [Bảng kết quả NB/KNN V5 nội bộ](reports/models_a/v5_local_aggregate/README.md). Điểm nội bộ và bản rút gọn được báo riêng.
+- [Tuning V5 cho sentiment và topic](reports/models_a/raw_v5/focus/v5focus02/README.md) và [kiểm tra xác nhận NB/KNN, gồm Comment Role](reports/models_a/raw_v5/overnight/v5night01/README.md). Hai báo cáo dùng Validation nội bộ V5.
