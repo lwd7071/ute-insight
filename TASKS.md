@@ -374,3 +374,8 @@ Cả ba hiểu sáu nhiệm vụ và sáu thuật toán ở mức khái niệm, 
 
 - Tích hợp API, Search, Logistic Regression và SVM của B. Bản tóm tắt TCN và retrieval công khai được tách khỏi dữ liệu rà từng bản ghi.
 - Phát hành [V3 công khai](data/releases/v3-public-20261231/README.md) với Train và Validation, mã nội bộ mới, văn bản rút gọn và 300 dòng synthetic Train-only riêng. Kết quả thực nghiệm V3 cục bộ nằm trong [bảng tổng hợp](reports/models_a/v3_local_aggregate/README.md). Test vẫn khóa.
+
+## Bản V5 công khai cho huấn luyện
+
+- [Dataset V5 và cách chạy CV/Validation chung](data/releases/v5-public-20261231/README.md). Giữ nhóm, split và fold với bản văn bản rút gọn. Synthetic chỉ phía fit. [Gói Test kèm nhãn](data/releases/v5-public-20261231-test/README.md) được công bố riêng cho đánh giá sau freeze.
+- [Bảng kết quả NB/KNN V5 nội bộ](reports/models_a/v5_local_aggregate/README.md). Điểm nội bộ và bản rút gọn được báo riêng.

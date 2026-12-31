@@ -99,3 +99,7 @@ uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Khi server FastAPI chạy tại `http://127.0.0.1:8000` (bật CORS cho `http://localhost:5173` và `http://localhost:3000`), bấm nút làm mới ở góc dưới sidebar Frontend để tự động chuyển sang chế độ `source: api`.
+
+## Huấn luyện trên V5 công khai
+
+Dữ liệu V5 gồm Train và Validation thật, kèm pool synthetic tách riêng. Xem [cấu trúc dữ liệu, kiểm tra checksum và lệnh huấn luyện A/B/C](data/releases/v5-public-20261231/README.md). [Test V5 có nhãn](data/releases/v5-public-20261231-test/README.md) nằm ở gói đánh giá riêng và chưa được chấm.
