@@ -1,6 +1,7 @@
 """Local G1 FastAPI server. Start from repo root: python -m uvicorn backend.app.main:app."""
 from contextlib import asynccontextmanager
 from pathlib import Path
+import os
 from typing import Literal
 
 from fastapi import FastAPI, Query, Request, HTTPException
@@ -113,6 +114,9 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
         return request.app.state.prediction.predict(body)
 
     app.include_router(b_router)
+    configured = os.environ.get("UTE_V5_BUNDLE_DIR")
+    if v5_bundle_dir is None and configured:
+        v5_bundle_dir = root / configured
     app.include_router(v5_router(root, v5_bundle_dir))
     return app
 

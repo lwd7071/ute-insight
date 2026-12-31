@@ -29,7 +29,7 @@ export function CatalogStatus({ catalog, error, loading, refresh }: ReturnType<t
       <div role="status">
         {loading ? "Đang đọc registry V5…" : error ? `Không đọc được registry V5 (${error}). Không sử dụng dữ liệu giả.` : catalog && (
           <>
-            <div className="font-medium">{catalog.dataset_version} · {catalog.selected_count}/36 cặp đã chọn provisional · Test khóa</div>
+            <div className="font-medium">{catalog.registry_profile === "demo_baseline" ? "DEMO (A/C baseline; B tuned replay) · " : ""}{catalog.dataset_version} · {catalog.selected_count}/36 cặp đã chọn provisional · Test khóa</div>
             <div className="font-mono text-[11px] opacity-75">Release {catalog.release_sha256.slice(0, 12)} · Split {catalog.split_version.slice(0, 12)} · CV {catalog.cv_version.slice(0, 12)}</div>
           </>
         )}
@@ -43,6 +43,7 @@ export function RunDetails({ run }: { run: ValidationPerformance }) {
   return <details className="text-[11px]">
     <summary className="cursor-pointer">Run {run.run_id.slice(0, 8)} · {run.feature_id}</summary>
     <div className="break-all font-mono">{run.run_id}</div>
+    {run.model_version?.includes("baseline-demo") && <div className="font-semibold">Baseline demo, chưa phải cấu hình tuning chính thức</div>}
     <div>Train: {run.train_count ?? "—"} · Validation: {run.evaluation_count ?? "—"}</div>
     <div>Synthetic dose: {run.synthetic_percent == null ? "—" : `${run.synthetic_percent}%`} · Context: {run.context_required ? "có" : "không"}</div>
     <div>Grouped CV Macro F1: {percent(run.cv_macro_f1)} · Accuracy: {percent(run.cv_accuracy)}</div>

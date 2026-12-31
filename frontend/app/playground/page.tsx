@@ -91,7 +91,7 @@ export default function PlaygroundPage() {
         <section className="flex flex-col gap-4">
           <div>
             <h2 className="font-headline text-[20px] font-semibold">Kết quả · {result.predictions.filter(p => p.status === "ok").length}/{result.predictions.length} dự đoán thành công</h2>
-            <p className="font-mono text-[11px] break-all">{result.dataset_version} · Split {result.split_version.slice(0, 12)} · CV {result.cv_version.slice(0, 12)} · Test khóa</p>
+            <p className="font-mono text-[11px] break-all">{result.registry_profile === "demo_baseline" ? "DEMO A/C baseline; B tuned replay · " : ""}{result.dataset_version} · Split {result.split_version.slice(0, 12)} · CV {result.cv_version.slice(0, 12)} · Test khóa</p>
             <p className="text-[13px] mt-2">Accuracy và F1 được đo trên toàn bộ Validation của cùng task, không phải độ chính xác của câu này. Điểm xác suất chưa hiệu chuẩn và SVM margin không so sánh trực tiếp. Latency là tiền xử lý + dự đoán, không gồm nạp model/giải thích.</p>
           </div>
           {tasks.map(task => {

@@ -215,6 +215,7 @@ export async function fetchPosts(params?: {
 
 export interface ValidationPerformance {
   run_id: string;
+  model_version?: string | null;
   feature_id: string;
   context_required: boolean;
   accuracy: number | null;
@@ -230,6 +231,7 @@ export interface ValidationPerformance {
 export interface V5Identity {
   dataset_version: string;
   release_sha256: string;
+  registry_profile?: "provisional" | "demo_baseline";
   split_version: string;
   cv_version: string;
   test_locked: true;

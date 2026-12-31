@@ -14,6 +14,7 @@ from .schemas import ModelId, TaskId, PredictRequest, PredictResponse, Predictio
 
 class RunPerformance(BaseModel):
     run_id: str
+    model_version: str | None = None
     feature_id: str
     context_required: bool
     accuracy: float | None = None
@@ -30,7 +31,7 @@ def performance(metadata):
     val = metadata["metrics"]["validation"]
     cv = metadata.get("selection_cv", {})
     return RunPerformance(
-        run_id=metadata["run_id"], feature_id=metadata["feature_id"],
+        run_id=metadata["run_id"], model_version=metadata.get("model_version"), feature_id=metadata["feature_id"],
         context_required=metadata["context_required"],
         **{key: val[key] for key in ("accuracy", "macro_f1", "weighted_f1")
            if finite_metric(val.get(key))},
@@ -54,6 +55,7 @@ class CoverageRow(BaseModel):
 class V5ModelsResponse(BaseModel):
     dataset_version: str
     release_sha256: str
+    registry_profile: Literal["provisional", "demo_baseline"] = "provisional"
     split_version: str
     cv_version: str
     test_locked: Literal[True] = True
@@ -67,6 +69,7 @@ class V5PredictionItem(PredictionItem):
 
 class V5PredictResponse(PredictResponse):
     release_sha256: str
+    registry_profile: Literal["provisional", "demo_baseline"] = "provisional"
     split_version: str
     cv_version: str
     test_locked: Literal[True] = True
@@ -75,7 +78,8 @@ class V5PredictResponse(PredictResponse):
 
 def identity(registry):
     p = registry.public_provenance
-    return dict(dataset_version=p["dataset_version"], release_sha256=p["dataset_release_sha256"],
+    profile = "demo_baseline" if any(m["model_version"].startswith("public-v5-baseline-demo") for m in registry.list_runs() if m.get("model_version")) else "provisional"
+    return dict(dataset_version=p["dataset_version"], release_sha256=p["dataset_release_sha256"], registry_profile=profile,
                 split_version=p["split_version"], cv_version=p["cv_version"])
 
 

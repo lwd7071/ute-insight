@@ -2825,6 +2825,17 @@
             "type": "string",
             "title": "Run Id"
           },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
           "feature_id": {
             "type": "string",
             "title": "Feature Id"
@@ -3635,6 +3646,15 @@
             "type": "string",
             "title": "Release Sha256"
           },
+          "registry_profile": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "demo_baseline"
+            ],
+            "title": "Registry Profile",
+            "default": "provisional"
+          },
           "split_version": {
             "type": "string",
             "title": "Split Version"
@@ -3732,6 +3752,15 @@
           "release_sha256": {
             "type": "string",
             "title": "Release Sha256"
+          },
+          "registry_profile": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "demo_baseline"
+            ],
+            "title": "Registry Profile",
+            "default": "provisional"
           },
           "split_version": {
             "type": "string",

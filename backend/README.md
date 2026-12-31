@@ -118,3 +118,21 @@ Latency measures preprocessing + prediction, excluding artifact load and explana
 Run the frontend from `frontend` with `npm run dev`; open
 `http://localhost:5173/playground`. Model Lab and Evaluation present V5 API metrics
 first, with older snapshot views explicitly labeled legacy.
+
+### Rebuild Owner B from Trí's frozen Public V5 report
+
+After merging `feat/b-v5-logistic-svm`, the Git branch includes results and
+frozen recipes, not executable model files. Refit only the selected recipes
+and comment-only fallbacks, rerun the fixed CV and Validation, and import:
+
+    python -m ml.training.v5_replay_b --output artifacts/v5_b_replay_20270101
+    python -m ml.registry.v5 --import-bundle artifacts/v5_b_replay_20270101
+
+The local replay has its own environment and run IDs. Look at reproduction.json
+for the comparison with Trí's original metrics; never reuse the old artifact hash.
+No Test or retuning is performed.
+
+For a separate demo bundle that contains baseline A/C models, run the API
+with `UTE_V5_BUNDLE_DIR=artifacts/v5_playground_demo`. The API and frontend
+explicitly label baseline-demo runs and the demo profile. Do not import these
+baseline selections into the official `artifacts/v5_registry`.
