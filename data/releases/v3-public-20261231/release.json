@@ -1,0 +1,195 @@
+{
+  "dataset_version": "ute-insight-v3-public-20261231",
+  "compatible_with_local_feature_metrics": false,
+  "test_exported": false,
+  "counts": {
+    "post": {
+      "train": 1464,
+      "validation": 141
+    },
+    "comment": {
+      "train": 7030,
+      "validation": 475
+    },
+    "synthetic_comment_train": 300
+  },
+  "text_policy_by_field": [
+    {
+      "entity": "comment",
+      "split": "train",
+      "field": "text_basic",
+      "outcome": "no_retained_words",
+      "count": 1008
+    },
+    {
+      "entity": "comment",
+      "split": "train",
+      "field": "text_basic",
+      "outcome": "retained_vocabulary",
+      "count": 5987
+    },
+    {
+      "entity": "comment",
+      "split": "train",
+      "field": "text_basic",
+      "outcome": "sensitive_record_text",
+      "count": 35
+    },
+    {
+      "entity": "comment",
+      "split": "train",
+      "field": "text_clean",
+      "outcome": "no_retained_words",
+      "count": 956
+    },
+    {
+      "entity": "comment",
+      "split": "train",
+      "field": "text_clean",
+      "outcome": "retained_vocabulary",
+      "count": 6039
+    },
+    {
+      "entity": "comment",
+      "split": "train",
+      "field": "text_clean",
+      "outcome": "sensitive_record_text",
+      "count": 35
+    },
+    {
+      "entity": "comment",
+      "split": "validation",
+      "field": "text_basic",
+      "outcome": "no_retained_words",
+      "count": 88
+    },
+    {
+      "entity": "comment",
+      "split": "validation",
+      "field": "text_basic",
+      "outcome": "retained_vocabulary",
+      "count": 387
+    },
+    {
+      "entity": "comment",
+      "split": "validation",
+      "field": "text_clean",
+      "outcome": "no_retained_words",
+      "count": 83
+    },
+    {
+      "entity": "comment",
+      "split": "validation",
+      "field": "text_clean",
+      "outcome": "retained_vocabulary",
+      "count": 392
+    },
+    {
+      "entity": "post",
+      "split": "train",
+      "field": "text_basic",
+      "outcome": "no_retained_words",
+      "count": 21
+    },
+    {
+      "entity": "post",
+      "split": "train",
+      "field": "text_basic",
+      "outcome": "retained_vocabulary",
+      "count": 1413
+    },
+    {
+      "entity": "post",
+      "split": "train",
+      "field": "text_basic",
+      "outcome": "sensitive_record_text",
+      "count": 30
+    },
+    {
+      "entity": "post",
+      "split": "train",
+      "field": "text_clean",
+      "outcome": "no_retained_words",
+      "count": 21
+    },
+    {
+      "entity": "post",
+      "split": "train",
+      "field": "text_clean",
+      "outcome": "retained_vocabulary",
+      "count": 1413
+    },
+    {
+      "entity": "post",
+      "split": "train",
+      "field": "text_clean",
+      "outcome": "sensitive_record_text",
+      "count": 30
+    },
+    {
+      "entity": "post",
+      "split": "validation",
+      "field": "text_basic",
+      "outcome": "retained_vocabulary",
+      "count": 139
+    },
+    {
+      "entity": "post",
+      "split": "validation",
+      "field": "text_basic",
+      "outcome": "sensitive_record_text",
+      "count": 2
+    },
+    {
+      "entity": "post",
+      "split": "validation",
+      "field": "text_clean",
+      "outcome": "retained_vocabulary",
+      "count": 139
+    },
+    {
+      "entity": "post",
+      "split": "validation",
+      "field": "text_clean",
+      "outcome": "sensitive_record_text",
+      "count": 2
+    },
+    {
+      "entity": "synthetic",
+      "split": "train",
+      "field": "text_basic",
+      "outcome": "retained_vocabulary",
+      "count": 298
+    },
+    {
+      "entity": "synthetic",
+      "split": "train",
+      "field": "text_basic",
+      "outcome": "sensitive_record_text",
+      "count": 2
+    },
+    {
+      "entity": "synthetic",
+      "split": "train",
+      "field": "text_clean",
+      "outcome": "retained_vocabulary",
+      "count": 298
+    },
+    {
+      "entity": "synthetic",
+      "split": "train",
+      "field": "text_clean",
+      "outcome": "sensitive_record_text",
+      "count": 2
+    }
+  ],
+  "csv_sha256": {
+    "comments.csv": "f44cb424fbdf6777c7619e3fae8a0c393e755674d08f3ac3d7cea1197e7579f8",
+    "cv_manifest.csv": "359bf5640373074e3108c4198c029e29703234d7a2a5c263a07460ddc0530cae",
+    "posts.csv": "4c3aa7a86f862ece0a53c246438b3933640411d96e3216e26ec6ae2ae004fdee",
+    "split_manifest.csv": "689a54f3d3626c9eee3aa1cf6a0bd385c4bc8a97dc72a306cf650105cd8f618b",
+    "synthetic_comments_train.csv": "3a9d53f86f2619a0a9733442bdf557c3c75ae44c3bfdb82aad24cd0e07b3592b",
+    "synthetic_cv_manifest.csv": "89a22686f9b91675ebd4e8907e8c97270cf96ecb36bab445086cdd4a3e27acd0",
+    "synthetic_lineage.csv": "d617686fad06514e26c76f6c32e87651c7d146b6fa5f8e626bc3b13856da1c49"
+  }
+}

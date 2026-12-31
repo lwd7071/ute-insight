@@ -369,3 +369,8 @@ Cả ba hiểu sáu nhiệm vụ và sáu thuật toán ở mức khái niệm, 
 - [ ] G3/G4: tổng hợp registry, kết nối data thật, QA/benchmark/privacy, viết báo cáo/slides/demo.
 
 **Quy tắc cuối:** ba người đều huấn luyện 2 model, mỗi người 12 cặp; dùng chung một training runner và một protocol, tách adapter/config theo owner. Backend và frontend có mock/contract ngay từ đầu để tiến hành song song, không đợi training đạt đủ 36 run. Chỉ tích hợp và mở Test khi đạt gate chung.
+
+## Bản dữ liệu V3 công khai
+
+- Tích hợp API, Search, Logistic Regression và SVM của B. Bản tóm tắt TCN và retrieval công khai được tách khỏi dữ liệu rà từng bản ghi.
+- Phát hành [V3 công khai](data/releases/v3-public-20261231/README.md) với Train và Validation, mã nội bộ mới, văn bản rút gọn và 300 dòng synthetic Train-only riêng. Kết quả thực nghiệm V3 cục bộ nằm trong [bảng tổng hợp](reports/models_a/v3_local_aggregate/README.md). Test vẫn khóa.

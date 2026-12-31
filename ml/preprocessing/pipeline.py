@@ -44,6 +44,24 @@ def split():
 
 def dataset_version():return 'csv-'+hashlib.sha256(json.dumps(raw_hashes(),sort_keys=True).encode()).hexdigest()[:12]
 
+def process_row(raw, manifest, dictionary, settings, preprocess_version):
+    """Apply the configured, deterministic preprocessing to one eligible row."""
+    safe = anonymize(raw['text'])
+    enabled = settings['teencode_enabled']
+    clean, rules = normalize(raw['text'], dictionary, enabled)
+    if clean != normalize(clean, dictionary, enabled)[0]:
+        raise ValueError('Normalization is not idempotent')
+    reason = low_signal(safe)
+    common = {k: v for k, v in raw.items() if k != 'text'}
+    common.update({k: manifest[k] for k in ('duplicate_group_id', 'split_group_id', 'split', 'dataset_version')})
+    return {
+        **common, 'text_display': safe, 'text_basic': safe, 'text_clean': clean,
+        'preprocess_version': preprocess_version, 'dictionary_version': dictionary['dictionary_version'],
+        'is_low_signal': int(bool(reason)), 'low_signal_reason': reason,
+        'marker_only': int(reason == 'marker_only'), 'punctuation_only': int(reason == 'punctuation_only'),
+        'normalization_rule_ids': ';'.join(rules), **features(raw['text'], clean, rules),
+    }
+
 def process():
     before=raw_hashes();data=read_raw();audit(data);version=dataset_version();config=cfg()
     manifest=read_csv(ROOT/'data'/'splits'/'split_manifest.csv');key={(r['entity_type'],r['entity_id']):r for r in manifest}
@@ -52,14 +70,16 @@ def process():
     report={'dataset_version':version,'raw_sha256':before,'dictionary_version':dictionary['dictionary_version'],'dictionary_sha256':digest(dictpath),'preprocess_config_sha256':digest(ROOT/'configs'/'preprocessing.yaml'),'entities':{},'train_only_dictionary_evidence': 'reports/train_teencode_candidates.csv','privacy_limitations':'Automated masking covers phone, email, URLs and explicit @ tags; names embedded in prose and other sensitive identifiers require human review before public release.'}
     for kind,rows in data.items():
         base_rows=[];processed=[];counts=Counter();rule_counts=Counter();split_counts=defaultdict(Counter)
+        base_fields = [key for key in SCHEMAS[kind] if key != 'text']
+        base_fields += ['duplicate_group_id', 'split_group_id', 'split', 'dataset_version', 'text_display', 'text_basic']
         for r in rows:
             eid=entity_id(kind,r);m=key[(kind,eid)];assert m['post_id']==r['post_id'] and m['dataset_version']==version
-            safe=anonymize(r['text']);clean,rules=normalize(r['text'],dictionary,config['text_preprocessing']['teencode_enabled']);assert clean==normalize(clean,dictionary,config['text_preprocessing']['teencode_enabled'])[0],f'Normalization not idempotent: {eid}'
-            reason=low_signal(safe);f=features(r['text'],clean,rules)
-            common={k:v for k,v in r.items() if k!='text'}|{k:m[k] for k in ('duplicate_group_id','split_group_id','split','dataset_version')}
-            base_rows.append(common|{'text_display':safe,'text_basic':safe})
-            processed.append(common|{'text_display':safe,'text_basic':safe,'text_clean':clean,'preprocess_version':'1.0.0','dictionary_version':dictionary['dictionary_version'],'is_low_signal':int(bool(reason)),'low_signal_reason':reason,'marker_only':int(reason=='marker_only'),'punctuation_only':int(reason=='punctuation_only'),'normalization_rule_ids':';'.join(rules)}|f)
-            counts['rows']+=1;counts['normalized_rows']+=int(bool(rules));counts['low_signal_rows']+=int(bool(reason));counts['has_phone']+=f['has_phone'];counts['has_url']+=f['has_url'];counts['has_email']+=f['has_email'];split_counts[m['split']][reason or 'normal']+=1
+            row=process_row(r,m,dictionary,config['text_preprocessing'],config['version'])
+            base_rows.append({key: row[key] for key in base_fields})
+            processed.append(row)
+            rules=row['normalization_rule_ids'].split(';') if row['normalization_rule_ids'] else []
+            reason=row['low_signal_reason']
+            counts['rows']+=1;counts['normalized_rows']+=int(bool(rules));counts['low_signal_rows']+=int(bool(reason));counts['has_phone']+=row['has_phone'];counts['has_url']+=row['has_url'];counts['has_email']+=row['has_email'];split_counts[m['split']][reason or 'normal']+=1
             if m['split']=='train':rule_counts.update(rules)
         stem='posts' if kind=='post' else 'comments';write_csv(ROOT/'data'/'interim'/f'{stem}_cleaned.csv',base_rows);write_csv(ROOT/'data'/'processed'/f'{stem}_processed.csv',processed)
         report['entities'][kind]=dict(counts)|{'low_signal_by_split':{k:dict(v) for k,v in split_counts.items()},'train_rule_counts':dict(rule_counts)}
