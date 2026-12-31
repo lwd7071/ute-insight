@@ -1,0 +1,167 @@
+{
+  "plan": {
+    "dataset_version": "ute-insight-v5-public-20261231",
+    "release_sha256": "917df52c056bf1be737dfb74b189a3f61a614ab57f1d98e983a000ae6f2c0fff",
+    "release_csv_sha256": {
+      "comments.csv": "092104432c1fd253ae394daceb7d7cd4e4358f6d79192dddc899d928e26660ab",
+      "cv_manifest.csv": "1de2776c19177ea15a60afa1488607c245db18f65558f304cefbad50a6f9f390",
+      "posts.csv": "352a56d2afbd5cfbb82fa328bb7e95cfab8cb670a2eefb27f441aa481204b83f",
+      "split_manifest.csv": "08adbfe20ee7ee69de11137296d04fd86f36c59d5270ed6916f41b7efc39fafd",
+      "synthetic_comments_train.csv": "2f41f90f84a32609d84761e9c9e58878e505dd908879c9a4fe0c6496aa211b7b",
+      "synthetic_dose_order.csv": "00b594ede30fd2bf61e7bb14c8085b0935bc35e71a548445f34079990bd713ae",
+      "synthetic_fit_manifest.csv": "bb99c205a4138380f1e9285907fcc68b0b7a7f0d74f8da49f172250b7afecc30",
+      "synthetic_posts_train.csv": "b809e23cb14e7201006ea9e34e5c57f9dc1e98ea1a986deb1cdbfde73825dff7"
+    },
+    "counts": {
+      "post": {
+        "train": 1241,
+        "validation": 266,
+        "synthetic_train_pool": 273
+      },
+      "comment": {
+        "train": 5624,
+        "validation": 1205,
+        "synthetic_train_pool": 2650
+      }
+    },
+    "source_hashes": {
+      "ml\\training\\v5_logistic_svm_b.py": "79e96f09505bc5638daca50d5fe68e338762ebab3601b41ee6be12579d6c38f3",
+      "reports\\models_b\\provisional_config_b.json": "fc221c885da9409bf49249df7ee4898d1ddbe6ea2b7017d2792e1ca3724dedb2",
+      "configs\\experiments.yaml": "c220a588bac5671f09f1a09e6648726398b5ca04e86ce53c6b5691c0533cf78c",
+      "configs\\teencode.json": "279902f0de5979dd91980d3303bd136f55db14f09efe519d2b16f56501833608",
+      "configs\\features.yaml": "3f110b19c47fa5becc45c01a224f1f39585adb335783eaa4630710dbb322f463",
+      "configs\\tasks.yaml": "2baa88fbe4b38e9fc42561b1329b02f31419f808aa56409d29bc173ca8a17db1",
+      "ml\\training\\public_v5.py": "bcfa2e3f6c6823cd1c3bced144f0a66296a2aceb117246ce79b1e604865a926a",
+      "ml\\training\\runner.py": "6a672ff19ec390d2c06512a9284c5a4cf43fd0e732581427acdebea8d3966d9c",
+      "ml\\training\\features.py": "18b11e52df063a79a1ce3d70275b1857f55b1faf0b309da74be80f8fb779c445",
+      "ml\\models\\logistic_regression.py": "3b5fa4206374398cb990afcae8dcc168b707d7c69cf28915f620117a56f32172",
+      "ml\\models\\svm.py": "97b58719f012cb6a7599cdc6cb78bdacfc87ffe987c900a4c4fee1cbb259bb91",
+      "configs\\models\\logistic_regression.yaml": "3938e3279bbe831284e0a4fce51cf5daccd38cd1f7f790f2049bf27f854dffea",
+      "configs\\models\\svm.yaml": "d914bb8d18c887ccfb1e9c3f20461d318ab4149697d08923cb697c262e665321"
+    },
+    "environment": {
+      "python": "3.11.9",
+      "sklearn": "1.9.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "joblib": "1.6.0"
+    },
+    "selection_rule": "Converged; highest mean grouped Train CV Macro F1; lower SD; lower synthetic dose; simpler features; stable ID",
+    "seed": 42,
+    "folds": 3,
+    "max_trials_per_pair": 32,
+    "test_evaluated": false,
+    "synthetic_policy": "fixed capped dose; eligible sentiment samples only; heldout always real",
+    "meta_policy": "derive metadata only from V5 public row text; cannot restore private V1 metadata"
+  },
+  "decisions": [
+    {
+      "model_id": "logistic_regression",
+      "task_id": "post_topic",
+      "v1_fixed": "82c2cb1ab3e984b6",
+      "real": "e63ff9e776e949cf",
+      "augmented": "41bc47b284374c14",
+      "selected": "41bc47b284374c14",
+      "context_fallback": null
+    },
+    {
+      "model_id": "svm",
+      "task_id": "post_topic",
+      "v1_fixed": "cc7089c177432143",
+      "real": "cc7089c177432143",
+      "augmented": "d8dc85b171f65bbd",
+      "selected": "d8dc85b171f65bbd",
+      "context_fallback": null
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "post_sentiment",
+      "v1_fixed": "82c2cb1ab3e984b6",
+      "real": "fb3775c42ca8b77b",
+      "augmented": "43b9f20a0dc3032c",
+      "selected": "fb3775c42ca8b77b",
+      "context_fallback": null
+    },
+    {
+      "model_id": "svm",
+      "task_id": "post_sentiment",
+      "v1_fixed": "7475a1a167a39986",
+      "real": "7475a1a167a39986",
+      "augmented": "566c422333687ad9",
+      "selected": "7475a1a167a39986",
+      "context_fallback": null
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "post_spam",
+      "v1_fixed": "e04de128a6f5b2a2",
+      "real": "2339f5ff12c328d8",
+      "augmented": "4dfbcc4da287ba3f",
+      "selected": "4dfbcc4da287ba3f",
+      "context_fallback": null
+    },
+    {
+      "model_id": "svm",
+      "task_id": "post_spam",
+      "v1_fixed": "c9cd1bc2b162fd9d",
+      "real": "775a0b6f11078e72",
+      "augmented": "7d493ce67f81507c",
+      "selected": "775a0b6f11078e72",
+      "context_fallback": null
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "comment_role",
+      "v1_fixed": "3b4ee8a8a64ad025",
+      "real": "302aef671ce77467",
+      "augmented": "06441aa523ba41a0",
+      "selected": "302aef671ce77467",
+      "context_fallback": null
+    },
+    {
+      "model_id": "svm",
+      "task_id": "comment_role",
+      "v1_fixed": "c78b9a161e7eadf2",
+      "real": "3cbccf11bd926fdf",
+      "augmented": "d480f956ade58e6e",
+      "selected": "3cbccf11bd926fdf",
+      "context_fallback": null
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "comment_sentiment",
+      "v1_fixed": "9d41081b11b8909c",
+      "real": "e63ff9e776e949cf",
+      "augmented": "663992dfac491ede",
+      "selected": "663992dfac491ede",
+      "context_fallback": null
+    },
+    {
+      "model_id": "svm",
+      "task_id": "comment_sentiment",
+      "v1_fixed": "e607d61ac2d34067",
+      "real": "ffd016f9ffa39462",
+      "augmented": "b01ad9b4f8ceb474",
+      "selected": "b01ad9b4f8ceb474",
+      "context_fallback": null
+    },
+    {
+      "model_id": "logistic_regression",
+      "task_id": "comment_spam",
+      "v1_fixed": "ac92970321d703ad",
+      "real": "38eaddf8ecc24985",
+      "augmented": "94c9406e4ad2bd5a",
+      "selected": "94c9406e4ad2bd5a",
+      "context_fallback": "226a3a746904a34e"
+    },
+    {
+      "model_id": "svm",
+      "task_id": "comment_spam",
+      "v1_fixed": "fc359d4e1bec5443",
+      "real": "c78b9a161e7eadf2",
+      "augmented": "ab43c2b23ad2ea80",
+      "selected": "ab43c2b23ad2ea80",
+      "context_fallback": "2ae86acfb558ccc6"
+    }
+  ]
+}
