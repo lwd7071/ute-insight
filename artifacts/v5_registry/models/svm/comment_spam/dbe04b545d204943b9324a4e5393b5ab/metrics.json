@@ -1,0 +1,82 @@
+{
+  "validation": {
+    "accuracy": 0.8655601659751038,
+    "macro_precision": 0.6720767435830957,
+    "macro_recall": 0.7548771121351767,
+    "macro_f1": 0.7001382488479262,
+    "weighted_f1": 0.8784981930129835,
+    "labels": [
+      "0",
+      "1"
+    ],
+    "per_class": {
+      "0": {
+        "precision": 0.954679802955665,
+        "recall": 0.8930875576036866,
+        "f1": 0.9228571428571428,
+        "support": 1085
+      },
+      "1": {
+        "precision": 0.3894736842105263,
+        "recall": 0.6166666666666667,
+        "f1": 0.4774193548387097,
+        "support": 120
+      }
+    },
+    "confusion_matrix": [
+      [
+        969,
+        116
+      ],
+      [
+        46,
+        74
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.8930875576036866,
+        0.10691244239631337
+      ],
+      [
+        0.38333333333333336,
+        0.6166666666666667
+      ]
+    ],
+    "missing_support": [],
+    "spam_precision": 0.3894736842105263,
+    "spam_recall": 0.6166666666666667,
+    "spam_f1": 0.4774193548387097,
+    "roc_auc": 0.8472004608294932,
+    "average_precision": 0.5026838592516423,
+    "fit_time_ms": 500.821198002086,
+    "evaluation_batch_ms": 46.428829002252314,
+    "feature_dimension": 12089,
+    "train_count": 6712,
+    "evaluation_count": 1205,
+    "imbalance_adjustment": {
+      "policy": "none",
+      "original_train_count": 6712,
+      "effective_train_count": 6712,
+      "original_class_counts": {
+        "0": 6122,
+        "1": 590
+      },
+      "effective_class_counts": {
+        "0": 6122,
+        "1": 590
+      },
+      "effective_class_weight_sums": {
+        "0": 6122.0,
+        "1": 590.0
+      }
+    },
+    "real_fit": 5624,
+    "synthetic_fit": 1088,
+    "synthetic_held": 0,
+    "synthetic_ineligible_excluded": 0,
+    "pipeline_size_bytes": 195359
+  },
+  "cv": null,
+  "test": null
+}

@@ -1,0 +1,101 @@
+{
+  "validation": {
+    "accuracy": 0.7631578947368421,
+    "macro_precision": 0.39511621065019126,
+    "macro_recall": 0.43110380116959063,
+    "macro_f1": 0.40372901107050163,
+    "weighted_f1": 0.7840768296077872,
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "per_class": {
+      "negative": {
+        "precision": 0.2727272727272727,
+        "recall": 0.46875,
+        "f1": 0.3448275862068966,
+        "support": 32
+      },
+      "neutral": {
+        "precision": 0.912621359223301,
+        "recall": 0.8245614035087719,
+        "f1": 0.8663594470046083,
+        "support": 228
+      },
+      "positive": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 6
+      }
+    },
+    "confusion_matrix": [
+      [
+        15,
+        12,
+        5
+      ],
+      [
+        40,
+        188,
+        0
+      ],
+      [
+        0,
+        6,
+        0
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.46875,
+        0.375,
+        0.15625
+      ],
+      [
+        0.17543859649122806,
+        0.8245614035087719,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "missing_support": [],
+    "fit_time_ms": 191.52999499783618,
+    "evaluation_batch_ms": 5.563802995311562,
+    "feature_dimension": 453,
+    "train_count": 1241,
+    "evaluation_count": 266,
+    "imbalance_adjustment": {
+      "policy": "none",
+      "original_train_count": 1241,
+      "effective_train_count": 1241,
+      "original_class_counts": {
+        "neutral": 1067,
+        "negative": 149,
+        "positive": 25
+      },
+      "effective_class_counts": {
+        "neutral": 1067,
+        "negative": 149,
+        "positive": 25
+      },
+      "effective_class_weight_sums": {
+        "neutral": 1067.0,
+        "negative": 149.0,
+        "positive": 25.0
+      }
+    },
+    "real_fit": 1241,
+    "synthetic_fit": 0,
+    "synthetic_held": 0,
+    "synthetic_ineligible_excluded": 0,
+    "pipeline_size_bytes": 16945
+  },
+  "cv": null,
+  "test": null
+}

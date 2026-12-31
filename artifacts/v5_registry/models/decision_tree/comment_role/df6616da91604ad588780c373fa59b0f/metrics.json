@@ -1,0 +1,197 @@
+{
+  "validation": {
+    "accuracy": 0.6323651452282157,
+    "macro_precision": 0.6772882657847829,
+    "macro_recall": 0.5806012963925058,
+    "macro_f1": 0.6170888845115263,
+    "weighted_f1": 0.6251972479662223,
+    "labels": [
+      "answer",
+      "follow_up_question",
+      "other_opinion",
+      "thank_you"
+    ],
+    "per_class": {
+      "answer": {
+        "precision": 0.5555555555555556,
+        "recall": 0.4492753623188406,
+        "f1": 0.4967948717948718,
+        "support": 345
+      },
+      "follow_up_question": {
+        "precision": 0.5935828877005348,
+        "recall": 0.5388349514563107,
+        "f1": 0.5648854961832062,
+        "support": 206
+      },
+      "other_opinion": {
+        "precision": 0.6652777777777777,
+        "recall": 0.7676282051282052,
+        "f1": 0.7127976190476191,
+        "support": 624
+      },
+      "thank_you": {
+        "precision": 0.8947368421052632,
+        "recall": 0.5666666666666667,
+        "f1": 0.6938775510204082,
+        "support": 30
+      }
+    },
+    "confusion_matrix": [
+      [
+        155,
+        20,
+        169,
+        1
+      ],
+      [
+        31,
+        111,
+        63,
+        1
+      ],
+      [
+        93,
+        52,
+        479,
+        0
+      ],
+      [
+        0,
+        4,
+        9,
+        17
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.4492753623188406,
+        0.057971014492753624,
+        0.48985507246376814,
+        0.002898550724637681
+      ],
+      [
+        0.15048543689320387,
+        0.5388349514563107,
+        0.3058252427184466,
+        0.0048543689320388345
+      ],
+      [
+        0.14903846153846154,
+        0.08333333333333333,
+        0.7676282051282052,
+        0.0
+      ],
+      [
+        0.0,
+        0.13333333333333333,
+        0.3,
+        0.5666666666666667
+      ]
+    ],
+    "missing_support": [],
+    "fit_time_ms": 247.80946500027312,
+    "evaluation_batch_ms": 15.528434999851015,
+    "feature_dimension": 497,
+    "train_count": 5624,
+    "evaluation_count": 1205,
+    "imbalance_adjustment": {
+      "policy": "none",
+      "original_train_count": 5624,
+      "effective_train_count": 5624,
+      "original_class_counts": {
+        "other_opinion": 2909,
+        "answer": 1612,
+        "follow_up_question": 961,
+        "thank_you": 142
+      },
+      "effective_class_counts": {
+        "other_opinion": 2909,
+        "answer": 1612,
+        "follow_up_question": 961,
+        "thank_you": 142
+      },
+      "effective_class_weight_sums": {
+        "other_opinion": 2909.0,
+        "answer": 1612.0,
+        "follow_up_question": 961.0,
+        "thank_you": 142.0
+      }
+    },
+    "real_fit": 5624,
+    "synthetic_fit": 0,
+    "synthetic_held": 0,
+    "model_structure": {
+      "depth": 40,
+      "n_leaves": 494,
+      "node_count": 987,
+      "n_features_in": 497,
+      "nonzero_importance_count": 170,
+      "top_importances": [
+        {
+          "feature_index": 70,
+          "importance": 0.12985406412079725
+        },
+        {
+          "feature_index": 293,
+          "importance": 0.08425095487239719
+        },
+        {
+          "feature_index": 491,
+          "importance": 0.061706320968007405
+        },
+        {
+          "feature_index": 453,
+          "importance": 0.03285158714901755
+        },
+        {
+          "feature_index": 304,
+          "importance": 0.025777874128705976
+        },
+        {
+          "feature_index": 1,
+          "importance": 0.02552190364842837
+        },
+        {
+          "feature_index": 129,
+          "importance": 0.023373509928953623
+        },
+        {
+          "feature_index": 14,
+          "importance": 0.02111183639141015
+        },
+        {
+          "feature_index": 158,
+          "importance": 0.02060275197529285
+        },
+        {
+          "feature_index": 171,
+          "importance": 0.02012543992137821
+        },
+        {
+          "feature_index": 140,
+          "importance": 0.017965968478517363
+        },
+        {
+          "feature_index": 252,
+          "importance": 0.017541816342145928
+        },
+        {
+          "feature_index": 441,
+          "importance": 0.015218655897125611
+        },
+        {
+          "feature_index": 335,
+          "importance": 0.014664452654609996
+        },
+        {
+          "feature_index": 380,
+          "importance": 0.013864422944990705
+        }
+      ]
+    },
+    "pipeline_size_bytes": 29268
+  },
+  "cv": null,
+  "test": null
+}

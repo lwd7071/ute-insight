@@ -1,0 +1,202 @@
+{
+  "dataset_version": "ute-insight-v5-public-20261231",
+  "dataset_release_sha256": "38cdb9f9dac42866e7dd1b1f9d2ff41695a2eeee85a857af6c5e95f49a597df1",
+  "split_version": "08adbfe20ee7ee69de11137296d04fd86f36c59d5270ed6916f41b7efc39fafd",
+  "cv_version": "1de2776c19177ea15a60afa1488607c245db18f65558f304cefbad50a6f9f390",
+  "dictionary_sha256": "eb0133451296c9c9946dbcd476f6c388aaadf0c151f9698c3c11a319736c6e58",
+  "dictionary_version": "1.0.0-seed-only",
+  "preprocess_version": "public-v5-1.0.0",
+  "raw_sha256": {
+    "posts.csv": "352a56d2afbd5cfbb82fa328bb7e95cfab8cb670a2eefb27f441aa481204b83f",
+    "comments.csv": "092104432c1fd253ae394daceb7d7cd4e4358f6d79192dddc899d928e26660ab"
+  },
+  "processed_sha256": {
+    "comments.csv": "092104432c1fd253ae394daceb7d7cd4e4358f6d79192dddc899d928e26660ab",
+    "cv_manifest.csv": "1de2776c19177ea15a60afa1488607c245db18f65558f304cefbad50a6f9f390",
+    "posts.csv": "352a56d2afbd5cfbb82fa328bb7e95cfab8cb670a2eefb27f441aa481204b83f",
+    "split_manifest.csv": "08adbfe20ee7ee69de11137296d04fd86f36c59d5270ed6916f41b7efc39fafd",
+    "synthetic_comments_train.csv": "2f41f90f84a32609d84761e9c9e58878e505dd908879c9a4fe0c6496aa211b7b",
+    "synthetic_dose_order.csv": "00b594ede30fd2bf61e7bb14c8085b0935bc35e71a548445f34079990bd713ae",
+    "synthetic_fit_manifest.csv": "bb99c205a4138380f1e9285907fcc68b0b7a7f0d74f8da49f172250b7afecc30",
+    "synthetic_posts_train.csv": "b809e23cb14e7201006ea9e34e5c57f9dc1e98ea1a986deb1cdbfde73825dff7"
+  },
+  "feature_version": "ffe3018251e8cf4cbd1e177aae8e6bda5a9bb4a7c4b5831a0887ddd5253e4699",
+  "preprocessing_config_sha256": "197306e2f94f6089b651c823a6cea2039d6a8dc548a99ba14ebb96e25988d15f",
+  "schema_version": 1,
+  "run_id": "893707fe6b3d4fcdba4faa06983526fd",
+  "model_id": "svm",
+  "task_id": "comment_role",
+  "owner": "B",
+  "status": "completed",
+  "mode": "validation",
+  "model_version": "public-v5-1.0.0",
+  "seed": 42,
+  "feature_id": "tfidf_hybrid",
+  "teencode_enabled": false,
+  "context_required": false,
+  "dictionary_policy": "independent_seed",
+  "low_signal": "LS01",
+  "imbalance_policy": "none",
+  "labels": [
+    "answer",
+    "follow_up_question",
+    "other_opinion",
+    "thank_you"
+  ],
+  "hyperparameters": {
+    "C": 0.01,
+    "class_weight": "balanced",
+    "max_iter": 5000,
+    "tol": 0.0001,
+    "dual": "auto",
+    "penalty": "l2",
+    "loss": "squared_hinge"
+  },
+  "score_type": "decision_score",
+  "metrics": {
+    "validation": {
+      "accuracy": 0.6970954356846473,
+      "macro_precision": 0.7265835819793943,
+      "macro_recall": 0.6912287181651893,
+      "macro_f1": 0.7072513199204464,
+      "weighted_f1": 0.697074134765129,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "per_class": {
+        "answer": {
+          "precision": 0.6212534059945504,
+          "recall": 0.6608695652173913,
+          "f1": 0.6404494382022472,
+          "support": 345
+        },
+        "follow_up_question": {
+          "precision": 0.654054054054054,
+          "recall": 0.587378640776699,
+          "f1": 0.618925831202046,
+          "support": 206
+        },
+        "other_opinion": {
+          "precision": 0.7464114832535885,
+          "recall": 0.75,
+          "f1": 0.7482014388489209,
+          "support": 624
+        },
+        "thank_you": {
+          "precision": 0.8846153846153846,
+          "recall": 0.7666666666666667,
+          "f1": 0.8214285714285714,
+          "support": 30
+        }
+      },
+      "confusion_matrix": [
+        [
+          228,
+          16,
+          100,
+          1
+        ],
+        [
+          31,
+          121,
+          53,
+          1
+        ],
+        [
+          107,
+          48,
+          468,
+          1
+        ],
+        [
+          1,
+          0,
+          6,
+          23
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.6608695652173913,
+          0.0463768115942029,
+          0.2898550724637681,
+          0.002898550724637681
+        ],
+        [
+          0.15048543689320387,
+          0.587378640776699,
+          0.25728155339805825,
+          0.0048543689320388345
+        ],
+        [
+          0.17147435897435898,
+          0.07692307692307693,
+          0.75,
+          0.0016025641025641025
+        ],
+        [
+          0.03333333333333333,
+          0.0,
+          0.2,
+          0.7666666666666667
+        ]
+      ],
+      "missing_support": [],
+      "fit_time_ms": 1772.9036069940776,
+      "evaluation_batch_ms": 169.57114200340584,
+      "feature_dimension": 37079,
+      "train_count": 5624,
+      "evaluation_count": 1205,
+      "imbalance_adjustment": {
+        "policy": "none",
+        "original_train_count": 5624,
+        "effective_train_count": 5624,
+        "original_class_counts": {
+          "other_opinion": 2909,
+          "answer": 1612,
+          "follow_up_question": 961,
+          "thank_you": 142
+        },
+        "effective_class_counts": {
+          "other_opinion": 2909,
+          "answer": 1612,
+          "follow_up_question": 961,
+          "thank_you": 142
+        },
+        "effective_class_weight_sums": {
+          "other_opinion": 2909.0,
+          "answer": 1612.0,
+          "follow_up_question": 961.0,
+          "thank_you": 142.0
+        }
+      },
+      "real_fit": 5624,
+      "synthetic_fit": 0,
+      "synthetic_held": 0,
+      "synthetic_ineligible_excluded": 0,
+      "pipeline_size_bytes": 1211244
+    },
+    "cv": null,
+    "test": null
+  },
+  "artifact_path": "pipeline.joblib",
+  "artifact_sha256": "57ea2f6d1bddcfac230d0c7e908ea0cd7f30001b589b25fde7ce9e3b8ffad192",
+  "selection_cv": {
+    "cv_macro_f1": 0.6925830516756792,
+    "cv_accuracy": 0.6659006284833393,
+    "cv_std": 0.023675278626732285
+  },
+  "synthetic_percent": 0,
+  "is_context_fallback": false,
+  "created_at": "2026-12-31T21:18:47.683484+00:00",
+  "environment": {
+    "python": "3.12.13",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  }
+}

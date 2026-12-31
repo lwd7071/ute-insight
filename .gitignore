@@ -10,7 +10,7 @@ data/processed/*
 !data/processed/posts_processed.csv
 !data/processed/comments_processed.csv
 
-# Local artifacts remain ignored except verified inference bundles.
+# Local artifacts remain ignored except verified official V5 inference bundles.
 # Publish model bundles only to an explicitly approved audience; no per-row predictions.
 /artifacts/*
 *.joblib
@@ -23,15 +23,6 @@ data/processed/*
 !/artifacts/v5_registry/models/*/*/*/pipeline.joblib
 !/artifacts/v5_registry/models/*/*/*/metadata.json
 !/artifacts/v5_registry/models/*/*/*/metrics.json
-!/artifacts/v5_playground_demo/
-/artifacts/v5_playground_demo/*
-!/artifacts/v5_playground_demo/provisional_config_[abc].json
-!/artifacts/v5_playground_demo/models/
-/artifacts/v5_playground_demo/models/**
-!/artifacts/v5_playground_demo/models/**/
-!/artifacts/v5_playground_demo/models/*/*/*/pipeline.joblib
-!/artifacts/v5_playground_demo/models/*/*/*/metadata.json
-!/artifacts/v5_playground_demo/models/*/*/*/metrics.json
 
 # Downloaded private owner bundles (may contain held-out prediction rows).
 /ute-v5-*.zip

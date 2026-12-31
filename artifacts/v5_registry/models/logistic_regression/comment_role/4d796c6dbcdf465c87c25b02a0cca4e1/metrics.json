@@ -1,0 +1,129 @@
+{
+  "validation": {
+    "accuracy": 0.6721991701244814,
+    "macro_precision": 0.6967236987955029,
+    "macro_recall": 0.6870468646837896,
+    "macro_f1": 0.6891188881479962,
+    "weighted_f1": 0.6746879979650292,
+    "labels": [
+      "answer",
+      "follow_up_question",
+      "other_opinion",
+      "thank_you"
+    ],
+    "per_class": {
+      "answer": {
+        "precision": 0.5902061855670103,
+        "recall": 0.663768115942029,
+        "f1": 0.6248294679399727,
+        "support": 345
+      },
+      "follow_up_question": {
+        "precision": 0.5982905982905983,
+        "recall": 0.6796116504854369,
+        "f1": 0.6363636363636364,
+        "support": 206
+      },
+      "other_opinion": {
+        "precision": 0.7522441651705566,
+        "recall": 0.6714743589743589,
+        "f1": 0.7095681625740897,
+        "support": 624
+      },
+      "thank_you": {
+        "precision": 0.8461538461538461,
+        "recall": 0.7333333333333333,
+        "f1": 0.7857142857142857,
+        "support": 30
+      }
+    },
+    "confusion_matrix": [
+      [
+        229,
+        20,
+        95,
+        1
+      ],
+      [
+        27,
+        140,
+        38,
+        1
+      ],
+      [
+        131,
+        72,
+        419,
+        2
+      ],
+      [
+        1,
+        2,
+        5,
+        22
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.663768115942029,
+        0.057971014492753624,
+        0.2753623188405797,
+        0.002898550724637681
+      ],
+      [
+        0.13106796116504854,
+        0.6796116504854369,
+        0.18446601941747573,
+        0.0048543689320388345
+      ],
+      [
+        0.20993589743589744,
+        0.11538461538461539,
+        0.6714743589743589,
+        0.003205128205128205
+      ],
+      [
+        0.03333333333333333,
+        0.06666666666666667,
+        0.16666666666666666,
+        0.7333333333333333
+      ]
+    ],
+    "missing_support": [],
+    "fit_time_ms": 750.2819590008585,
+    "evaluation_batch_ms": 39.30876200320199,
+    "feature_dimension": 9831,
+    "train_count": 5624,
+    "evaluation_count": 1205,
+    "imbalance_adjustment": {
+      "policy": "none",
+      "original_train_count": 5624,
+      "effective_train_count": 5624,
+      "original_class_counts": {
+        "other_opinion": 2909,
+        "answer": 1612,
+        "follow_up_question": 961,
+        "thank_you": 142
+      },
+      "effective_class_counts": {
+        "other_opinion": 2909,
+        "answer": 1612,
+        "follow_up_question": 961,
+        "thank_you": 142
+      },
+      "effective_class_weight_sums": {
+        "other_opinion": 2909.0,
+        "answer": 1612.0,
+        "follow_up_question": 961.0,
+        "thank_you": 142.0
+      }
+    },
+    "real_fit": 5624,
+    "synthetic_fit": 0,
+    "synthetic_held": 0,
+    "synthetic_ineligible_excluded": 0,
+    "pipeline_size_bytes": 356142
+  },
+  "cv": null,
+  "test": null
+}

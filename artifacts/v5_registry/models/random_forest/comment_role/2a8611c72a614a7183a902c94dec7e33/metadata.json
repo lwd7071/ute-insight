@@ -1,0 +1,276 @@
+{
+  "dataset_version": "ute-insight-v5-public-20261231",
+  "dataset_release_sha256": "38cdb9f9dac42866e7dd1b1f9d2ff41695a2eeee85a857af6c5e95f49a597df1",
+  "split_version": "08adbfe20ee7ee69de11137296d04fd86f36c59d5270ed6916f41b7efc39fafd",
+  "cv_version": "1de2776c19177ea15a60afa1488607c245db18f65558f304cefbad50a6f9f390",
+  "dictionary_sha256": "eb0133451296c9c9946dbcd476f6c388aaadf0c151f9698c3c11a319736c6e58",
+  "dictionary_version": "1.0.0-seed-only",
+  "preprocess_version": "public-v5-1.0.0",
+  "raw_sha256": {
+    "posts.csv": "352a56d2afbd5cfbb82fa328bb7e95cfab8cb670a2eefb27f441aa481204b83f",
+    "comments.csv": "092104432c1fd253ae394daceb7d7cd4e4358f6d79192dddc899d928e26660ab"
+  },
+  "processed_sha256": {
+    "comments.csv": "092104432c1fd253ae394daceb7d7cd4e4358f6d79192dddc899d928e26660ab",
+    "cv_manifest.csv": "1de2776c19177ea15a60afa1488607c245db18f65558f304cefbad50a6f9f390",
+    "posts.csv": "352a56d2afbd5cfbb82fa328bb7e95cfab8cb670a2eefb27f441aa481204b83f",
+    "split_manifest.csv": "08adbfe20ee7ee69de11137296d04fd86f36c59d5270ed6916f41b7efc39fafd",
+    "synthetic_comments_train.csv": "2f41f90f84a32609d84761e9c9e58878e505dd908879c9a4fe0c6496aa211b7b",
+    "synthetic_dose_order.csv": "00b594ede30fd2bf61e7bb14c8085b0935bc35e71a548445f34079990bd713ae",
+    "synthetic_fit_manifest.csv": "bb99c205a4138380f1e9285907fcc68b0b7a7f0d74f8da49f172250b7afecc30",
+    "synthetic_posts_train.csv": "b809e23cb14e7201006ea9e34e5c57f9dc1e98ea1a986deb1cdbfde73825dff7"
+  },
+  "feature_version": "ffe3018251e8cf4cbd1e177aae8e6bda5a9bb4a7c4b5831a0887ddd5253e4699",
+  "preprocessing_config_sha256": "197306e2f94f6089b651c823a6cea2039d6a8dc548a99ba14ebb96e25988d15f",
+  "schema_version": 1,
+  "run_id": "2a8611c72a614a7183a902c94dec7e33",
+  "model_id": "random_forest",
+  "task_id": "comment_role",
+  "owner": "C",
+  "status": "completed",
+  "mode": "validation",
+  "model_version": "public-v5-1.0.0",
+  "seed": 42,
+  "feature_id": "tfidf_word",
+  "teencode_enabled": true,
+  "context_required": false,
+  "dictionary_policy": "independent_seed",
+  "low_signal": "LS01",
+  "imbalance_policy": "none",
+  "labels": [
+    "answer",
+    "follow_up_question",
+    "other_opinion",
+    "thank_you"
+  ],
+  "hyperparameters": {
+    "n_estimators": 300,
+    "criterion": "log_loss",
+    "max_depth": null,
+    "min_samples_split": 5,
+    "min_samples_leaf": 3,
+    "max_features": 0.15,
+    "class_weight": null,
+    "ccp_alpha": 0.0005,
+    "max_samples": null,
+    "n_jobs": 4
+  },
+  "score_type": "probability_uncalibrated",
+  "metrics": {
+    "validation": {
+      "accuracy": 0.6804979253112033,
+      "macro_precision": 0.729917483949742,
+      "macro_recall": 0.661820280113864,
+      "macro_f1": 0.6891556248331536,
+      "weighted_f1": 0.6731198498093977,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "per_class": {
+        "answer": {
+          "precision": 0.63003663003663,
+          "recall": 0.4985507246376812,
+          "f1": 0.5566343042071198,
+          "support": 345
+        },
+        "follow_up_question": {
+          "precision": 0.7222222222222222,
+          "recall": 0.5679611650485437,
+          "f1": 0.6358695652173914,
+          "support": 206
+        },
+        "other_opinion": {
+          "precision": 0.6827956989247311,
+          "recall": 0.8141025641025641,
+          "f1": 0.7426900584795322,
+          "support": 624
+        },
+        "thank_you": {
+          "precision": 0.8846153846153846,
+          "recall": 0.7666666666666667,
+          "f1": 0.8214285714285714,
+          "support": 30
+        }
+      },
+      "confusion_matrix": [
+        [
+          172,
+          10,
+          162,
+          1
+        ],
+        [
+          20,
+          117,
+          68,
+          1
+        ],
+        [
+          80,
+          35,
+          508,
+          1
+        ],
+        [
+          1,
+          0,
+          6,
+          23
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.4985507246376812,
+          0.028985507246376812,
+          0.46956521739130436,
+          0.002898550724637681
+        ],
+        [
+          0.0970873786407767,
+          0.5679611650485437,
+          0.3300970873786408,
+          0.0048543689320388345
+        ],
+        [
+          0.1282051282051282,
+          0.05608974358974359,
+          0.8141025641025641,
+          0.0016025641025641025
+        ],
+        [
+          0.03333333333333333,
+          0.0,
+          0.2,
+          0.7666666666666667
+        ]
+      ],
+      "missing_support": [],
+      "fit_time_ms": 13911.278714000218,
+      "evaluation_batch_ms": 238.54061500060197,
+      "feature_dimension": 9831,
+      "train_count": 5624,
+      "evaluation_count": 1205,
+      "imbalance_adjustment": {
+        "policy": "none",
+        "original_train_count": 5624,
+        "effective_train_count": 5624,
+        "original_class_counts": {
+          "other_opinion": 2909,
+          "answer": 1612,
+          "follow_up_question": 961,
+          "thank_you": 142
+        },
+        "effective_class_counts": {
+          "other_opinion": 2909,
+          "answer": 1612,
+          "follow_up_question": 961,
+          "thank_you": 142
+        },
+        "effective_class_weight_sums": {
+          "other_opinion": 2909.0,
+          "answer": 1612.0,
+          "follow_up_question": 961.0,
+          "thank_you": 142.0
+        }
+      },
+      "real_fit": 5624,
+      "synthetic_fit": 0,
+      "synthetic_held": 0,
+      "model_structure": {
+        "n_estimators": 300,
+        "mean_depth": 96.29666666666667,
+        "max_depth": 137,
+        "mean_leaves": 372.49333333333334,
+        "mean_nodes": 743.9866666666667,
+        "n_features_in": 9831,
+        "nonzero_importance_count": 1303,
+        "top_importances": [
+          {
+            "feature_index": 5814,
+            "importance": 0.08585780489597866
+          },
+          {
+            "feature_index": 1528,
+            "importance": 0.05659172286764298
+          },
+          {
+            "feature_index": 9748,
+            "importance": 0.05611214862268008
+          },
+          {
+            "feature_index": 1524,
+            "importance": 0.04451801185238436
+          },
+          {
+            "feature_index": 8755,
+            "importance": 0.030281517903672506
+          },
+          {
+            "feature_index": 3275,
+            "importance": 0.02448642419565441
+          },
+          {
+            "feature_index": 2940,
+            "importance": 0.022578658289568346
+          },
+          {
+            "feature_index": 6862,
+            "importance": 0.01875381366045235
+          },
+          {
+            "feature_index": 6433,
+            "importance": 0.018409885551186063
+          },
+          {
+            "feature_index": 2400,
+            "importance": 0.018263208562822302
+          },
+          {
+            "feature_index": 4690,
+            "importance": 0.016997643604760894
+          },
+          {
+            "feature_index": 2718,
+            "importance": 0.015248894452864436
+          },
+          {
+            "feature_index": 3,
+            "importance": 0.013835205588343375
+          },
+          {
+            "feature_index": 1152,
+            "importance": 0.013355449284624718
+          },
+          {
+            "feature_index": 8394,
+            "importance": 0.012486607807428633
+          }
+        ]
+      },
+      "pipeline_size_bytes": 6668207
+    },
+    "cv": null,
+    "test": null
+  },
+  "artifact_path": "pipeline.joblib",
+  "artifact_sha256": "59a477a88f3b4b0011eea304b3869e300be0f742e016b0d878cad20e6e453476",
+  "selection_cv": {
+    "candidate_id": "244d5680ee0f4ad6",
+    "cv_macro_f1": 0.6850865178531386,
+    "cv_accuracy": 0.6696290288153682,
+    "cv_std": 0.010927837447519548
+  },
+  "synthetic_percent": 0,
+  "is_context_fallback": false,
+  "created_at": "2026-12-31T20:53:37.629132+00:00",
+  "environment": {
+    "python": "3.13.16",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  }
+}

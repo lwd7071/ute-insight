@@ -1,0 +1,101 @@
+{
+  "validation": {
+    "accuracy": 0.7319502074688796,
+    "macro_precision": 0.4845087395654379,
+    "macro_recall": 0.4988457577789965,
+    "macro_f1": 0.48884129237564217,
+    "weighted_f1": 0.7401370374572612,
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "per_class": {
+      "negative": {
+        "precision": 0.2774566473988439,
+        "recall": 0.3779527559055118,
+        "f1": 0.32,
+        "support": 127
+      },
+      "neutral": {
+        "precision": 0.8597430406852249,
+        "recall": 0.8261316872427984,
+        "f1": 0.8426023084994754,
+        "support": 972
+      },
+      "positive": {
+        "precision": 0.3163265306122449,
+        "recall": 0.29245283018867924,
+        "f1": 0.30392156862745096,
+        "support": 106
+      }
+    },
+    "confusion_matrix": [
+      [
+        48,
+        69,
+        10
+      ],
+      [
+        112,
+        803,
+        57
+      ],
+      [
+        13,
+        62,
+        31
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.3779527559055118,
+        0.5433070866141733,
+        0.07874015748031496
+      ],
+      [
+        0.11522633744855967,
+        0.8261316872427984,
+        0.05864197530864197
+      ],
+      [
+        0.12264150943396226,
+        0.5849056603773585,
+        0.29245283018867924
+      ]
+    ],
+    "missing_support": [],
+    "fit_time_ms": 1207.6094090007246,
+    "evaluation_batch_ms": 54.382662012358196,
+    "feature_dimension": 12024,
+    "train_count": 6672,
+    "evaluation_count": 1205,
+    "imbalance_adjustment": {
+      "policy": "none",
+      "original_train_count": 6672,
+      "effective_train_count": 6672,
+      "original_class_counts": {
+        "negative": 1051,
+        "positive": 928,
+        "neutral": 4693
+      },
+      "effective_class_counts": {
+        "negative": 1051,
+        "positive": 928,
+        "neutral": 4693
+      },
+      "effective_class_weight_sums": {
+        "negative": 1051.0,
+        "positive": 928.0,
+        "neutral": 4693.0
+      }
+    },
+    "real_fit": 5624,
+    "synthetic_fit": 1048,
+    "synthetic_held": 0,
+    "synthetic_ineligible_excluded": 40,
+    "pipeline_size_bytes": 363453
+  },
+  "cv": null,
+  "test": null
+}

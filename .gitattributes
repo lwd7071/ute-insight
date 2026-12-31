@@ -2,3 +2,6 @@
 data/raw/*.csv -text
 data/processed/*.csv -text
 data/releases/**/*.csv -text
+
+# Published fitted pipelines must preserve exact SHA-256 across checkouts.
+*.joblib binary

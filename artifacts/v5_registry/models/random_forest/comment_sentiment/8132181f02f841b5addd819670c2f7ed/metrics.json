@@ -1,0 +1,171 @@
+{
+  "validation": {
+    "accuracy": 0.733609958506224,
+    "macro_precision": 0.48189630984171217,
+    "macro_recall": 0.5009752085787786,
+    "macro_f1": 0.4858084988014863,
+    "weighted_f1": 0.7418489919754343,
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "per_class": {
+      "negative": {
+        "precision": 0.2962962962962963,
+        "recall": 0.4409448818897638,
+        "f1": 0.35443037974683544,
+        "support": 127
+      },
+      "neutral": {
+        "precision": 0.865301724137931,
+        "recall": 0.8261316872427984,
+        "f1": 0.8452631578947368,
+        "support": 972
+      },
+      "positive": {
+        "precision": 0.2840909090909091,
+        "recall": 0.2358490566037736,
+        "f1": 0.25773195876288657,
+        "support": 106
+      }
+    },
+    "confusion_matrix": [
+      [
+        56,
+        62,
+        9
+      ],
+      [
+        115,
+        803,
+        54
+      ],
+      [
+        18,
+        63,
+        25
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.4409448818897638,
+        0.4881889763779528,
+        0.07086614173228346
+      ],
+      [
+        0.1183127572016461,
+        0.8261316872427984,
+        0.05555555555555555
+      ],
+      [
+        0.16981132075471697,
+        0.5943396226415094,
+        0.2358490566037736
+      ]
+    ],
+    "missing_support": [],
+    "fit_time_ms": 7548.611891998007,
+    "evaluation_batch_ms": 356.7686610003875,
+    "feature_dimension": 11274,
+    "train_count": 6168,
+    "evaluation_count": 1205,
+    "imbalance_adjustment": {
+      "policy": "none",
+      "original_train_count": 6168,
+      "effective_train_count": 6168,
+      "original_class_counts": {
+        "negative": 817,
+        "positive": 716,
+        "neutral": 4635
+      },
+      "effective_class_counts": {
+        "negative": 817,
+        "positive": 716,
+        "neutral": 4635
+      },
+      "effective_class_weight_sums": {
+        "negative": 817.0,
+        "positive": 716.0,
+        "neutral": 4635.0
+      }
+    },
+    "real_fit": 5624,
+    "synthetic_fit": 544,
+    "synthetic_held": 0,
+    "model_structure": {
+      "n_estimators": 500,
+      "mean_depth": 40.0,
+      "max_depth": 40,
+      "mean_leaves": 138.536,
+      "mean_nodes": 276.072,
+      "n_features_in": 11274,
+      "nonzero_importance_count": 1473,
+      "top_importances": [
+        {
+          "feature_index": 1710,
+          "importance": 0.04850348002294247
+        },
+        {
+          "feature_index": 1705,
+          "importance": 0.04390345275834901
+        },
+        {
+          "feature_index": 6676,
+          "importance": 0.03101163242087194
+        },
+        {
+          "feature_index": 6523,
+          "importance": 0.025438196920051857
+        },
+        {
+          "feature_index": 4494,
+          "importance": 0.0232434441455598
+        },
+        {
+          "feature_index": 11179,
+          "importance": 0.01617477492802742
+        },
+        {
+          "feature_index": 3647,
+          "importance": 0.015085382032269883
+        },
+        {
+          "feature_index": 4629,
+          "importance": 0.013508206874661435
+        },
+        {
+          "feature_index": 9378,
+          "importance": 0.013419068769396351
+        },
+        {
+          "feature_index": 308,
+          "importance": 0.01317493876692232
+        },
+        {
+          "feature_index": 5376,
+          "importance": 0.013105917760252946
+        },
+        {
+          "feature_index": 6744,
+          "importance": 0.01297400897601844
+        },
+        {
+          "feature_index": 5832,
+          "importance": 0.012635650250212342
+        },
+        {
+          "feature_index": 1589,
+          "importance": 0.012485968728448779
+        },
+        {
+          "feature_index": 2007,
+          "importance": 0.012254419009730216
+        }
+      ]
+    },
+    "pipeline_size_bytes": 4508089
+  },
+  "cv": null,
+  "test": null
+}
