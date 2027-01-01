@@ -275,3 +275,35 @@ export function predictV5(body: PredictRequest) {
     method: "POST", body: JSON.stringify(body),
   }, 120000);
 }
+
+export interface ModelSearchHit extends SearchHit {
+  post_id: string;
+  split: "train" | "validation";
+  labels: { topic?: string; comment_role?: string; sentiment: string; is_spam: string };
+  post_labels: { topic?: string; sentiment: string; is_spam: string };
+  cosine_score: number;
+  topic_affinity: number | null;
+}
+export type ModelSearchLists = { post: ModelSearchHit[]; comment: ModelSearchHit[] };
+export interface ModelSearchGroup {
+  model_id: string;
+  model_version?: string;
+  status: "ok" | "unavailable";
+  query_topic?: string;
+  results: ModelSearchLists;
+  error?: string;
+}
+export interface ModelSearchResponse {
+  query: string;
+  corpus_version: string;
+  corpus_counts: {post:number;comment:number};
+  candidate_counts: {post:number;comment:number};
+  label_source: "gold";
+  top_k: number;
+  baseline: ModelSearchLists;
+  models: ModelSearchGroup[];
+  test_locked: true;
+}
+export function compareSearch(body: SearchRequest & {model_ids:string[]}) {
+  return requestJson<ModelSearchResponse>("/v5/model-search",{method:"POST",body:JSON.stringify(body)},120000);
+}
