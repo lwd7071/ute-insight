@@ -12,6 +12,7 @@ from .corpus import Corpus
 from .prediction import PredictionService
 from .routes_b import router as b_router
 from .routes_v5 import create_router as v5_router
+from .model_search import create_router as model_search_router
 from .search import SearchService
 from .schemas import (HealthResponse, PostsResponse, PredictRequest, PredictResponse, SearchRequest, SearchResponse, ValidationErrorResponse)
 
@@ -118,6 +119,7 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
     if v5_bundle_dir is None and configured:
         v5_bundle_dir = root / configured
     app.include_router(v5_router(root, v5_bundle_dir))
+    app.include_router(model_search_router(root, v5_bundle_dir))
     return app
 
 app = create_app()

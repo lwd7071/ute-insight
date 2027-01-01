@@ -141,3 +141,9 @@ run và `provisional_config_*.json` tương ứng. Chúng có thể được ph�
 kênh riêng của nhóm sau khi xác minh quyền truy cập; `predictions.csv` không cần
 cho inference và vẫn bị Git ignore. Không load joblib không tin cậy.
 Các mô hình baseline demo không phải kết quả tuning chính thức.
+
+## Smart Search: model-assisted retrieval
+
+`POST /api/v1/v5/model-search` compares selected post-topic pipelines on one real Train/Validation corpus, with a TF-IDF cosine baseline. The lexical index is fit on real Train only. Each model independently predicts relative topic profiles for the query and the parent posts of the same top 100 lexical candidates per entity; the ranking multiplies lexical similarity (with optional answer boost) by `0.65 + 0.35 * topic_affinity`. Topic affinity averages query preference for the parent's gold topic and cosine similarity between the model's query/parent topic profiles. SVM margins are normalized within each profile, not treated as calibrated probabilities. Zero lexical matches are never fabricated. Results show original dataset labels, not classifier predictions. Top K is per entity; Test and synthetic rows are not searched. Public checkout uses the public V5 release and available verified registry pipelines. The local demo may inject private V6 visible data and locally verified topic pipelines without publishing them. Mixed dataset versions are identified per model; these are classifier-assisted rankings, not six independently trained retrieval models. Manual relevance judgments are query-specific and do not establish an independent relevance benchmark.
+
+`GET /api/v1/v5/search-stats` summarizes the same searchable real corpus, per-split counts and visible gold label distributions. Test counts are null unless an aggregate audit is supplied; no Test payload is opened.
