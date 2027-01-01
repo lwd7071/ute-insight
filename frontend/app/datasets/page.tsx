@@ -56,13 +56,14 @@ export default function DatasetsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <span className="text-[12px] font-mono text-light-tertiary dark:text-dark-tertiary">
-          Dataset Explorer · version {DATASET_OVERVIEW.datasetVersion} · source: {dataSource}
-        </span>
-        <h1 className="font-headline text-[28px] font-bold">Dataset Explorer</h1>
-        <p className="text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Xem mẫu dữ liệu đã chuẩn hóa và ẩn danh (<code className="font-mono">[PHONE]</code>, <code className="font-mono">[EMAIL]</code>, <code className="font-mono">[URL]</code>, <code className="font-mono">[TAG]</code>). Không hiển thị dữ liệu thô chứa PII.
+        <h1 className="font-headline text-[28px] font-bold">Mẫu dữ liệu lưu trữ</h1>
+        <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          {dataSource === "mock" ? "Mẫu minh họa" : "Train + Validation"} · Dữ liệu đã ẩn danh · Test khóa
         </p>
+        <details className="text-sm">
+          <summary className="w-fit cursor-pointer">Nguồn dữ liệu</summary>
+          <p className="break-all font-mono text-xs" translate="no">{DATASET_OVERVIEW.datasetVersion} · {dataSource}</p>
+        </details>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -71,6 +72,7 @@ export default function DatasetsPage() {
             <button
               key={f}
               type="button"
+              aria-pressed={entityFilter === f}
               onClick={() => setEntityFilter(f)}
               className={
                 entityFilter === f
@@ -85,7 +87,9 @@ export default function DatasetsPage() {
             type="text"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            placeholder="Lọc nội dung (Train + Val)..."
+            name="dataset_filter"
+            aria-label="Lọc nội dung"
+            placeholder="Lọc nội dung…"
             className="rounded-lg bg-light-surface dark:bg-dark-surface px-3 py-1.5 text-[13px] border border-light-outline-variant dark:border-dark-outline-variant"
           />
           <span className="text-[12px] font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant">
