@@ -10,10 +10,13 @@ interface SearchSplit {
 }
 
 type LabelCounts = Record<string, number>;
+type EntityCounts = { post: number; comment: number };
 
 export interface SearchStats {
   corpus_version: string;
-  visible_counts: { post: number; comment: number };
+  visible_counts: EntityCounts;
+  raw_counts?: EntityCounts | null;
+  outside_counts?: EntityCounts | null;
   splits: { post: SearchSplit; comment: SearchSplit };
   visible_groups: number;
   group_overlap: number;

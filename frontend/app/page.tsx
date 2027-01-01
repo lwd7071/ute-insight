@@ -51,12 +51,14 @@ export default function OverviewPage() {
         </dl>
         {data && <details className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
           <summary className="w-fit cursor-pointer">Phân chia dữ liệu</summary>
-          <dl className="mt-2 grid gap-1">
+          <dl className="mt-2 grid gap-2">
             {([["post", "Bài viết"], ["comment", "Bình luận"]] as const).map(([entity, label]) => {
               const split = data.splits[entity];
-              return <div key={entity} className="flex flex-wrap gap-x-2">
-                <dt className="font-medium">{label}</dt>
-                <dd>Train {number.format(split.train)} · Validation {number.format(split.validation)} · Test khóa{split.test == null ? "" : ` (${number.format(split.test)})`}</dd>
+              const raw = data.raw_counts?.[entity];
+              const outside = data.outside_counts?.[entity];
+              return <div key={entity} className="grid gap-0.5">
+                <dt className="font-medium">{label}{raw == null ? "" : ` · Tổng nguồn ${number.format(raw)}`}</dt>
+                <dd>Train {number.format(split.train)} · Validation {number.format(split.validation)} · Test khóa{split.test == null ? "" : ` (${number.format(split.test)})`}{outside == null ? "" : ` · Ngoài tập đã chốt ${number.format(outside)}`}</dd>
               </div>;
             })}
             <div className="flex flex-wrap gap-x-2"><dt className="font-medium">Nhóm trùng giữa các tập</dt><dd>{number.format(data.group_overlap)}</dd></div>
