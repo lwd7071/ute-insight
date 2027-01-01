@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { loadLocalOverview } from "../lib/localData";
-import { DATASET_OVERVIEW, MODEL_MATRIX, TASK_LIST } from "../mocks/uteInsightMock";
+import { DATASET_OVERVIEW } from "../mocks/uteInsightMock";
+import { LatestModelMatrix, LiveCoverage } from "../components/LatestModelMatrix";
 
 export const dynamic = "force-dynamic";
 
@@ -14,21 +15,6 @@ export default function OverviewPage() {
         splits: local.splits,
       }
     : DATASET_OVERVIEW;
-
-  const matrix = MODEL_MATRIX.map((m) => {
-    const realRuns = local.best_runs[m.id];
-    if (!realRuns) return m;
-    const merged: Record<string, number | null> = { ...m.metrics };
-    for (const t of TASK_LIST) {
-      if (realRuns[t.id]) merged[t.id] = realRuns[t.id].macro_f1;
-    }
-    return { ...m, status: "completed_val" as const, metrics: merged };
-  });
-
-  const completedPairs = matrix.reduce(
-    (sum, m) => sum + Object.values(m.metrics).filter((v) => v !== null).length,
-    0,
-  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -67,27 +53,27 @@ export default function OverviewPage() {
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           {
-            label: "Bài viết (Posts)",
+            label: "Bài viết (kho tìm kiếm)",
             value: overview.postsTotal.toLocaleString("vi-VN"),
             sub: `Train ${overview.splits.post.train} · Val ${overview.splits.post.validation} · Test ${overview.splits.post.test}`,
             icon: "article",
           },
           {
-            label: "Bình luận (Comments)",
+            label: "Bình luận (kho tìm kiếm)",
             value: overview.commentsTotal.toLocaleString("vi-VN"),
             sub: `Train ${overview.splits.comment.train} · Val ${overview.splits.comment.validation} · Test ${overview.splits.comment.test}`,
             icon: "forum",
           },
           {
-            label: "Nhóm chia tập (Groups)",
+            label: "Nhóm chia tập (kho tìm kiếm)",
             value: overview.splitGroups.toLocaleString("vi-VN"),
             sub: "0 overlap · 31 accepted duplicates",
             icon: "hub",
           },
           {
             label: "Cặp Model-Task (Val)",
-            value: `${completedPairs} / 36`,
-            sub: local.available ? "Đọc trực tiếp từ artifacts/models" : "Mock · Test locked (G2)",
+            value: <LiveCoverage />,
+            sub: "Registry trực tiếp · Test khóa",
             icon: "model_training",
           },
         ].map((kpi) => (
@@ -109,67 +95,7 @@ export default function OverviewPage() {
         ))}
       </section>
 
-      {/* Quick Matrix Preview */}
-      <section className="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container-low p-5 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="font-headline text-[18px] font-semibold">Tiến độ 6 họ thuật toán × 6 nhiệm vụ</h2>
-            <p className="text-[13px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Hiển thị Validation Macro F1 thực của Owner C; các ô chưa có artifact ghi rõ trạng thái <code className="font-mono">planned</code>.
-            </p>
-          </div>
-          <Link
-            href="/models"
-            className="text-[13px] font-medium text-light-primary dark:text-dark-primary hover:underline"
-          >
-            Xem Model Lab →
-          </Link>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-[13px] border-collapse">
-            <thead>
-              <tr className="border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                <th className="py-2.5 pr-4 font-medium">Model (Owner)</th>
-                {TASK_LIST.map((t) => (
-                  <th key={t.id} className="py-2.5 px-3 font-medium">
-                    {t.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {matrix.map((m) => (
-                <tr
-                  key={m.id}
-                  className="border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30 last:border-0"
-                >
-                  <td className="py-2.5 pr-4 font-medium">
-                    <Link href={`/models/${m.id}`} className="hover:text-light-primary dark:hover:text-dark-primary">
-                      {m.name} <span className="font-mono text-[11px] opacity-70">({m.owner})</span>
-                    </Link>
-                  </td>
-                  {TASK_LIST.map((t) => {
-                    const val = m.metrics[t.id];
-                    return (
-                      <td key={t.id} className="py-2.5 px-3 font-mono">
-                        {val !== null ? (
-                          <span className="px-2 py-0.5 rounded-md bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">
-                            {val.toFixed(4)}
-                          </span>
-                        ) : (
-                          <span className="text-light-on-surface-variant/60 dark:text-dark-on-surface-variant/60 text-[12px]">
-                            planned
-                          </span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <LatestModelMatrix />
     </div>
   );
 }
