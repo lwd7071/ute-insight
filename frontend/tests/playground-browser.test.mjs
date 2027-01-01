@@ -1,0 +1,141 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fixtureResponse, identity, modelIds, postTasks } from "./fixtures/playground.mjs";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright-core");
+const baseUrl = process.env.PLAYGROUND_TEST_URL ?? "http://127.0.0.1:4179";
+
+async function openPlayground(t, viewport = { width: 1440, height: 960 }) {
+  const browser = await chromium.launch({ executablePath: process.env.PLAYGROUND_TEST_CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport });
+  page.setDefaultTimeout(7000);
+  const requests = [];
+  await page.route("**/api/v1/**", async route => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith("/v5/predict") && request.method() === "POST") {
+      const body = request.postDataJSON();
+      requests.push(body);
+      await route.fulfill({ json: fixtureResponse(body) });
+    } else if (path.endsWith("/v5/models")) {
+      await route.fulfill({ json: { ...identity, selected_count: 0, items: [] } });
+    } else {
+      await route.fulfill({ json: { status: "ok" } });
+    }
+  });
+  await page.goto(`${baseUrl}/playground`, { waitUntil: "domcontentloaded" });
+  await page.getByText(/TEST FIXTURE ONLY.*0\/36/).waitFor();
+  return { page, requests };
+}
+
+async function compare(page) {
+  await page.getByRole("button", { name: "Chạy so sánh" }).click();
+  await page.getByRole("tab", { name: "Tất cả", selected: true }).waitFor();
+}
+
+test("all six result tabs reuse one prediction POST, including keyboard navigation", async t => {
+  const { page, requests } = await openPlayground(t);
+  const text = "Đầu vào kiểm thử";
+  await page.getByRole("textbox", { name: "Văn bản cần dự đoán" }).fill(text);
+  await page.getByRole("button", { name: "Chọn tất cả" }).click();
+  await compare(page);
+  const tabs = page.getByRole("tab");
+  assert.deepEqual(await tabs.allTextContents(), ["Tất cả", "NB", "KNN", "SVM", "LR", "DT", "RF"]);
+  await page.getByText("9/18 dự đoán thành công").waitFor();
+  const all = page.getByRole("tab", { name: "Tất cả" });
+  await all.focus();
+  await all.press("ArrowLeft");
+  const rf = page.getByRole("tab", { name: "RF", selected: true });
+  assert.equal(await rf.evaluate(node => node === document.activeElement), true);
+  await page.getByRole("tabpanel").getByText("Cao nhất trong 3 model có F1").first().waitFor();
+  await rf.press("Home");
+  await all.press("ArrowRight");
+  const nb = page.getByRole("tab", { name: "NB", selected: true });
+  await nb.waitFor();
+  await page.getByRole("tabpanel").getByText("3/6 model thành công", { exact: false }).first().waitFor();
+  assert.equal(await page.getByRole("tabpanel").getByText("Cao nhất trong", { exact: false }).count(), 0);
+
+  for (const [tab, expected] of [
+    ["KNN", "Chưa sẵn sàng"], ["SVM", "Lỗi dự đoán"], ["LR", "API không trả kết quả"],
+    ["DT", `Fixture · ${text}`], ["RF", `Fixture · ${text}`],
+  ]) {
+    await page.getByRole("tab", { name: tab }).click();
+    await page.getByRole("tabpanel", { name: tab }).getByText(expected, { exact: true }).first().waitFor();
+    assert.equal(requests.length, 1);
+  }
+  await all.click();
+  await page.getByRole("tabpanel", { name: "Tất cả" }).getByRole("table").first().waitFor();
+  assert.equal(requests.length, 1);
+  assert.deepEqual(requests[0], {
+    text, entity_type: "post", model_ids: modelIds,
+    task_ids: postTasks, selection: "compare", include_explanation: true,
+  });
+  if (process.env.PLAYGROUND_TEST_SCREENSHOTS) {
+    await page.getByRole("heading", { name: "Kết quả so sánh" }).evaluate(node => node.scrollIntoView());
+    await page.screenshot({ path: join(process.env.PLAYGROUND_TEST_SCREENSHOTS, "playground-fixture-light.png") });
+  }
+});
+
+test("form edits invalidate the previous run, with a new subset and context on rerun", async t => {
+  const { page, requests } = await openPlayground(t);
+  await compare(page);
+  assert.deepEqual(await page.getByRole("tab").allTextContents(), ["Tất cả", "DT", "RF"]);
+  await page.getByRole("tab", { name: "RF" }).click();
+
+  async function expectStale(requestCount) {
+    await page.getByText(/Đã thay đổi đầu vào hoặc cấu hình/).waitFor();
+    assert.equal(await page.getByRole("tab").count(), 0);
+    assert.equal(requests.length, requestCount);
+  }
+
+  await page.getByRole("textbox", { name: "Văn bản cần dự đoán" }).fill("Văn bản mới");
+  await expectStale(1);
+  await compare(page);
+  assert.equal(await page.getByRole("tabpanel").getByText("Fixture · Văn bản mới", { exact: true }).count(), 6);
+  await page.getByRole("button", { name: "Bình luận", exact: true }).click();
+  await expectStale(2);
+  await compare(page);
+  await page.getByRole("heading", { name: "Comment Role" }).waitFor();
+  await page.getByRole("textbox", { name: /Nội dung bài viết gốc/ }).fill("Bài viết gốc mới");
+  await expectStale(3);
+  await compare(page);
+  assert.equal(requests[3].parent_text, "Bài viết gốc mới");
+  await page.getByRole("button", { name: /Decision Tree \(C\)/ }).click();
+  await expectStale(4);
+  await compare(page);
+  assert.deepEqual(await page.getByRole("tab").allTextContents(), ["Tất cả", "RF"]);
+  assert.deepEqual(requests[4].model_ids, ["random_forest"]);
+  await page.getByRole("checkbox", { name: /Giải thích NB\/KNN/ }).uncheck();
+  await expectStale(5);
+});
+
+test("mobile dark theme keeps tabs reachable and the table scroll within its region", async t => {
+  const { page, requests } = await openPlayground(t, { width: 360, height: 800 });
+  await page.getByRole("button", { name: "Đổi giao diện", exact: true }).click();
+  assert.equal(await page.locator("html").evaluate(node => node.classList.contains("dark")), true);
+  const text = page.getByRole("textbox", { name: "Văn bản cần dự đoán" });
+  await text.fill("Đầu vào kiểm thử");
+  await page.getByRole("button", { name: "Chọn tất cả" }).click();
+  await compare(page);
+  const all = page.getByRole("tab", { name: "Tất cả" });
+  await all.press("End");
+  const rf = page.getByRole("tab", { name: "RF", selected: true });
+  const bounds = await rf.boundingBox();
+  assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 360);
+  assert.equal(await rf.evaluate(node => getComputedStyle(node).backgroundColor), "rgb(149, 170, 255)");
+  await page.getByRole("tabpanel", { name: "RF" }).getByRole("heading", { name: "Random Forest" }).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  if (process.env.PLAYGROUND_TEST_SCREENSHOTS) {
+    await page.getByRole("heading", { name: "Kết quả so sánh" }).evaluate(node => node.scrollIntoView());
+    await page.screenshot({ path: join(process.env.PLAYGROUND_TEST_SCREENSHOTS, "playground-fixture-mobile-dark.png") });
+  }
+  await all.click();
+  const tableRegion = page.getByRole("region", { name: "Post Topic" });
+  assert.ok(await tableRegion.evaluate(node => node.scrollWidth > node.clientWidth));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.equal(requests.length, 1);
+});
