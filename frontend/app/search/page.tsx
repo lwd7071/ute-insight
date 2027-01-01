@@ -6,10 +6,6 @@ import { compareSearch, type ModelSearchHit, type ModelSearchResponse, type Mode
 const MODELS = [{id:"naive_bayes",label:"NB"},{id:"knn",label:"KNN"},{id:"logistic_regression",label:"LR"},
   {id:"svm",label:"SVM"},{id:"decision_tree",label:"DT"},{id:"random_forest",label:"RF"}];
 const PROMPTS = ["Nhập môn lập trình", "Đăng ký học phần học kỳ hè", "Điểm rèn luyện"];
-const LABELS: Record<string,string> = {study:"Học tập",academic_affairs:"Học vụ",buying_selling:"Mua bán",daily_life:"Đời sống",
-  events:"Sự kiện",other:"Khác",positive:"Tích cực",negative:"Tiêu cực",neutral:"Trung tính",answer:"Trả lời",
-  follow_up_question:"Hỏi thêm",thank_you:"Cảm ơn",other_opinion:"Ý kiến khác"};
-const label = (s?:string) => s ? LABELS[s] ?? s : "";
 const tabs = [{id:"baseline",label:"TF-IDF"},...MODELS];
 const surface = "rounded-2xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container-low";
 const muted = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
@@ -27,10 +23,10 @@ function Hit({item,rank,judgments,onJudge}:{item:ModelSearchHit;rank:number;judg
     </div>
     <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{item.text}</p>
     <div className="flex gap-1.5 flex-wrap text-xs" aria-label="Nhãn gốc">
-      {[label(item.labels.topic??item.labels.comment_role),label(item.labels.sentiment),item.labels.is_spam==="1"?"Spam":"Không spam"].map(x=><span key={x} className="rounded-full px-2.5 py-1 bg-light-surface-container dark:bg-dark-surface-container">{x}</span>)}
+      {[item.labels.topic??item.labels.comment_role,item.labels.sentiment,`is_spam: ${item.labels.is_spam}`].filter(Boolean).map(x=><span key={x} className="rounded-full px-2.5 py-1 bg-light-surface-container dark:bg-dark-surface-container">{x}</span>)}
       <span className={muted+" self-center"}>Nhãn gốc</span>
     </div>
-    {item.doc_type==="comment"&&item.parent_text&&<details className="rounded-lg p-2.5 bg-light-surface dark:bg-dark-surface text-xs"><summary className="cursor-pointer font-medium">Bài viết gốc · {label(item.post_labels.topic)}</summary><p className="mt-2 whitespace-pre-wrap break-words leading-relaxed">{item.parent_text}</p></details>}
+    {item.doc_type==="comment"&&item.parent_text&&<details className="rounded-lg p-2.5 bg-light-surface dark:bg-dark-surface text-xs"><summary className="cursor-pointer font-medium">Bài viết gốc · {item.post_labels.topic}</summary><p className="mt-2 whitespace-pre-wrap break-words leading-relaxed">{item.parent_text}</p></details>}
     <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
       <span className={muted}>Cosine {item.cosine_score.toFixed(4)}{item.topic_affinity!=null&&" · Topic "+item.topic_affinity.toFixed(2)}</span>
       <div className="flex items-center gap-1" role="group" aria-label="Đánh giá mức liên quan">
@@ -96,11 +92,11 @@ export default function SmartSearchPage() {
       </div>
       <div className={surface+" p-3 overflow-x-auto"}>
         <table className="w-full text-sm min-w-[500px] text-left"><thead><tr><th className="p-2">Model</th><th className="p-2">Topic truy vấn</th><th className="p-2">Đã đánh giá</th><th className="p-2">Tỷ lệ liên quan*</th></tr></thead>
-          <tbody>{tabs.map(t=>{const m=result.models.find(m=>m.model_id===t.id);const list=t.id==="baseline"?result.baseline:m?.results;const all=list?hits(list):[];const judged=all.filter(r=>hitKey(r) in judgments).length;const relevant=all.filter(r=>judgments[hitKey(r)]===true).length;return <tr key={t.id} className={"border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 "+(active===t.id?"font-semibold":"")}><th className="p-2"><button type="button" onClick={()=>setActive(t.id)} className="underline underline-offset-2">{t.label}</button></th><td className="p-2">{t.id==="baseline"?"—":m?.status==="ok"?label(m.query_topic):"Chưa sẵn sàng"}</td><td className="p-2 tabular-nums">{judged}/{all.length}</td><td className="p-2 tabular-nums">{all.length>0&&judged===all.length?(100*relevant/all.length).toFixed(0)+"%":"—"}</td></tr>})}</tbody>
+          <tbody>{tabs.map(t=>{const m=result.models.find(m=>m.model_id===t.id);const list=t.id==="baseline"?result.baseline:m?.results;const all=list?hits(list):[];const judged=all.filter(r=>hitKey(r) in judgments).length;const relevant=all.filter(r=>judgments[hitKey(r)]===true).length;return <tr key={t.id} className={"border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 "+(active===t.id?"font-semibold":"")}><th className="p-2"><button type="button" onClick={()=>setActive(t.id)} className="underline underline-offset-2">{t.label}</button></th><td className="p-2">{t.id==="baseline"?"—":m?.status==="ok"?m.query_topic:"Chưa sẵn sàng"}</td><td className="p-2 tabular-nums">{judged}/{all.length}</td><td className="p-2 tabular-nums">{all.length>0&&judged===all.length?(100*relevant/all.length).toFixed(0)+"%":"—"}</td></tr>})}</tbody>
         </table><p className={muted+" text-xs px-2 mt-1"}>* Tỷ lệ liên quan trên danh sách đã trả về, chỉ hiện khi đánh giá đủ; không phải benchmark chung.</p>
       </div>
       {active!=="baseline"&&selected?.status!=="ok"?<p className="text-sm">{selected?.error??"Mô hình chưa sẵn sàng."}</p>:current&&<>
-        <div className="flex flex-wrap gap-2 justify-between items-center"><h3 className="font-semibold">{tabs.find(t=>t.id===active)?.label} {selected?.query_topic&&"· "+label(selected.query_topic)}</h3><span className={muted+" text-xs"}>{active==="baseline"?"TF-IDF thuần":selected?.model_version}</span></div>
+        <div className="flex flex-wrap gap-2 justify-between items-center"><h3 className="font-semibold">{tabs.find(t=>t.id===active)?.label} {selected?.query_topic&&"· "+selected.query_topic}</h3><span className={muted+" text-xs"}>{active==="baseline"?"TF-IDF thuần":selected?.model_version}</span></div>
         <div className={submittedMode==="post_and_comment"?"grid lg:grid-cols-2 gap-4":"grid gap-4"}>
           {(["post","comment"] as const).filter(kind=>submittedMode==="post_and_comment"||submittedMode===kind+"_only").map(kind=><section key={kind} className="min-w-0 flex flex-col gap-3"><h4 className="font-semibold">{kind==="post"?"Bài viết":"Bình luận"} · {current[kind].length}</h4>{current[kind].length===0?<p className={muted+" text-sm"}>Không tìm thấy kết quả phù hợp.</p>:current[kind].map((item,i)=><Hit key={hitKey(item)} item={item} rank={i+1} judgments={judgments} onJudge={judge}/>)}</section>)}
         </div>
