@@ -175,10 +175,18 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
         idx = index()
         counts = {kind: len(rows) for kind, rows in idx.rows.items()}
         test_counts = {kind: None for kind in counts}
+        outside_counts = None
+        raw_counts = None
         if private_audit_report:
             audit = json.loads(Path(private_audit_report).read_text(encoding="utf-8"))
             if not audit["test_scored"]:
-                test_counts = {kind: audit["coverage_by_cohort"]["test." + kind] for kind in counts}
+                cohort = audit["coverage_by_cohort"]
+                test_counts = {kind: cohort["test." + kind] for kind in counts}
+                outside_counts = {kind: sum(n for key,n in cohort.items() if key.endswith("."+kind)
+                                           and not key.startswith(("train.","validation.","test."))) for kind in counts}
+                raw_counts = {kind: counts[kind] + test_counts[kind] + outside_counts[kind] for kind in counts}
+                if sum(raw_counts.values()) != audit["reviewed_real_ids"]:
+                    raise ValueError("Raw inventory aggregate differs from audit")
         splits = {kind: {**{part: sum(row["split"] == part for row in rows) for part in ("train", "validation")},
                          "test": test_counts[kind]} for kind, rows in idx.rows.items()}
         fields = {"post": ("topic", "sentiment", "is_spam"), "comment": ("comment_role", "sentiment", "is_spam")}
@@ -187,7 +195,7 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
         return dict(corpus_version=idx.version, visible_counts=counts, splits=splits,
                     visible_groups=len(idx.groups["train"] | idx.groups["validation"]),
                     group_overlap=len(idx.groups["train"] & idx.groups["validation"]),
-                    label_counts=labels, test_locked=True)
+                    label_counts=labels, raw_counts=raw_counts, outside_counts=outside_counts, test_locked=True)
 
     @router.post("/model-search")
     def search(req: ModelSearchRequest):
