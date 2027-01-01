@@ -12,7 +12,7 @@ from pydantic import Field
 from ml.inference.core import prepare_row
 from ml.preprocessing.data import read_csv
 from ml.preprocessing.feature_pipeline import vectorizers
-from ml.preprocessing.public_v5_a import public_text
+from ml.preprocessing.public_v5_a import PRIVATE
 from ml.preprocessing.text import independent_seed, load_dictionary, normalize
 from ml.registry import ModelRegistry
 from ml.registry.v5 import RELEASE, provenance
@@ -86,8 +86,10 @@ class ModelSearchIndex:
         for kind, row, version in rows:
             versions.add(version)
             self.groups[row["split"]].add(row["split_group_id"])
-            # Apply conservative display projection even to the local demo corpus.
-            text = public_text(safe_text(row["text_basic"]))[0]
+            # Public release is already projected; local content stays masked by the
+            # existing corpus sanitizer. Suppress explicitly sensitive contexts.
+            original = row["text_basic"]
+            text = "[redacted]" if PRIVATE.search(original) else safe_text(original)
             if not text or text == "[redacted]":
                 text = "[redacted]"
             labels = SearchLabels(topic=row.get("topic"), comment_role=row.get("comment_role"),
@@ -114,7 +116,7 @@ class ModelSearchIndex:
     def clean(self, text):
         return normalize(text, self.dictionary)[0]
     def candidates(self, req):
-        query = public_text(safe_text(req.query))[0]
+        query = "[redacted]" if PRIVATE.search(req.query) else safe_text(req.query)
         q = self.vectorizer.transform([self.clean(query)])
         output = {"post": [], "comment": []}
         if not query or query == "[redacted]" or not q.nnz:
