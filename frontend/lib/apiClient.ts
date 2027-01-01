@@ -106,6 +106,7 @@ export interface PostsListItem {
 export interface PostsListResponse {
   items: PostsListItem[];
   total: number;
+  dataset_version?: string;
 }
 
 async function requestJson<T>(
@@ -208,9 +209,7 @@ export async function fetchPosts(params?: {
   if (params?.q) query.set("q", params.q);
   if (params?.limit) query.set("limit", String(params.limit));
   const qs = query.toString() ? `?${query.toString()}` : "";
-  const remote = await requestJson<PostsListResponse>(`/posts${qs}`, { method: "GET" });
-  if (remote.ok) return remote;
-  return requestLocalJson<PostsListResponse>(`/api/local/posts${qs}`, { method: "GET" });
+  return requestJson<PostsListResponse>(`/v5/dataset-records${qs}`, { method: "GET" }, 30000);
 }
 
 export interface ValidationPerformance {
@@ -226,12 +225,15 @@ export interface ValidationPerformance {
   evaluation_count: number | null;
   train_count: number | null;
   synthetic_percent: number | null;
+  labels?: string[] | null;
+  per_class?: Record<string, { precision: number; recall: number; f1: number; support: number }> | null;
+  confusion_matrix?: number[][] | null;
 }
 
 export interface V5Identity {
   dataset_version: string;
   release_sha256: string;
-  registry_profile?: "provisional" | "demo_baseline";
+  registry_profile?: "provisional" | "demo_baseline" | "v6_local" | "mixed_versions";
   split_version: string;
   cv_version: string;
   test_locked: true;

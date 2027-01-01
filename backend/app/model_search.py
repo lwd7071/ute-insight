@@ -7,7 +7,7 @@ import json
 
 import httpx
 import numpy as np
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import Field
 from ml.inference.core import prepare_row
 from ml.preprocessing.data import read_csv
@@ -197,6 +197,25 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
                     group_overlap=len(idx.groups["train"] & idx.groups["validation"]),
                     label_counts=labels, raw_counts=raw_counts, outside_counts=outside_counts, test_locked=True)
 
+    @router.get("/dataset-records")
+    def dataset_records(entity: str = "all", q: str = Query("", max_length=2000),
+                        limit: int = Query(60, ge=1, le=200), offset: int = Query(0, ge=0)):
+        if entity not in ("all", "post", "comment"):
+            raise HTTPException(422, "Invalid entity")
+        idx = index()
+        needle = q.strip().casefold()
+        records = []
+        for kind, rows in idx.rows.items():
+            if entity not in ("all", kind):
+                continue
+            for row in rows:
+                text = row["text"]
+                if needle and needle not in text.casefold():
+                    continue
+                records.append(dict(id=row["doc_id"], entity=kind, post_id=row["post_id"], split=row["split"],
+                                    text_basic=text, text_clean=idx.clean(text), **row["labels"]))
+        return dict(items=records[offset:offset+limit], total=len(records), dataset_version=idx.version, test_locked=True)
+
     @router.post("/model-search")
     def search(req: ModelSearchRequest):
         if req.label_source != "gold" or req.offset != 0:
@@ -212,7 +231,7 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
         for model in dict.fromkeys(req.model_ids):
             group = {"model_id": model, "status": "unavailable", "results": {"post": [], "comment": []}}
             try:
-                if private_topic_url and model in ("naive_bayes", "knn"):
+                if private_topic_url:
                     response = httpx.post(private_topic_url, json={"model_id": model, "query": req.query, "texts": docs}, timeout=60)
                     response.raise_for_status()
                     profile = response.json()

@@ -25,3 +25,17 @@ def test_current_public_corpus_real_and_disjoint():
     assert not hits["post"] and hits["comment"]
     assert all(r["label_source"]=="gold" and r["cosine_score"]>0 and r["labels"]["is_spam"]=="0"
                and r["post_labels"]["is_spam"]=="0" for r in hits["comment"])
+
+
+def test_dataset_records_uses_visible_search_corpus():
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from backend.app.model_search import create_router
+    app=FastAPI();app.include_router(create_router(ROOT))
+    client=TestClient(app)
+    stats=client.get("/api/v1/v5/search-stats").json()
+    for entity in ("post","comment"):
+        data=client.get("/api/v1/v5/dataset-records",params={"entity":entity,"limit":3}).json()
+        assert data["dataset_version"]==stats["corpus_version"] and data["total"]==stats["visible_counts"][entity]
+        assert len(data["items"])==3 and all(row["split"] in {"train","validation"} and row["entity"]==entity for row in data["items"])
+    assert client.get("/api/v1/v5/dataset-records?entity=invalid").status_code==422

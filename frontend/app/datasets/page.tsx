@@ -1,24 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchPosts, type DataSource } from "../../lib/apiClient";
-import { DATASET_OVERVIEW, SAMPLE_RECORDS, type SampleRecord } from "../../mocks/uteInsightMock";
+import { fetchPosts } from "../../lib/apiClient";
+import { type SampleRecord } from "../../mocks/uteInsightMock";
 
 export default function DatasetsPage() {
   const [entityFilter, setEntityFilter] = useState<"all" | "post" | "comment">("all");
   const [viewMode, setViewMode] = useState<"clean" | "basic">("clean");
   const [searchText, setSearchText] = useState("");
-  const [records, setRecords] = useState<SampleRecord[]>(SAMPLE_RECORDS);
-  const [totalCount, setTotalCount] = useState<number>(SAMPLE_RECORDS.length);
-  const [dataSource, setDataSource] = useState<DataSource>("mock");
+  const [records, setRecords] = useState<SampleRecord[]>([]);
+  const [totalCount, setTotalCount] = useState<number>(0);
+  const [version, setVersion] = useState<string | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
+      setStatus("loading");
       const res = await fetchPosts({ entity: entityFilter, q: searchText.trim(), limit: 60 });
       if (cancelled) return;
-      if (res.ok && res.data && res.data.items.length > 0) {
-        setDataSource(res.source);
+      if (res.ok && res.data) {
+        setVersion(res.data.dataset_version ?? null);
+        setStatus("ready");
         setTotalCount(res.data.total);
         setRecords(
           res.data.items.map((item) => ({
@@ -35,14 +38,11 @@ export default function DatasetsPage() {
             },
           })),
         );
-      } else if (res.ok && res.data && res.data.total === 0) {
-        setDataSource(res.source);
+      } else {
+        setStatus("error");
+        setVersion(null);
         setTotalCount(0);
         setRecords([]);
-      } else {
-        setDataSource("mock");
-        setTotalCount(SAMPLE_RECORDS.length);
-        setRecords(SAMPLE_RECORDS);
       }
     }
     void load();
@@ -56,13 +56,13 @@ export default function DatasetsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <h1 className="font-headline text-[28px] font-bold">Mẫu dữ liệu lưu trữ</h1>
+        <h1 className="font-headline text-[28px] font-bold">Dataset</h1>
         <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          {dataSource === "mock" ? "Mẫu minh họa" : "Train + Validation"} · Dữ liệu đã ẩn danh · Test khóa
+          {status === "loading" ? "Loading..." : status === "error" ? "Data unavailable" : `${version ?? ""} · Train + Validation`} · Test locked
         </p>
         <details className="text-sm">
           <summary className="w-fit cursor-pointer">Nguồn dữ liệu</summary>
-          <p className="break-all font-mono text-xs" translate="no">{DATASET_OVERVIEW.datasetVersion} · {dataSource}</p>
+          <p className="break-all font-mono text-xs" translate="no">{version ?? "-"}</p>
         </details>
       </div>
 

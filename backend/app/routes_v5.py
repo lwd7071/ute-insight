@@ -1,5 +1,9 @@
 """Public V5 model endpoints, isolated from the legacy corpus and search."""
 from functools import lru_cache
+from uuid import uuid4
+import httpx
+from urllib.parse import urlparse
+from ml.inference.core import agreement
 from pathlib import Path
 from typing import Literal
 
@@ -15,6 +19,9 @@ from .schemas import ModelId, TaskId, PredictRequest, PredictResponse, Predictio
 class RunPerformance(BaseModel):
     run_id: str
     model_version: str | None = None
+    dataset_version: str | None = None
+    macro_precision: float | None = None
+    macro_recall: float | None = None
     feature_id: str
     context_required: bool
     accuracy: float | None = None
@@ -25,6 +32,9 @@ class RunPerformance(BaseModel):
     evaluation_count: int | None = None
     train_count: int | None = None
     synthetic_percent: int | None = None
+    labels: list[str] | None = None
+    per_class: dict[str, dict[str, float | int]] | None = None
+    confusion_matrix: list[list[int]] | None = None
 
 
 def performance(metadata):
@@ -32,14 +42,15 @@ def performance(metadata):
     cv = metadata.get("selection_cv", {})
     return RunPerformance(
         run_id=metadata["run_id"], model_version=metadata.get("model_version"), feature_id=metadata["feature_id"],
-        context_required=metadata["context_required"],
-        **{key: val[key] for key in ("accuracy", "macro_f1", "weighted_f1")
+        context_required=metadata["context_required"], dataset_version=metadata.get("dataset_version"),
+        **{key: val[key] for key in ("accuracy", "macro_f1", "weighted_f1", "macro_precision", "macro_recall")
            if finite_metric(val.get(key))},
         **{key: cv[key] for key in ("cv_macro_f1", "cv_accuracy")
            if finite_metric(cv.get(key))},
         **{key: val[key] for key in ("evaluation_count", "train_count")
            if type(val.get(key)) is int and val[key] >= 0},
         synthetic_percent=metadata.get("synthetic_percent"),
+        labels=val.get("labels"), per_class=val.get("per_class"), confusion_matrix=val.get("confusion_matrix"),
     )
 
 
@@ -55,7 +66,7 @@ class CoverageRow(BaseModel):
 class V5ModelsResponse(BaseModel):
     dataset_version: str
     release_sha256: str
-    registry_profile: Literal["provisional", "demo_baseline"] = "provisional"
+    registry_profile: Literal["provisional", "demo_baseline", "v6_local"] = "provisional"
     split_version: str
     cv_version: str
     test_locked: Literal[True] = True
@@ -69,7 +80,7 @@ class V5PredictionItem(PredictionItem):
 
 class V5PredictResponse(PredictResponse):
     release_sha256: str
-    registry_profile: Literal["provisional", "demo_baseline"] = "provisional"
+    registry_profile: Literal["provisional", "demo_baseline", "v6_local"] = "provisional"
     split_version: str
     cv_version: str
     test_locked: Literal[True] = True
@@ -83,7 +94,22 @@ def identity(registry):
                 split_version=p["split_version"], cv_version=p["cv_version"])
 
 
-def create_router(root: Path, bundle_dir: Path | None = None):
+def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str | None = None):
+    if worker_url:
+        url = urlparse(worker_url)
+        if url.scheme != "http" or url.hostname != "127.0.0.1" or url.username or url.password or url.path not in ("", "/") or url.query or url.fragment or not url.port:
+            raise ValueError("V6 worker must be an explicit loopback HTTP port")
+        worker_url = worker_url.rstrip("/")
+
+    def local_v6(path, body=None):
+        try:
+            with httpx.Client(timeout=90) as client:
+                response = client.get(worker_url+path) if body is None else client.post(worker_url+path,json=body)
+                response.raise_for_status()
+                return response.json()
+        except (httpx.HTTPError, ValueError):
+            raise HTTPException(503,"Local V6 worker unavailable.")
+
     router = APIRouter(prefix="/api/v1/v5", tags=["Public V5 models"])
 
     @lru_cache(maxsize=1)
@@ -96,6 +122,12 @@ def create_router(root: Path, bundle_dir: Path | None = None):
 
     @router.get("/models", response_model=V5ModelsResponse)
     def models():
+        if worker_url:
+            catalog=local_v6("/models")
+            rows=[CoverageRow(**row) for row in catalog.pop("items")]
+            if len(rows)!=36 or any(row.selected is None or row.selected.dataset_version!=catalog["dataset_version"] for row in rows):
+                raise HTTPException(503,"Incomplete V6 registry.")
+            return V5ModelsResponse(**catalog, selected_count=len(rows),items=rows)
         r = service().registry
         rows = []
         for row in r.coverage():
@@ -107,6 +139,13 @@ def create_router(root: Path, bundle_dir: Path | None = None):
 
     @router.post("/predict", response_model=V5PredictResponse)
     def predict(body: PredictRequest):
+        if worker_url:
+            if body.selection!="compare":
+                raise HTTPException(422,"Use compare for this local V6 demo.")
+            catalog=local_v6("/models"); catalog.pop("items")
+            result=local_v6("/predict",body.model_dump(mode="json"))
+            result.update(request_id=uuid4().hex,entity_type=body.entity_type,agreement_by_task=agreement(result["predictions"]))
+            return V5PredictResponse(**{**result,**catalog})
         s = service()
         result = s.predict_payload(body)
         # Every metric belongs to the effective run, including context fallbacks.

@@ -15,7 +15,8 @@ export default function PlaygroundPage() {
   const catalogState = useV5Catalog();
   const [entity, setEntity] = useState<"post" | "comment">("post");
   const [parentText, setParentText] = useState("");
-  const [includeExplanation, setIncludeExplanation] = useState(true);
+  const [includeExplanation, setIncludeExplanation] = useState(false);
+  const canExplain = !!catalogState.catalog && catalogState.catalog.registry_profile !== "v6_local";
   const [text, setText] = useState("Mn ơi cho e hỏi khi nào mở đăng ký hp học kỳ hè ạ?");
   const [selectedModels, setSelectedModels] = useState<string[]>(["decision_tree", "random_forest"]);
   const [isRunning, setIsRunning] = useState(false);
@@ -38,7 +39,7 @@ export default function PlaygroundPage() {
     setIsRunning(true);
     const request: PredictRequest = {
       text: text.trim(), entity_type: entity, model_ids: selectedModels,
-      task_ids: tasks.map(t => t.id), selection: "compare", include_explanation: includeExplanation,
+      task_ids: tasks.map(t => t.id), selection: "compare", include_explanation: canExplain && includeExplanation,
       ...(entity === "comment" && parentText.trim() ? { parent_text: parentText.trim() } : {}),
     };
     try {
@@ -79,10 +80,10 @@ export default function PlaygroundPage() {
           })}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <details className="min-w-0 text-sm">
+          {canExplain && <details className="min-w-0 text-sm">
             <summary className={`w-fit cursor-pointer rounded py-2 ${focus}`}>Tùy chọn nâng cao</summary>
             <label className="flex min-h-10 cursor-pointer items-center gap-2"><input name="include_explanation" type="checkbox" checked={includeExplanation} onChange={e => { setIncludeExplanation(e.target.checked); invalidate(); }} className={focus} />Giải thích NB/KNN</label>
-          </details>
+          </details>}
           <button type="button" onClick={() => void handleRunPredict()} disabled={isRunning || !text.trim() || selectedModels.length === 0} className={`min-h-11 w-full rounded-xl bg-light-primary px-5 font-semibold text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 sm:w-auto dark:bg-dark-primary dark:text-dark-on-primary dark:hover:bg-dark-primary-container ${focus}`}>{isRunning ? "Đang dự đoán…" : "Chạy so sánh"}</button>
         </div>
       </fieldset>

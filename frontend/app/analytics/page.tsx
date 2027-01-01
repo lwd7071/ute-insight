@@ -37,6 +37,10 @@ export default function AnalyticsPage() {
           {[
             { title: "Chủ đề bài viết", counts: data.label_counts.post.topic },
             { title: "Vai trò bình luận", counts: data.label_counts.comment.comment_role },
+            { title: "Post Sentiment", counts: data.label_counts.post.sentiment },
+            { title: "Comment Sentiment", counts: data.label_counts.comment.sentiment },
+            { title: "Post Spam", counts: data.label_counts.post.is_spam },
+            { title: "Comment Spam", counts: data.label_counts.comment.is_spam },
           ].map(({ title, counts }) => {
             const { total, slices } = distribution(counts);
             return total > 0 ? <DonutChart key={title} title={title} totalLabel="Train + Val" totalValue={total} slices={slices} /> :
