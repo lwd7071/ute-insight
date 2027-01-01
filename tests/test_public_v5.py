@@ -80,3 +80,22 @@ def test_v5_test_release_separate_from_training():
                 assert not any(p.search(row[field]) for p in (RISK,SECRET,SOURCE_ID,PRIVATE))
     test_manifest=read_csv(test_path/"test_manifest.csv")
     assert len(test_manifest)==1472 and {r["entity_id"] for r in test_manifest}=={r["entity_id"] for rows in gold.values() for r in rows}
+
+
+def test_v6_public_overlay_preserves_split_text_and_fit_only_eligibility():
+    from ml.training.public_v5 import PUBLIC_V6, VERSION_V6
+    v5, v6=PublicV5(),PublicV5(PUBLIC_V6)
+    assert v6.version == VERSION_V6
+    for before, after in ((v5.real,v6.real),(v5.synthetic,v6.synthetic)):
+        for kind in before:
+            assert set(before[kind]) == set(after[kind])
+            for eid, row in before[kind].items():
+                new=after[kind][eid]
+                assert all(new[field]==row[field] for field in ("post_id","split_group_id","split","text_basic","text_clean"))
+    tasks=registries()[0]
+    dictionary=independent_seed(load_dictionary(ROOT/"configs/teencode.json"))
+    for tid,n in (("post_sentiment",266),("comment_sentiment",1205)):
+        task=tasks[tid]; fit,held,counts=v6.partitions(tid,task,context=False,dictionary=dictionary,fold=None,synthetic_percent=0)
+        assert len(held)==n and counts["synthetic_held"]==0
+        assert all(v6.real[task["entity"]][x["entity_id"]]["sentiment_eligible"]=="1" for x in fit)
+        assert len(fit)==sum(r["split"]=="train" and r["sentiment_eligible"]=="1" for r in v6.real[task["entity"]].values())

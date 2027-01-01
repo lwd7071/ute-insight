@@ -17,6 +17,8 @@ from ml.training.imbalance import SUPPORTED
 from ml.training.runner import fit_evaluate
 
 PUBLIC_V5=ROOT/"data/releases/v5-public-20261231"
+PUBLIC_V6=ROOT/"data/releases/v6-public-20270101"
+VERSION_V6="ute-insight-v6-public-20270101"
 FEATURES=("tfidf_word","tfidf_char","tfidf_hybrid")
 
 
@@ -24,7 +26,8 @@ class PublicV5:
     def __init__(self, directory=PUBLIC_V5):
         self.directory=directory
         self.manifest=json.loads((directory/"release.json").read_text(encoding="utf-8"))
-        require(self.manifest["dataset_version"]==VERSION and self.manifest["test_exported"] is False,
+        self.version=self.manifest["dataset_version"]
+        require(self.version in {VERSION, VERSION_V6} and self.manifest.get("test_exported") is False,
                 "Wrong public dataset or Test present")
         allowed={"posts.csv","comments.csv","synthetic_posts_train.csv","synthetic_comments_train.csv",
                  "split_manifest.csv","cv_manifest.csv","synthetic_fit_manifest.csv","synthetic_dose_order.csv"}
@@ -74,9 +77,11 @@ class PublicV5:
                     m=entries[kind,eid]
                     group=r["split_group_id"]
                     parent=source["post"][r["post_id"]]
-                    require(r["dataset_version"]==VERSION and all(r[f]==m[f] for f in ("post_id","split","split_group_id","is_synthetic"))
+                    require(r["dataset_version"]==self.version and all(r[f]==m[f] for f in ("post_id","split","split_group_id","is_synthetic"))
                             and parent["split"]==r["split"] and parent["split_group_id"]==group
                             and all(r[k] in vals for k,vals in LABELS[kind].items()),"Invalid public V5 row")
+                    if self.version==VERSION_V6:
+                        require(r.get("sentiment_eligible") in {"0","1"},"Invalid V6 eligibility")
                     if synthetic:
                         require(r["split"]=="train_augmentation_only" and r["is_synthetic"]=="1"
                                 and m["eligible_for_heldout_evaluation"]=="0"
@@ -108,11 +113,12 @@ class PublicV5:
                 held_out=int(self.cv[task_id][r["entity_id"]]["cv_validation_fold"])==fold
             if held_out:
                 held.append(item(r,self.real,"validation" if fold is None else "cv_validation"))
-            else:
+            elif self.version != VERSION_V6 or task["target"] != "sentiment" or r["sentiment_eligible"]=="1":
                 fit.append(item(r,self.real,"train"))
         blocked={r["split_group_id"] for r in held}
         count=round(len(self.dose[kind])*synthetic_percent/100)
-        added=[item(r,self.synthetic,"train") for r in self.dose[kind][:count] if r["split_group_id"] not in blocked]
+        added=[item(r,self.synthetic,"train") for r in self.dose[kind][:count] if r["split_group_id"] not in blocked
+               and (self.version != VERSION_V6 or task["target"] != "sentiment" or r["sentiment_eligible"]=="1")]
         require(fit and held and not ({r["post_id"] for r in fit+added}&{r["post_id"] for r in held})
                 and not ({r["split_group_id"] for r in fit+added}&blocked),"Public fit overlaps holdout")
         require(all(r["is_synthetic"]=="0" for r in held),"Synthetic in held-out scoring")
@@ -151,7 +157,7 @@ def main():
             factory,params,protocol["seed"],task,fit,held, feature_id=args.feature,variant=args.variant,
             context=args.context,score_type=model["score_type"],imbalance=args.imbalance)
         results.append({"fold":fold,"metrics":metrics,**counts})
-    output=args.output or ROOT/"artifacts"/"public_v5"/uuid4().hex
+    output=args.output or ROOT/"artifacts"/("public_v6" if dataset.version==VERSION_V6 else "public_v5")/uuid4().hex
     output.mkdir(parents=True,exist_ok=False)
     if args.mode=="validation":
         path=output/"pipeline.joblib"
@@ -159,7 +165,7 @@ def main():
                      "model_id":args.model,"task_id":args.task,"labels":task["labels"],"score_type":model["score_type"]},
                     path,compress=3)
         write_csv(output/"predictions.csv",predictions)
-    report={"dataset_version":VERSION,"test_evaluated":False,"model_id":args.model,"task_id":args.task,
+    report={"dataset_version":dataset.version,"test_evaluated":False,"model_id":args.model,"task_id":args.task,
             "mode":args.mode,"variant":args.variant,"feature":args.feature,"context":args.context,
             "params":params,"imbalance":args.imbalance,"synthetic_percent":args.synthetic_percent,
             "dataset_release_sha256":digest(args.dataset/"release.json"),"runs":results,
