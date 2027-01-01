@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type KeyboardEvent } from "react";
-import { RunDetails, modelName, percent, taskName } from "../../components/V5ModelComparison";
+import { RunDetails, datasetLabel, isMixedCatalog, modelName, percent, runDataset, taskName } from "../../components/V5ModelComparison";
 import type { V5PredictionItem } from "../../lib/apiClient";
 import type { createPlaygroundResults } from "../../lib/playgroundResults";
 
@@ -32,7 +32,7 @@ function RunInfo({ prediction }: { prediction?: V5PredictionItem }) {
   if (!prediction) return null;
   return <div className="space-y-1">
     {prediction.validation && <RunDetails run={prediction.validation} />}
-    {prediction.fallback_used && <div>Fallback không context</div>}
+    {prediction.fallback_used && <div>Dùng mô hình không cần bài viết gốc</div>}
     <Explanation p={prediction} />
   </div>;
 }
@@ -43,8 +43,8 @@ function metrics(task: Task, prediction?: V5PredictionItem) {
   const isProbability = prediction?.score_type === "probability_uncalibrated";
   return [
     { label: "Score", value: score == null ? "—" : isProbability ? percent(score) : score.toFixed(4), detail: score == null ? null : isProbability ? "Chưa hiệu chuẩn" : "Margin" },
-    { label: "Validation Accuracy", value: percent(run?.accuracy) },
-    { label: "Validation Macro F1", value: percent(run?.macro_f1), detail: prediction?.status === "ok" && task.scoredCount > 1 && run?.macro_f1 === task.bestF1 ? `Cao nhất trong ${task.scoredCount} model có F1` : null },
+    { label: "Accuracy (Val)", value: percent(run?.accuracy) },
+    { label: "Macro F1 (Val)", value: percent(run?.macro_f1), detail: prediction?.status === "ok" && task.scoredCount > 1 && run?.macro_f1 === task.bestF1 ? `Cao nhất trong ${task.scoredCount} model có F1` : null },
     { label: "Latency", value: prediction?.latency_ms == null ? "—" : `${prediction.latency_ms.toFixed(2)} ms` },
   ];
 }
@@ -57,7 +57,7 @@ function Agreement({ task, modelCount }: { task: Task; modelCount: number }) {
   </p>;
 }
 
-function ComparisonTable({ task, modelCount }: { task: Task; modelCount: number }) {
+function ComparisonTable({ task, modelCount, mixed }: { task: Task; modelCount: number; mixed: boolean }) {
   const headingId = `comparison-${task.id}`;
   return <article className={`${surface} min-w-0 p-4`}>
     <h3 id={headingId} className="font-semibold">{taskName(task.id)}</h3>
@@ -71,7 +71,7 @@ function ComparisonTable({ task, modelCount }: { task: Task; modelCount: number 
         </thead>
         <tbody>{task.rows.map(({ modelId, prediction, status, issue }) => (
           <tr key={modelId} className="border-b border-light-outline-variant/60 align-top last:border-b-0 dark:border-dark-outline-variant/60">
-            <th scope="row" className="p-2.5 font-medium">{modelName(modelId)}</th>
+            <th scope="row" className="p-2.5 font-medium">{modelName(modelId)}{mixed && prediction?.validation && <div className={muted}>{datasetLabel(runDataset(prediction.validation))}</div>}</th>
             <td title={issue?.code} className={`p-2.5 font-semibold ${prediction?.status !== "ok" ? muted : ""}`}>{status}</td>
             {metrics(task, prediction).map(metric => <td key={metric.label} className="p-2.5 tabular-nums">
               {metric.value}{metric.detail && <div className={`mt-0.5 text-[11px] ${muted}`}>{metric.detail}</div>}
@@ -84,11 +84,12 @@ function ComparisonTable({ task, modelCount }: { task: Task; modelCount: number 
   </article>;
 }
 
-function ModelCard({ task, row, modelCount }: { task: Task; row: Row; modelCount: number }) {
+function ModelCard({ task, row, modelCount, mixed }: { task: Task; row: Row; modelCount: number; mixed: boolean }) {
   const { prediction, issue, status } = row;
   return <article className={`${surface} min-w-0 p-4 sm:p-5`}>
     <h4 className={`text-sm font-medium ${muted}`}>{taskName(task.id)}</h4>
     <p title={issue?.code} className={`mt-1 break-words font-headline text-lg font-bold ${prediction?.status === "ok" ? "text-light-primary dark:text-dark-primary" : ""}`}>{status}</p>
+    {mixed && prediction?.validation && <p className={`text-xs ${muted}`}>{datasetLabel(runDataset(prediction.validation))}</p>}
     {prediction?.status === "ok" && <>
       <dl className="my-3 grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl bg-light-surface p-3 dark:bg-dark-surface">
         {metrics(task, prediction).map(metric => <div key={metric.label}>
@@ -107,6 +108,7 @@ export function PlaygroundResults({ result }: { result: Results }) {
   const [active, setActive] = useState("all");
   const prefix = useId();
   const { response, models, tasks } = result;
+  const mixed = isMixedCatalog(response.registry_profile);
   const tabs = [{ id: "all", label: "Tất cả" }, ...models];
   const totalOk = tasks.flatMap(task => task.rows).filter(row => row.prediction?.status === "ok").length;
 
@@ -133,9 +135,10 @@ export function PlaygroundResults({ result }: { result: Results }) {
         </div>
         <p role="status" className={`text-sm font-medium tabular-nums ${muted}`}>{totalOk}/{tasks.length * models.length} dự đoán thành công</p>
       </div>
+      {mixed && <p className={`mt-1 text-xs ${muted}`}>Validation khác phiên bản dữ liệu. Chỉ xếp hạng trong cùng phiên bản.</p>}
       <details className={`mt-2 text-xs ${muted}`}>
-        <summary className={`w-fit cursor-pointer ${focus}`}>Thông tin Validation và lần chạy</summary>
-        <p className="mt-1 break-all font-mono">{response.dataset_version} · Split {response.split_version.slice(0, 12)} · CV {response.cv_version.slice(0, 12)} · Test khóa</p>
+        <summary className={`w-fit cursor-pointer ${focus}`}>Cách đọc chỉ số</summary>
+        <p className="mt-1 break-all font-mono">{response.dataset_version} · {mixed ? "Public V5 · " : ""}Split {response.split_version} · CV {response.cv_version} · Test khóa</p>
         <p className="mt-1 max-w-3xl">Accuracy và Macro F1 đo trên tập Validation của từng task. Xác suất chưa hiệu chuẩn và SVM margin dùng thang đo riêng. Latency gồm tiền xử lý và dự đoán.</p>
       </details>
       <div role="tablist" aria-label="Lọc kết quả theo thuật toán" className="mt-3 flex flex-wrap gap-1 border-t border-light-outline-variant pt-2 pb-2 dark:border-dark-outline-variant">
@@ -164,13 +167,13 @@ export function PlaygroundResults({ result }: { result: Results }) {
     >
       {active === tab.id && (tab.id === "all" ? <>
         <p className={`mb-2 text-xs xl:hidden ${muted}`}>Cuộn ngang bảng để xem tất cả chỉ số.</p>
-        <div className="grid gap-3">{tasks.map(task => <ComparisonTable key={task.id} task={task} modelCount={models.length} />)}</div>
+        <div className="grid gap-3">{tasks.map(task => <ComparisonTable key={task.id} task={task} modelCount={models.length} mixed={mixed} />)}</div>
       </> : <>
         <h3 className="mb-2 text-base font-semibold">{modelName(tab.id)}</h3>
         <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
           {tasks.map(task => {
             const row = task.rows.find(candidate => candidate.modelId === tab.id);
-            return row && <ModelCard key={task.id} row={row} task={task} modelCount={models.length} />;
+            return row && <ModelCard key={task.id} row={row} task={task} modelCount={models.length} mixed={mixed} />;
           })}
         </div>
       </>)}

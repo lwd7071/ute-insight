@@ -87,7 +87,7 @@ test("form edits invalidate the previous run, with a new subset and context on r
   await page.getByRole("tab", { name: "RF" }).click();
 
   async function expectStale(requestCount) {
-    await page.getByText(/Đã thay đổi đầu vào hoặc cấu hình/).waitFor();
+    await page.getByText(/Đầu vào hoặc lựa chọn đã đổi/).waitFor();
     assert.equal(await page.getByRole("tab").count(), 0);
     assert.equal(requests.length, requestCount);
   }
@@ -104,11 +104,12 @@ test("form edits invalidate the previous run, with a new subset and context on r
   await expectStale(3);
   await compare(page);
   assert.equal(requests[3].parent_text, "Bài viết gốc mới");
-  await page.getByRole("button", { name: /Decision Tree \(C\)/ }).click();
+  await page.getByRole("button", { name: /Decision Tree/ }).click();
   await expectStale(4);
   await compare(page);
   assert.deepEqual(await page.getByRole("tab").allTextContents(), ["Tất cả", "RF"]);
   assert.deepEqual(requests[4].model_ids, ["random_forest"]);
+  await page.getByText("Tùy chọn nâng cao", { exact: true }).click();
   await page.getByRole("checkbox", { name: /Giải thích NB\/KNN/ }).uncheck();
   await expectStale(5);
 });

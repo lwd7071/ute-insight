@@ -29,7 +29,7 @@ export function createPlaygroundResults(request: PredictRequest, response: V5Pre
     return {
       id, rows,
       agreement: response.agreement_by_task[id],
-      bestF1: scored.length > 0 ? Math.max(...scored) : null,
+      bestF1: String(response.registry_profile) !== "mixed_versions" && scored.length > 0 ? Math.max(...scored) : null,
       scoredCount: scored.length,
     };
   });

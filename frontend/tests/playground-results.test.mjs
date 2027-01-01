@@ -34,3 +34,11 @@ test("keeps agreement and the F1 ranking scoped to the entire comparison", () =>
   assert.equal(task.scoredCount, 3);
   assert.equal(nb.prediction.validation.macro_f1, 0.4);
 });
+
+test("keeps Validation metrics without ranking a mixed release", () => {
+  const response = { ...fixtureResponse(request), registry_profile: "mixed_versions" };
+  const { tasks } = createPlaygroundResults(request, response);
+  assert.equal(tasks[0].scoredCount, 3);
+  assert.equal(tasks[0].rows[0].prediction.validation.macro_f1, 0.4);
+  assert.equal(tasks[0].bestF1, null);
+});
