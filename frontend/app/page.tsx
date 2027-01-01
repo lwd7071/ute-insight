@@ -29,23 +29,24 @@ export default function OverviewPage() {
 
       <section aria-labelledby="search-corpus-heading" className="grid min-w-0 gap-3">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 id="search-corpus-heading" className="font-headline text-lg font-semibold">Kho tìm kiếm</h2>
-          {data && <p className="break-words text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">{datasetLabel(data.corpus_version)} · Train + Validation</p>}
+          <h2 id="search-corpus-heading" className="font-headline text-lg font-semibold">Dữ liệu</h2>
+          {data && <p className="break-words text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">{datasetLabel(data.corpus_version)} · Test khóa</p>}
         </div>
         {status !== "ready" && <p role="status" className="text-sm">{status === "loading" ? "Đang tải quy mô kho tìm kiếm…" : "Không tải được quy mô kho tìm kiếm. Hãy tải lại trang."}</p>}
         <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {[
-            { label: "Bài viết", value: data?.visible_counts.post, icon: "article" },
-            { label: "Bình luận", value: data?.visible_counts.comment, icon: "forum" },
-            { label: "Nhóm chia tập", value: data?.visible_groups, icon: "hub" },
-            { label: "Cặp mô hình có Validation", value: catalog.catalog ? `${catalog.catalog.selected_count}/36` : null, icon: "model_training" },
-          ].map(({ label, value, icon }) => (
+            { label: data?.raw_counts ? "Bài viết thu thập" : "Bài viết tìm kiếm", value: data?.raw_counts?.post ?? data?.visible_counts.post, icon: "article", detail: data?.raw_counts ? `Tìm kiếm ${number.format(data.visible_counts.post)}` : "Train + Validation" },
+            { label: data?.raw_counts ? "Bình luận thu thập" : "Bình luận tìm kiếm", value: data?.raw_counts?.comment ?? data?.visible_counts.comment, icon: "forum", detail: data?.raw_counts ? `Tìm kiếm ${number.format(data.visible_counts.comment)}` : "Train + Validation" },
+            { label: "Nhóm Train + Val", value: data?.visible_groups, icon: "hub", detail: "Kho tìm kiếm" },
+            { label: "Cặp mô hình trên web", value: catalog.catalog ? `${catalog.catalog.selected_count}/36` : null, icon: "model_training", detail: catalog.catalog?.registry_profile === "mixed_versions" ? "V5 + V6" : undefined },
+          ].map(({ label, value, icon, detail }) => (
             <div key={label} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-light-outline-variant/40 bg-light-surface-container-low p-3 sm:p-5 dark:border-dark-outline-variant/40 dark:bg-dark-surface-container-low">
               <dt className="flex items-start justify-between gap-2 text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 {label}
                 <span className="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">{icon}</span>
               </dt>
               <dd className="font-headline text-[26px] font-bold tabular-nums">{typeof value === "number" ? number.format(value) : value ?? "–"}</dd>
+              {detail && <dd className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">{detail}</dd>}
             </div>
           ))}
         </dl>
