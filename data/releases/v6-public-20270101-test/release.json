@@ -1,0 +1,114 @@
+{
+  "dataset_version": "ute-insight-v6-public-20270101-test-gold",
+  "companion_train_validation_release": "ute-insight-v6-public-20270101",
+  "purpose": "Evaluation only after model freeze. Never fit preprocessing or models, select configurations, or tune thresholds here.",
+  "test_evaluated": false,
+  "counts": {
+    "post": 266,
+    "comment": 1206
+  },
+  "cohort_provenance": {
+    "post": {
+      "original_test_reviewed": 145,
+      "prior_train_exposure": 121
+    },
+    "comment": {
+      "original_test_reviewed": 459,
+      "prior_train_exposure": 747
+    }
+  },
+  "note": "A subset was used in prior training. Synthetic inputs were historically screened against real held-out text. This release is not an independent final benchmark.",
+  "text_policy_by_field": [
+    {
+      "entity": "comment",
+      "field": "text_basic",
+      "outcome": "no_retained_words",
+      "count": 153
+    },
+    {
+      "entity": "comment",
+      "field": "text_basic",
+      "outcome": "retained_vocabulary",
+      "count": 1051
+    },
+    {
+      "entity": "comment",
+      "field": "text_basic",
+      "outcome": "sensitive_record_text",
+      "count": 2
+    },
+    {
+      "entity": "comment",
+      "field": "text_clean",
+      "outcome": "no_retained_words",
+      "count": 146
+    },
+    {
+      "entity": "comment",
+      "field": "text_clean",
+      "outcome": "retained_vocabulary",
+      "count": 1058
+    },
+    {
+      "entity": "comment",
+      "field": "text_clean",
+      "outcome": "sensitive_record_text",
+      "count": 2
+    },
+    {
+      "entity": "post",
+      "field": "text_basic",
+      "outcome": "extra_sensitive_context",
+      "count": 1
+    },
+    {
+      "entity": "post",
+      "field": "text_basic",
+      "outcome": "no_retained_words",
+      "count": 4
+    },
+    {
+      "entity": "post",
+      "field": "text_basic",
+      "outcome": "retained_vocabulary",
+      "count": 255
+    },
+    {
+      "entity": "post",
+      "field": "text_basic",
+      "outcome": "sensitive_record_text",
+      "count": 6
+    },
+    {
+      "entity": "post",
+      "field": "text_clean",
+      "outcome": "extra_sensitive_context",
+      "count": 1
+    },
+    {
+      "entity": "post",
+      "field": "text_clean",
+      "outcome": "no_retained_words",
+      "count": 4
+    },
+    {
+      "entity": "post",
+      "field": "text_clean",
+      "outcome": "retained_vocabulary",
+      "count": 255
+    },
+    {
+      "entity": "post",
+      "field": "text_clean",
+      "outcome": "sensitive_record_text",
+      "count": 6
+    }
+  ],
+  "csv_sha256": {
+    "test_comments.csv": "992c9b3a0dc34f9123eabe677328724e3ec47604bb7f19346aaa3cf0ac2f13bb",
+    "test_manifest.csv": "239a557b13c6bfbe65e2d06c0d3fe4dbba0b8ec5071b60b824f8146a2b49dc45",
+    "test_posts.csv": "4404ec5df04cc2c796af5166f3b14bfab25ac96602c9f4bfea459ab2ea097967"
+  },
+  "source_label_version": "v6-bc07ac9143f6",
+  "source_text_release": "ute-insight-v5-public-20261231-test-gold"
+}
