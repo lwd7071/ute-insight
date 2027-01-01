@@ -25,8 +25,8 @@ export function useV5Catalog() {
 
 export function datasetLabel(version?: string | null) {
   if (!version) return null;
-  if (/^private-v6(?:-|$)/i.test(version)) return "V6 local";
-  if (/^public-v5(?:-|$)/i.test(version)) return "Public V5";
+  if (/^(?:private-)?v6(?:-|$)/i.test(version)) return "V6 local";
+  if (/^(?:public-v5|ute-insight-v5-public)(?:-|$)/i.test(version)) return "Public V5";
   return version;
 }
 
@@ -68,7 +68,7 @@ export function CatalogStatus({ catalog, error, loading, refresh, showCoverage =
 export function RunDetails({ run }: { run: ValidationPerformance }) {
   return <details className="text-[11px]">
     <summary className="cursor-pointer">Chi tiết run</summary>
-    <div className="break-all font-mono" translate="no">{runDataset(run)} · {run.feature_id} · {run.run_id}</div>
+    <div className="break-all font-mono" translate="no">{[...new Set([runDataset(run), run.model_version, run.feature_id, run.run_id].filter(Boolean))].join(" · ")}</div>
     {run.model_version?.includes("baseline-demo") && <div className="font-semibold">Baseline demo, chưa phải cấu hình tuning chính thức</div>}
     <div>Train: {run.train_count ?? "—"} · Validation: {run.evaluation_count ?? "—"}</div>
     <div>Synthetic dose: {run.synthetic_percent == null ? "—" : `${run.synthetic_percent}%`} · Context: {run.context_required ? "có" : "không"}</div>
@@ -76,7 +76,7 @@ export function RunDetails({ run }: { run: ValidationPerformance }) {
   </details>;
 }
 
-export function V5ModelComparison() {
+export function V5ModelComparison({ showCatalog = true }: { showCatalog?: boolean }) {
   const state = useV5Catalog();
   const [task, setTask] = useState<string>("post_topic");
   const entries = state.catalog?.items.filter(row => row.task_id === task) ?? [];
@@ -85,8 +85,8 @@ export function V5ModelComparison() {
   return (
     <section className="flex flex-col gap-4 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container-low p-5 border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
       <h2 className="font-headline text-[20px] font-bold">Theo nhiệm vụ</h2>
-      <CatalogStatus {...state} />
-      {mixed && <p className="text-sm">Chỉ xếp hạng trên cùng phiên bản dữ liệu.</p>}
+      {(showCatalog || state.error) && <CatalogStatus {...state} />}
+      {mixed && <p className="text-sm">Không xếp hạng giữa các phiên bản dữ liệu.</p>}
       <div className="flex flex-wrap gap-2">
         {TASK_LIST.map(t => <button type="button" key={t.id} aria-pressed={task === t.id} onClick={() => setTask(t.id)} className={`rounded-lg px-3 py-2 text-[13px] ${task === t.id ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" : "bg-light-surface dark:bg-dark-surface"}`}>{t.label}</button>)}
       </div>
