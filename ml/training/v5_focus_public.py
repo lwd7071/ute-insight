@@ -17,6 +17,7 @@ from ml.training.data import require
 from ml.training.public_v5 import PUBLIC_V5, PublicV5
 from ml.training.v5_focus_models import FocusModel, TextFeatures
 from ml.training.v5_overnight_models import OvernightModel
+from ml.training.v5_positive_pool import ordered_positive_pool, positive_dose
 
 RECIPES = ROOT / "configs/v5_focus_recipes.json"
 
@@ -81,7 +82,7 @@ def learn_offsets(profile, algorithm, task, rows, dictionary):
     return offset, {"inner_seed": seed, "inner_real_held": len(rows), "offset": offset.tolist()}
 
 
-def evaluate(task_id, task, algorithm, profile, mode, dose, calibrated):
+def evaluate(task_id, task, algorithm, profile, mode, dose, calibrated, positive_percent=None):
     snapshot = PublicV5()
     dictionary = independent_seed(load_dictionary(ROOT / "configs/teencode.json"))
     context = profile["method"] == "overnight" and profile["feature"]["context"] != "none"
@@ -89,6 +90,16 @@ def evaluate(task_id, task, algorithm, profile, mode, dose, calibrated):
     for fold in range(3) if mode == "cv" else (None,):
         fit, held, counts = snapshot.partitions(task_id, task, context=context, dictionary=dictionary,
                                                 fold=fold, synthetic_percent=dose)
+        positive_audit = None
+        if positive_percent is not None:
+            pool, positive_audit = ordered_positive_pool(
+                list(snapshot.synthetic["post"].values()), fit, {r["split_group_id"] for r in held}
+            )
+            selected = positive_dose(pool, positive_audit["input_positive"], positive_percent)
+            fit += [{**r, "label": "positive", "split": "train"} for r in selected]
+            counts["synthetic_fit"] = len(selected)
+            require(not ({r["post_id"] for r in selected} & {r["post_id"] for r in held}),
+                    "Positive augmentation crosses held posts")
         model = fit_candidate(profile, algorithm, task, fit, dictionary)
         calibration = None
         if calibrated:
@@ -97,13 +108,15 @@ def evaluate(task_id, task, algorithm, profile, mode, dose, calibrated):
         y = [r["label"] for r in held]
         prediction = model.predict(texts, parents) if profile["method"] == "overnight" else model.predict(texts)
         results.append({"fold": fold, "metrics": classification_metrics(y, prediction, task["labels"]),
-                        **counts, "held_count": len(held), "calibration": calibration})
+                        **counts, "held_count": len(held), "calibration": calibration,
+                        "positive_pool_audit": positive_audit})
     values = [r["metrics"]["macro_f1"] for r in results]
     return {
         "dataset_version": snapshot.manifest["dataset_version"], "public_redacted": True,
         "test_evaluated": False, "model": algorithm, "task": task_id, "mode": mode, "runs": results,
         "profile": profile, "recipe_sha256": digest(RECIPES), "release_sha256": digest(PUBLIC_V5 / "release.json"),
-        "synthetic_percent": dose, "macro_f1": float(np.mean(values)), "macro_f1_sd": float(np.std(values)),
+        "synthetic_percent": dose, "positive_percent": positive_percent,
+        "macro_f1": float(np.mean(values)), "macro_f1_sd": float(np.std(values)),
     }
 
 
@@ -115,6 +128,9 @@ def main():
     parser.add_argument("--mode", choices=("cv", "validation"), default="cv")
     parser.add_argument("--calibrate", action="store_true", help="Use inner group OOF offsets for Comment Role NB")
     parser.add_argument("--synthetic-percent", type=int, choices=(0, 25, 50, 100), default=0)
+    parser.add_argument("--positive-percent", type=int, choices=(0, 25, 50, 75, 100),
+                        help="Use a group-capped Positive-only pool for Post Sentiment")
+    parser.add_argument("--positive-weight", type=float, help="Synthetic sample weight for Positive-only fits")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     tasks, _, protocol = registries()
@@ -122,11 +138,17 @@ def main():
     require(not protocol["test"]["enabled"], "Test is disabled for PublicV5 refinement")
     require(not args.calibrate or (profile.get("optional_oof_calibration") and args.synthetic_percent == 0),
             "Only the real-only Comment Role NB recipe supports calibration")
+    require(args.positive_percent is None or (args.task == "post_sentiment" and not args.synthetic_percent),
+            "Positive-only augmentation is for Post Sentiment and replaces the general synthetic dose")
+    if args.positive_weight is not None:
+        require(args.positive_percent is not None and 0. < args.positive_weight <= 1.,
+                "Set a weight in (0, 1] alongside a Positive-only dose")
+        profile = {**profile, "config": {**profile["config"], "synthetic_weight": args.positive_weight}}
     output = args.output or ROOT / "artifacts" / "public_v5" / f"refinement-{uuid4().hex}"
     output.mkdir(parents=True, exist_ok=False)
     with threadpool_limits(limits=1):
         result = evaluate(args.task, tasks[args.task], args.model, profile, args.mode,
-                          args.synthetic_percent, args.calibrate)
+                          args.synthetic_percent, args.calibrate, args.positive_percent)
     write_json(output / "metrics.json", result)
     print(f"Public V5 {args.mode} Macro F1 {result['macro_f1']:.4f} | {output}", flush=True)
 

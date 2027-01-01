@@ -47,4 +47,10 @@ python -m ml.training.v5_focus_public --task comment_role --model naive_bayes --
 
 Mặc định fit trên dữ liệu thật. `--synthetic-percent` dùng thứ tự pool của Public V5. `--calibrate` cho NB Comment Role học độ lệch điểm lớp từ dự đoán ngoài fold trong phần Train, với liều synthetic bằng 0. Lệnh ghi duy nhất `metrics.json` tổng hợp. Runner nội bộ dùng văn bản với cách che khác và có các thử nghiệm liều theo lớp, nên điểm từ lệnh công khai này được báo riêng.
 
+Để kiểm tra augmentation chỉ lớp Positive cho Post Sentiment, chọn `--positive-percent 0|25|50|75|100` và tùy chọn `--positive-weight`. Liều tính theo số mẫu Positive đầu vào, giới hạn theo số mẫu còn lại sau lọc trùng và nhóm cho từng fold. Dữ liệu thật, fold và nhãn chấm giữ nguyên.
+
+```powershell
+python -m ml.training.v5_focus_public --task post_sentiment --model naive_bayes --mode cv --positive-percent 25 --positive-weight 0.55
+```
+
 [Báo cáo Member A dạng tổng hợp trên bản V5 nội bộ](../../../reports/models_a/v5_local_aggregate/README.md)
