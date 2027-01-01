@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ModelMatrix } from "../components/LatestModelMatrix";
-import { datasetLabel, useV5Catalog } from "../components/V5ModelComparison";
+import { datasetLabel, isMixedCatalog, useV5Catalog } from "../components/V5ModelComparison";
 import { useSearchStats } from "../lib/searchStats";
 
 const number = new Intl.NumberFormat("vi-VN");
@@ -38,7 +38,7 @@ export default function OverviewPage() {
             { label: data?.raw_counts ? "Bài viết thu thập" : "Bài viết tìm kiếm", value: data?.raw_counts?.post ?? data?.visible_counts.post, icon: "article", detail: data?.raw_counts ? `Tìm kiếm ${number.format(data.visible_counts.post)}` : "Train + Validation" },
             { label: data?.raw_counts ? "Bình luận thu thập" : "Bình luận tìm kiếm", value: data?.raw_counts?.comment ?? data?.visible_counts.comment, icon: "forum", detail: data?.raw_counts ? `Tìm kiếm ${number.format(data.visible_counts.comment)}` : "Train + Validation" },
             { label: "Nhóm Train + Val", value: data?.visible_groups, icon: "hub", detail: "Kho tìm kiếm" },
-            { label: "Cặp mô hình trên web", value: catalog.catalog ? `${catalog.catalog.selected_count}/36` : null, icon: "model_training", detail: catalog.catalog?.registry_profile === "mixed_versions" ? "V5 + V6" : undefined },
+            { label: "Cặp mô hình trên web", value: catalog.catalog ? `${catalog.catalog.selected_count}/36` : null, icon: "model_training", detail: isMixedCatalog(catalog.catalog?.registry_profile) ? "V5 + V6" : undefined },
           ].map(({ label, value, icon, detail }) => (
             <div key={label} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-light-outline-variant/40 bg-light-surface-container-low p-3 sm:p-5 dark:border-dark-outline-variant/40 dark:bg-dark-surface-container-low">
               <dt className="flex items-start justify-between gap-2 text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
