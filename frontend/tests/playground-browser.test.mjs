@@ -39,7 +39,7 @@ async function compare(page) {
 
 test("shows observed metrics and keeps model provenance in the expanded row", async t => {
   const { page, requests } = await openPlayground(t);
-  await page.getByRole("button", { name: "Chọn tất cả" }).click();
+  assert.ok(await page.getByRole("button", { name: "Chọn tất cả" }).isDisabled());
   await compare(page);
   const table = page.getByRole("table", { name: "Post Topic" });
   const forest = table.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Random Forest" }) });
@@ -68,7 +68,7 @@ test("all six result tabs reuse one prediction POST, including keyboard navigati
   const { page, requests } = await openPlayground(t);
   const text = "Đầu vào kiểm thử";
   await page.getByRole("textbox", { name: "Văn bản cần dự đoán" }).fill(text);
-  await page.getByRole("button", { name: "Chọn tất cả" }).click();
+  assert.ok(await page.getByRole("button", { name: "Chọn tất cả" }).isDisabled());
   await compare(page);
   const tabs = page.getByRole("tab");
   assert.deepEqual(await tabs.allTextContents(), ["Tất cả", "NB", "KNN", "SVM", "LR", "DT", "RF"]);
@@ -111,6 +111,10 @@ test("all six result tabs reuse one prediction POST, including keyboard navigati
 
 test("form edits invalidate the previous run, with a new subset and context on rerun", async t => {
   const { page, requests } = await openPlayground(t);
+  const controls = page.getByRole("group", { name: "Cấu hình lượt dự đoán" });
+  for (const name of ["Naive Bayes", "KNN", "SVM", "Logistic Regression"]) {
+    await controls.getByRole("button", { name: new RegExp(name) }).click();
+  }
   await compare(page);
   assert.deepEqual(await page.getByRole("tab").allTextContents(), ["Tất cả", "DT", "RF"]);
   await page.getByRole("tab", { name: "RF" }).click();
@@ -127,11 +131,13 @@ test("form edits invalidate the previous run, with a new subset and context on r
   assert.equal(await page.getByRole("tabpanel").getByText("Fixture · Văn bản mới", { exact: true }).count(), 6);
   await page.getByRole("button", { name: "Bình luận", exact: true }).click();
   await expectStale(2);
+  await page.getByRole("textbox", { name: "Bình luận cần dự đoán" }).fill("Bình luận đang kiểm thử");
   await compare(page);
   await page.getByRole("heading", { name: "Comment Role" }).waitFor();
   await page.getByRole("textbox", { name: /Nội dung bài viết gốc/ }).fill("Bài viết gốc mới");
   await expectStale(3);
   await compare(page);
+  assert.equal(requests[3].text, "Bình luận đang kiểm thử");
   assert.equal(requests[3].parent_text, "Bài viết gốc mới");
   await page.getByRole("group", { name: "Cấu hình lượt dự đoán" }).getByRole("button", { name: /Decision Tree/ }).click();
   await expectStale(4);
@@ -149,7 +155,7 @@ test("mobile dark theme keeps tabs reachable and the table scroll within its reg
   assert.equal(await page.locator("html").evaluate(node => node.classList.contains("dark")), true);
   const text = page.getByRole("textbox", { name: "Văn bản cần dự đoán" });
   await text.fill("Đầu vào kiểm thử");
-  await page.getByRole("button", { name: "Chọn tất cả" }).click();
+  assert.ok(await page.getByRole("button", { name: "Chọn tất cả" }).isDisabled());
   await compare(page);
   const all = page.getByRole("tab", { name: "Tất cả" });
   await all.press("End");

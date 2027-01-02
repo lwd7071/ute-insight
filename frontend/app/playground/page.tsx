@@ -18,7 +18,7 @@ export default function PlaygroundPage() {
   const [includeExplanation, setIncludeExplanation] = useState(false);
   const canExplain = !!catalogState.catalog && catalogState.catalog.registry_profile !== "v6_local";
   const [text, setText] = useState("Mn ơi cho e hỏi khi nào mở đăng ký hp học kỳ hè ạ?");
-  const [selectedModels, setSelectedModels] = useState<string[]>(["decision_tree", "random_forest"]);
+  const [selectedModels, setSelectedModels] = useState<string[]>(() => PLAYGROUND_MODELS.map(m => m.id));
   const [isRunning, setIsRunning] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof createPlaygroundResults> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -59,11 +59,11 @@ export default function PlaygroundPage() {
         <div className="flex flex-wrap gap-2">
           {(["post", "comment"] as const).map(kind => <button type="button" key={kind} aria-pressed={entity === kind} onClick={() => { if (entity !== kind) { setEntity(kind); invalidate(); } }} className={`min-h-10 rounded-lg px-3 text-sm font-medium ${focus} ${entity === kind ? "bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary" : "bg-light-surface-container hover:bg-light-surface-container-high dark:bg-dark-surface-container dark:hover:bg-dark-surface-container-high"}`}>{kind === "post" ? "Bài viết" : "Bình luận"}</button>)}
         </div>
-        <label className="grid gap-1.5 text-sm font-medium"><span className="sr-only">Văn bản cần dự đoán</span>
+        <label className="grid gap-1.5 text-sm font-medium">{entity === "comment" ? <span>Bình luận cần dự đoán</span> : <span className="sr-only">Văn bản cần dự đoán</span>}
           <textarea placeholder="Nhập văn bản…" name="text" autoComplete="off" maxLength={10000} rows={3} value={text} onChange={e => { setText(e.target.value); invalidate(); }} className={`${input} font-normal`} />
         </label>
         {entity === "comment" && <label className="grid gap-1.5 text-sm font-medium">Nội dung bài viết gốc (tùy chọn)
-          <textarea name="parent_text" autoComplete="off" rows={2} maxLength={10000} value={parentText} onChange={e => { setParentText(e.target.value); invalidate(); }} className={`${input} font-normal`} />
+          <textarea name="parent_text" placeholder="Nhập bài viết mà bình luận đang phản hồi…" autoComplete="off" rows={2} maxLength={10000} value={parentText} onChange={e => { setParentText(e.target.value); invalidate(); }} className={`${input} font-normal`} />
         </label>}
         <div className="flex justify-between flex-wrap items-center gap-2">
           <span className="text-[13px] font-semibold">Thuật toán · {selectedModels.length}/{PLAYGROUND_MODELS.length} đã chọn</span>
@@ -74,7 +74,7 @@ export default function PlaygroundPage() {
             const active = selectedModels.includes(m.id);
             const coverage = catalogState.catalog?.items.filter(row => row.model_id === m.id && tasks.some(t => t.id === row.task_id) && row.selected).length;
             return <button type="button" key={m.id} aria-pressed={active} onClick={() => { setSelectedModels(prev => active ? prev.filter(id => id !== m.id) : [...prev, m.id]); invalidate(); }} className={`min-h-11 min-w-0 touch-manipulation rounded-xl border px-3 py-2 text-left text-[13px] hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high ${focus} ${active ? "border-light-primary bg-light-surface-container-high dark:border-dark-primary dark:bg-dark-surface-container-high" : "border-light-outline-variant dark:border-dark-outline-variant"}`}>
-              <div className="break-words font-semibold">{active && <span aria-hidden="true">✓ </span>}{m.name}</div>
+              <div className="break-words font-semibold">{active && <span aria-hidden="true">✓ </span>}{m.id === "svm" && catalogState.catalog?.registry_profile === "v6_local" ? "SVM" : m.name}</div>
               {coverage != null && coverage < tasks.length && <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">{coverage === 0 ? "Chưa sẵn sàng" : `${coverage}/${tasks.length} nhiệm vụ có mô hình`}</div>}
             </button>;
           })}

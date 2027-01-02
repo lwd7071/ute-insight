@@ -55,7 +55,11 @@ export function CatalogStatus({ catalog, error, loading, refresh, showCoverage =
         {!loading && (catalog || error) && <details className="mt-1 text-xs">
           <summary className="w-fit cursor-pointer">{error ? "Chi tiết lỗi" : "Nguồn dữ liệu"}</summary>
           {error ? <p className="mt-1 break-words">{error}</p> : catalog && <>
-            <p>Model được chọn tạm thời từ grouped CV trên Train.</p>
+            {catalog.registry_profile === "v6_local" && catalog.items.length === 36 && catalog.items.every(row => row.selected?.run_id.startsWith("v6-94e6392868-")) ? <div className="mt-1 max-w-2xl space-y-1">
+              <p>36 mô hình dùng chung Validation V6 gồm 266 bài viết và 1.205 bình luận. Chỉ 7 bài có nhãn tích cực. Nhóm đã xem kết quả này nhiều lần khi chọn phiên bản.</p>
+              <p>Dữ liệu huấn luyện và cách chia nhóm CV khác nhau giữa các lần chạy. KNN và SVM cho cảm xúc bài viết dùng 759 bài thật và 18 lượt lặp từ lớp tích cực.</p>
+              <p>Validation dùng mã nhóm gốc. Với bài nhập mới, hệ thống tạo mã nhóm từ văn bản. Điều này có thể làm thay đổi dự đoán cảm xúc của LR, DT và RF.</p>
+            </div> : <p>Model được chọn tạm thời từ grouped CV trên Train.</p>}
           </>}
         </details>}
       </div>
@@ -96,7 +100,7 @@ export function V5ModelComparison({ showCatalog = true }: { showCatalog?: boolea
             const row = entries.find(r => r.model_id === model.id);
             const run = row?.selected;
             return <tr key={model.id} className="border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
-              <th scope="row" className="p-2 font-medium">{model.name}{mixed && run && <div className="text-xs font-normal">{datasetLabel(runDataset(run))}</div>}</th>
+              <th scope="row" className="p-2 font-medium">{model.id === "svm" && run?.run_id.startsWith("v6-94e6392868-") ? "SVM" : model.name}{mixed && run && <div className="text-xs font-normal">{datasetLabel(runDataset(run))}</div>}</th>
               <td className="p-2 tabular-nums">{percent(run?.accuracy)}</td>
               <td className="p-2 tabular-nums">{percent(run?.macro_f1)}{run?.macro_f1 != null && run.macro_f1 === best && <span className="ml-1 text-[11px] font-semibold">cao nhất</span>}</td>
               <td className="p-2 tabular-nums">{percent(run?.weighted_f1)}</td>
