@@ -68,7 +68,7 @@ function metrics(task: Task, prediction?: V5PredictionItem) {
   const score = successful?.score_value;
   const isProbability = successful?.score_type === "probability_uncalibrated";
   return [
-    { label: "Điểm dự đoán", value: score == null ? "—" : isProbability ? percent(score) : score.toFixed(4), detail: score == null ? null : isProbability ? "Chưa hiệu chuẩn" : "Margin" },
+    { label: "Điểm dự đoán", value: score == null ? "—" : isProbability ? percent(score) : score.toFixed(4), hint: score == null ? undefined : isProbability ? "Xác suất chưa hiệu chuẩn" : "SVM margin" },
     { label: "Accuracy", scope: "Validation", value: percent(run?.accuracy) },
     { label: "Macro F1", scope: "Validation", value: percent(run?.macro_f1),
       best: task.scoredCount > 1 && run?.macro_f1 != null && run.macro_f1 === task.bestF1 },
@@ -125,8 +125,7 @@ function ComparisonTable({ task, modelCount, mixed }: { task: Task; modelCount: 
                     : <span className={muted}>{status}</span>}
                 </td>
                 {metrics(task, prediction).map(metric => <td key={metric.label} className="whitespace-nowrap px-3 py-3 text-right tabular-nums">
-                  <span className={metric.best ? "font-bold text-light-primary dark:text-dark-primary" : "font-medium"}>{metric.value}</span>
-                  {metric.detail && <span className={`block text-[11px] ${muted}`}>{metric.detail}</span>}
+                  <span title={metric.hint} className={metric.best ? "font-bold text-light-primary dark:text-dark-primary" : "font-medium"}>{metric.value}</span>
                   {metric.best && <span className={`block text-[11px] ${muted}`}>
                     Cao nhất<span className="sr-only"> trong {task.scoredCount} model có F1</span>
                   </span>}
@@ -166,8 +165,7 @@ function ModelCard({ task, row, modelCount, mixed }: { task: Task; row: Row; mod
       <dl className="my-3 grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl bg-light-surface p-3 dark:bg-dark-surface">
         {metrics(task, prediction).map(metric => <div key={metric.label}>
           <dt className={`text-xs ${muted}`}>{metric.label}{metric.scope && ` · ${metric.scope}`}</dt>
-          <dd className="text-sm font-semibold tabular-nums">{metric.value}</dd>
-          {metric.detail && <dd className={`text-xs ${muted}`}>{metric.detail}</dd>}
+          <dd title={metric.hint} className="text-sm font-semibold tabular-nums">{metric.value}</dd>
           {metric.best && <dd className={`text-xs ${muted}`}>Cao nhất trong {task.scoredCount} model có F1</dd>}
         </div>)}
       </dl>
@@ -215,7 +213,7 @@ export function PlaygroundResults({ result }: { result: Results }) {
       {mixed && <p className={`mt-1 text-xs ${muted}`}>Validation khác phiên bản dữ liệu. Chỉ xếp hạng trong cùng phiên bản.</p>}
       <details className={`mt-2 text-xs ${muted}`}>
         <summary className={`w-fit cursor-pointer ${focus}`}>Cách đọc chỉ số</summary>
-        <p className="mt-1 max-w-3xl">Accuracy và Macro F1 đo trên tập Validation của từng task. Xác suất chưa hiệu chuẩn và SVM margin dùng thang đo riêng. Latency gồm tiền xử lý và dự đoán.</p>
+        <p className="mt-1 max-w-3xl">Accuracy và Macro F1 tính trên Validation. Điểm dự đoán chưa hiệu chuẩn, riêng SVM dùng margin.</p>
       </details>
       <div role="tablist" aria-label="Lọc kết quả theo thuật toán" className="mt-3 flex flex-wrap gap-1 border-t border-light-outline-variant pt-2 pb-2 dark:border-dark-outline-variant">
         {tabs.map((tab, index) => <button

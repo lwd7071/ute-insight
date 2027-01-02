@@ -43,7 +43,9 @@ test("shows observed metrics and keeps model provenance in the expanded row", as
   await compare(page);
   const table = page.getByRole("table", { name: "Post Topic" });
   const forest = table.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Random Forest" }) });
-  assert.equal(await forest.getByRole("cell", { name: "80.00%", exact: true }).count(), 1);
+  assert.equal(await forest.getByRole("cell", { name: "80.00%", exact: true }).count(), 2);
+  assert.equal(await page.getByText("Chưa hiệu chuẩn", { exact: true }).count(), 0);
+  assert.ok(await forest.locator('[title="Xác suất chưa hiệu chuẩn"]').count() > 0);
   const toggle = forest.getByRole("button", { name: /Random Forest/ });
   assert.equal(await toggle.getAttribute("aria-expanded"), "false");
   const details = table.getByText("fixture", { exact: true });
@@ -77,6 +79,8 @@ test("all six result tabs reuse one prediction POST, including keyboard navigati
   const rf = page.getByRole("tab", { name: "RF", selected: true });
   assert.equal(await rf.evaluate(node => node === document.activeElement), true);
   await page.getByRole("tabpanel").getByText("Cao nhất trong 3 model có F1").first().waitFor();
+  assert.equal(await page.getByText("Chưa hiệu chuẩn", { exact: true }).count(), 0);
+  assert.ok(await page.getByRole("tabpanel", { name: "RF" }).locator('[title="Xác suất chưa hiệu chuẩn"]').count() > 0);
   await rf.press("Home");
   await all.press("ArrowRight");
   const nb = page.getByRole("tab", { name: "NB", selected: true });
