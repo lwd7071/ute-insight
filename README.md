@@ -2,6 +2,8 @@
 
 Đặc tả: `PROJECT_SPEC.md`. Data preparation đã hoàn thành; nhóm đang triển khai huấn luyện sáu thuật toán phân loại theo phân công trong `TASKS.md`. Đánh giá cuối cùng trên Test chỉ thực hiện sau khi cả nhóm freeze cấu hình.
 
+[Kết quả V6 của cả nhóm và hướng dẫn kiểm tra 36 cặp](reports/team_v6_retained/README.md). Mặc định web vẫn chạy V5 công khai. Test vẫn khóa.
+
 ## Bắt đầu trên máy thành viên
 
 Clone repository hoặc chạy `git pull origin main` trong bản clone hiện có, sau đó cài dependencies:

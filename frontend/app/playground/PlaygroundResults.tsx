@@ -107,7 +107,7 @@ function ComparisonTable({ task, modelCount, mixed }: { task: Task; modelCount: 
         </thead>
         <tbody className="divide-y divide-light-outline-variant/60 bg-light-surface dark:divide-dark-outline-variant/60 dark:bg-dark-surface">
           {task.rows.map(({ modelId, prediction, status, issue }) => {
-            const name = modelName(modelId);
+            const name = modelId === "svm" && prediction?.run_id?.startsWith("v6-94e6392868-") ? "SVM" : modelName(modelId);
             const successful = prediction?.status === "ok" ? prediction : undefined;
             const expanded = expandedModel === modelId;
             const detailsId = `${prefix}-run-${modelId}`;
@@ -213,7 +213,8 @@ export function PlaygroundResults({ result }: { result: Results }) {
       {mixed && <p className={`mt-1 text-xs ${muted}`}>Validation khác phiên bản dữ liệu. Chỉ xếp hạng trong cùng phiên bản.</p>}
       <details className={`mt-2 text-xs ${muted}`}>
         <summary className={`w-fit cursor-pointer ${focus}`}>Cách đọc chỉ số</summary>
-        <p className="mt-1 max-w-3xl">Accuracy và Macro F1 tính trên Validation. Điểm dự đoán chưa hiệu chuẩn, riêng SVM dùng margin.</p>
+        <p className="mt-1 max-w-3xl">Accuracy và Macro F1 tính trên Validation. Điểm dự đoán có thể là xác suất chưa hiệu chuẩn hoặc khoảng cách đến biên quyết định. Dấu — cho biết mô hình không trả chỉ số này.</p>
+        {response.entity_type === "comment" && <p className="mt-1 max-w-3xl">Mở chi tiết từng lượt chạy để xem mô hình có dùng bài viết gốc hay không. Lời mỉa mai ngắn có thể bị hiểu theo nghĩa đen.</p>}
       </details>
       <div role="tablist" aria-label="Lọc kết quả theo thuật toán" className="mt-3 flex flex-wrap gap-1 border-t border-light-outline-variant pt-2 pb-2 dark:border-dark-outline-variant">
         {tabs.map((tab, index) => <button
@@ -243,7 +244,7 @@ export function PlaygroundResults({ result }: { result: Results }) {
         <p className={`mb-2 text-xs xl:hidden ${muted}`}>Cuộn ngang bảng để xem tất cả chỉ số.</p>
         <div className="grid gap-3">{tasks.map(task => <ComparisonTable key={task.id} task={task} modelCount={models.length} mixed={mixed} />)}</div>
       </> : <>
-        <h3 className="mb-2 text-base font-semibold">{modelName(tab.id)}</h3>
+        <h3 className="mb-2 text-base font-semibold">{tab.id === "svm" && response.registry_profile === "v6_local" ? "SVM" : modelName(tab.id)}</h3>
         <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
           {tasks.map(task => {
             const row = task.rows.find(candidate => candidate.modelId === tab.id);

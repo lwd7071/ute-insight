@@ -58,6 +58,23 @@ def provenance(root=ROOT):
             "preprocessing_config_sha256": hashlib.sha256(json.dumps(projection, sort_keys=True).encode()).hexdigest()}
 
 
+# db57d41 exported B/C with the original V5 loader. ea17695 added a separate
+# V6 branch while leaving V5 rows and fold semantics unchanged. Match these
+# exact projection digests only. New exports always record their actual hash.
+V5_ORIGINAL_PROJECTION = "197306e2f94f6089b651c823a6cea2039d6a8dc548a99ba14ebb96e25988d15f"
+V5_SHARED_PROJECTION = "ce859cf09c188b58c53efe823bd0fcad8b8d1bf421456128538727d5710d86d2"
+
+
+def matches_provenance(record, current):
+    key = "preprocessing_config_sha256"
+    if (current["dataset_version"] == VERSION
+            and current[key] == V5_SHARED_PROJECTION
+            and record.get("owner") in ("B", "C")
+            and record.get(key) == V5_ORIGINAL_PROJECTION):
+        current = {**current, key: V5_ORIGINAL_PROJECTION}
+    return all(record.get(k) == value for k, value in current.items())
+
+
 def json_atomic(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

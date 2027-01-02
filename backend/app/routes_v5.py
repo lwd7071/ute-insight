@@ -103,12 +103,19 @@ def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str
 
     def local_v6(path, body=None):
         try:
-            with httpx.Client(timeout=90) as client:
+            with httpx.Client(timeout=90, trust_env=False) as client:
                 response = client.get(worker_url+path) if body is None else client.post(worker_url+path,json=body)
                 response.raise_for_status()
                 return response.json()
         except (httpx.HTTPError, ValueError):
             raise HTTPException(503,"Local V6 worker unavailable.")
+
+    def verified_catalog():
+        from ml.inference.v6_live_catalog import catalog
+        data = local_v6("/models")
+        if data != catalog():
+            raise HTTPException(503, "Unexpected V6 worker roster or metrics.")
+        return data.copy()
 
     router = APIRouter(prefix="/api/v1/v5", tags=["Public V5 models"])
 
@@ -123,7 +130,7 @@ def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str
     @router.get("/models", response_model=V5ModelsResponse)
     def models():
         if worker_url:
-            catalog=local_v6("/models")
+            catalog=verified_catalog()
             rows=[CoverageRow(**row) for row in catalog.pop("items")]
             if len(rows)!=36 or any(row.selected is None or row.selected.dataset_version!=catalog["dataset_version"] for row in rows):
                 raise HTTPException(503,"Incomplete V6 registry.")
@@ -142,8 +149,13 @@ def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str
         if worker_url:
             if body.selection!="compare":
                 raise HTTPException(422,"Use compare for this local V6 demo.")
-            catalog=local_v6("/models"); catalog.pop("items")
+            catalog=verified_catalog(); catalog.pop("items")
             result=local_v6("/predict",body.model_dump(mode="json"))
+            from ml.inference.v6_live_catalog import verify_runs
+            try:
+                verify_runs(result, body)
+            except (KeyError, TypeError, ValueError):
+                raise HTTPException(503, "Unexpected V6 prediction batch.") from None
             result.update(request_id=uuid4().hex,entity_type=body.entity_type,agreement_by_task=agreement(result["predictions"]))
             return V5PredictResponse(**{**result,**catalog})
         s = service()
