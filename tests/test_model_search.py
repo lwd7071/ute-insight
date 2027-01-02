@@ -39,3 +39,40 @@ def test_dataset_records_uses_visible_search_corpus():
         assert data["dataset_version"]==stats["corpus_version"] and data["total"]==stats["visible_counts"][entity]
         assert len(data["items"])==3 and all(row["split"] in {"train","validation"} and row["entity"]==entity for row in data["items"])
     assert client.get("/api/v1/v5/dataset-records?entity=invalid").status_code==422
+
+
+def test_dataset_label_filters_and_pagination():
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from backend.app.model_search import create_router
+    app = FastAPI()
+    app.include_router(create_router(ROOT))
+    client = TestClient(app)
+    url = "/api/v1/v5/dataset-records"
+    stats = client.get("/api/v1/v5/search-stats").json()
+    for entity, field, label in (
+        ("post", "topic", "academic_affairs"), ("post", "sentiment", "positive"),
+        ("comment", "comment_role", "thank_you"), ("comment", "is_spam", "0"),
+    ):
+        params = {"entity": entity, field: label, "limit": 3}
+        first = client.get(url, params=params).json()
+        second = client.get(url, params={**params, "offset": 3}).json()
+        assert first["total"] == stats["label_counts"][entity][field][label]
+        assert second["total"] == first["total"]
+        assert all(row[field] == label and row["entity"] == entity
+                   for row in first["items"] + second["items"])
+        assert not {r["id"] for r in first["items"]} & {r["id"] for r in second["items"]}
+    params = {"split": "validation", "sentiment": "neutral", "is_spam": "0",
+              "comment_role": "answer", "limit": 200}
+    data = client.get(url, params=params).json()
+    assert data["test_locked"] and data["total"] > 0
+    assert all(row["entity"] == "comment" and all(row[k] == v for k, v in params.items() if k != "limit")
+               for row in data["items"])
+    sample = next(row for row in data["items"] if row["text_basic"] != "[redacted]")
+    q = sample["text_basic"][:30]
+    filtered = client.get(url, params={**params, "q": q}).json()
+    assert any(row["id"] == sample["id"] for row in filtered["items"])
+    assert all(q.casefold() in row["text_basic"].casefold() for row in filtered["items"])
+    assert client.get(url, params={"entity": "post", "comment_role": "answer"}).json()["total"] == 0
+    for invalid in ({"split": "test"}, {"sentiment": "bad"}, {"is_spam": "2"}, {"topic": "bad"}):
+        assert client.get(url, params=invalid).status_code == 422

@@ -202,12 +202,24 @@ export function predictText(body: PredictRequest): Promise<ApiResult<PredictResp
 export async function fetchPosts(params?: {
   entity?: "all" | "post" | "comment";
   q?: string;
+  split?: "all" | "train" | "validation";
+  topic?: string;
+  comment_role?: string;
+  sentiment?: string;
+  is_spam?: string;
   limit?: number;
+  offset?: number;
 }): Promise<ApiResult<PostsListResponse>> {
   const query = new URLSearchParams();
   if (params?.entity && params.entity !== "all") query.set("entity", params.entity);
   if (params?.q) query.set("q", params.q);
+  if (params?.split && params.split !== "all") query.set("split", params.split);
+  for (const field of ["topic", "comment_role", "sentiment", "is_spam"] as const) {
+    const value = params?.[field];
+    if (value) query.set(field, value);
+  }
   if (params?.limit) query.set("limit", String(params.limit));
+  if (params?.offset) query.set("offset", String(params.offset));
   const qs = query.toString() ? `?${query.toString()}` : "";
   return requestJson<PostsListResponse>(`/v5/dataset-records${qs}`, { method: "GET" }, 30000);
 }

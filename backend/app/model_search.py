@@ -2,6 +2,7 @@
 from functools import lru_cache
 from collections import Counter
 from pathlib import Path
+from typing import Literal
 import hashlib
 import json
 
@@ -17,7 +18,7 @@ from ml.preprocessing.text import independent_seed, load_dictionary, normalize
 from ml.registry import ModelRegistry
 from ml.registry.v5 import RELEASE, provenance
 from .corpus import safe_text
-from .schemas import ModelId, SearchRequest, SearchLabels
+from .schemas import ModelId, SearchRequest, SearchLabels, Topic, CommentRole, Sentiment, Spam
 
 MODELS = ("naive_bayes", "knn", "logistic_regression", "svm", "decision_tree", "random_forest")
 BASE_WEIGHT = .65
@@ -198,23 +199,31 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
                     label_counts=labels, raw_counts=raw_counts, outside_counts=outside_counts, test_locked=True)
 
     @router.get("/dataset-records")
-    def dataset_records(entity: str = "all", q: str = Query("", max_length=2000),
+    def dataset_records(entity: Literal["all", "post", "comment"] = "all",
+                        q: str = Query("", max_length=2000),
+                        split: Literal["all", "train", "validation"] = "all",
+                        topic: Topic | None = None, comment_role: CommentRole | None = None,
+                        sentiment: Sentiment | None = None, is_spam: Spam | None = None,
                         limit: int = Query(60, ge=1, le=200), offset: int = Query(0, ge=0)):
-        if entity not in ("all", "post", "comment"):
-            raise HTTPException(422, "Invalid entity")
         idx = index()
         needle = q.strip().casefold()
-        records = []
-        for kind, rows in idx.rows.items():
-            if entity not in ("all", kind):
-                continue
-            for row in rows:
-                text = row["text"]
-                if needle and needle not in text.casefold():
-                    continue
-                records.append(dict(id=row["doc_id"], entity=kind, post_id=row["post_id"], split=row["split"],
-                                    text_basic=text, text_clean=idx.clean(text), **row["labels"]))
-        return dict(items=records[offset:offset+limit], total=len(records), dataset_version=idx.version, test_locked=True)
+        filters = {"topic": topic, "comment_role": comment_role,
+                   "sentiment": sentiment, "is_spam": is_spam}
+        matched = [
+            (kind, row) for kind, rows in idx.rows.items()
+            if entity in ("all", kind)
+            for row in rows
+            if split in ("all", row["split"])
+            and (not needle or needle in row["text"].casefold())
+            and all(value is None or row["labels"].get(field) == value
+                    for field, value in filters.items())
+        ]
+        items = [
+            dict(id=row["doc_id"], entity=kind, post_id=row["post_id"], split=row["split"],
+                 text_basic=row["text"], text_clean=idx.clean(row["text"]), **row["labels"])
+            for kind, row in matched[offset:offset + limit]
+        ]
+        return dict(items=items, total=len(matched), dataset_version=idx.version, test_locked=True)
 
     @router.post("/model-search")
     def search(req: ModelSearchRequest):
