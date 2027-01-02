@@ -125,7 +125,8 @@ class ModelRegistry:
         for k in ("split_version", "cv_version", "dictionary_sha256", "feature_version", "preprocessing_config_sha256"):
             require(sha256(m.get(k)), "invalid_schema", "Missing provenance checksum")
         if self.public_provenance:
-            require(all(m.get(k) == v for k, v in self.public_provenance.items()),
+            from .v5 import matches_provenance
+            require(matches_provenance(m, self.public_provenance),
                     "dataset_mismatch", "Run differs from the pinned public V5 release")
         else:
             require(m["split_version"] == digest(self.root / "data/splits/split_manifest.csv") and m["cv_version"] == digest(self.root / "data/splits/cv_manifest.csv"), "dataset_mismatch", "Split/CV version differs from the locked manifest")
@@ -168,9 +169,14 @@ class ModelRegistry:
         require(c.get("test") is None and c.get("variant") in {"basic", "teencode"} and type(c.get("context")) is bool, "invalid_selection", "Invalid provisional config")
         require(c.get("artifact_sha256") == m["artifact_sha256"] and c.get("feature_id") == m["feature_id"] and c.get("params") == m["hyperparameters"] and c.get("imbalance") == m["imbalance_policy"] and c["context"] == m["context_required"] and (c["variant"] == "teencode") == m["teencode_enabled"] and c.get("validation_macro_f1") == m["metrics"]["validation"]["macro_f1"], "selection_mismatch", "Selected configuration does not match metadata")
         for k in ("dataset_version", "split_version", "cv_version", "dictionary_sha256", "preprocess_version", "dictionary_version", "raw_sha256", "processed_sha256", "preprocessing_config_sha256"):
+            # A freshly built public demo can reference the original B/C runs.
+            # Check both projection hashes against the runtime independently.
+            if self.public_provenance and k == "preprocessing_config_sha256":
+                continue
             require(k in document and document[k] == m.get(k), "selection_mismatch", "Selected provenance does not match metadata")
         if self.public_provenance:
-            require(all(document.get(k) == v for k, v in self.public_provenance.items()) and
+            from .v5 import matches_provenance
+            require(matches_provenance(document, self.public_provenance) and
                     document.get("owner") == m["owner"], "selection_mismatch",
                     "Selection differs from pinned V5 release or owner")
             cv = m.get("selection_cv", {})

@@ -1,6 +1,8 @@
 # Chạy V6 nội bộ trên máy đã có bộ mô hình
 
-Bản công khai dùng `python run_local.py` với cả hai biến `UTE_V6_*` bên dưới để trống. Để dùng V6, mở hai cửa sổ PowerShell tại gốc mã nguồn, trong môi trường Python 3.12 có các gói từ `requirements-data.txt` và `backend/requirements.txt`. Chỉ dùng tệp từ kho nội bộ tin cậy. Joblib có thể thực thi mã khi nạp.
+Bản công khai dùng `python run_local.py` với cả hai biến `UTE_V6_*` bên dưới để trống. Phiên bản này có sẵn 24 cặp V5 của B và C. Nếu thiếu 12 cặp NB/KNN, launcher sẽ huấn luyện các baseline demo V5 trên máy. Chạy trực tiếp API sẽ chỉ nạp các cặp đã có. Mã kiểm tra chấp nhận đúng hai hash của bộ đọc V5 trước và sau khi thêm nhánh V6 cho các tệp B/C cũ. Các bước đọc Train, Validation và ba fold của V5 giữ nguyên.
+
+Để dùng V6, mở ba cửa sổ PowerShell tại gốc mã nguồn, trong môi trường Python 3.12 có các gói từ `requirements-data.txt` và `backend/requirements.txt`. Chỉ dùng tệp từ kho nội bộ tin cậy. Joblib có thể thực thi mã khi nạp.
 
 ## Điều kiện
 
