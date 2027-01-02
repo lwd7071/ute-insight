@@ -67,7 +67,6 @@ export default function AnalyticsPage() {
           </table>
           <details className="mt-2 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <summary className="w-fit cursor-pointer">Nguồn dữ liệu</summary>
-            <p className="break-all font-mono text-xs" translate="no">{data.corpus_version}</p>
             <p>{number.format(data.visible_groups)} nhóm trong Train và Validation · {number.format(data.group_overlap)} nhóm trùng giữa các tập.</p>
           </details>
         </section>

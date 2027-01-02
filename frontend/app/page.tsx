@@ -64,7 +64,6 @@ export default function OverviewPage() {
             })}
             <div className="flex flex-wrap gap-x-2"><dt className="font-medium">Nhóm trùng giữa các tập</dt><dd>{number.format(data.group_overlap)}</dd></div>
           </dl>
-          <p className="mt-1 break-all font-mono text-xs" translate="no">{data.corpus_version}</p>
         </details>}
       </section>
 

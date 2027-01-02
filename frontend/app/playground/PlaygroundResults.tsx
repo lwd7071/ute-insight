@@ -33,9 +33,8 @@ function Explanation({ p }: { p: V5PredictionItem }) {
 function RunInfo({ prediction }: { prediction: V5PredictionItem }) {
   const run = prediction.validation;
   const identifiers = [
-    { label: "Mã lượt chạy", value: prediction.run_id ?? run?.run_id },
-    { label: "Phiên bản mô hình", value: prediction.model_version ?? run?.model_version },
-    { label: "Phiên bản dữ liệu", value: run?.dataset_version },
+
+    { label: "Phiên bản dữ liệu", value: datasetLabel(run?.dataset_version ?? prediction.model_version ?? run?.model_version) },
     { label: "Đặc trưng", value: run?.feature_id },
   ];
   const stats = [
@@ -216,7 +215,6 @@ export function PlaygroundResults({ result }: { result: Results }) {
       {mixed && <p className={`mt-1 text-xs ${muted}`}>Validation khác phiên bản dữ liệu. Chỉ xếp hạng trong cùng phiên bản.</p>}
       <details className={`mt-2 text-xs ${muted}`}>
         <summary className={`w-fit cursor-pointer ${focus}`}>Cách đọc chỉ số</summary>
-        <p className="mt-1 break-all font-mono">{response.dataset_version} · {mixed ? "Public V5 · " : ""}Split {response.split_version} · CV {response.cv_version} · Test khóa</p>
         <p className="mt-1 max-w-3xl">Accuracy và Macro F1 đo trên tập Validation của từng task. Xác suất chưa hiệu chuẩn và SVM margin dùng thang đo riêng. Latency gồm tiền xử lý và dự đoán.</p>
       </details>
       <div role="tablist" aria-label="Lọc kết quả theo thuật toán" className="mt-3 flex flex-wrap gap-1 border-t border-light-outline-variant pt-2 pb-2 dark:border-dark-outline-variant">

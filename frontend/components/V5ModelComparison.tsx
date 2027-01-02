@@ -26,8 +26,9 @@ export function useV5Catalog() {
 export function datasetLabel(version?: string | null) {
   if (!version) return null;
   if (/^(?:private-)?v6(?:-|$)/i.test(version)) return "V6 local";
+  if (/^(?:public-v6|ute-insight-v6-public)(?:-|$)/i.test(version)) return "Public V6";
   if (/^(?:public-v5|ute-insight-v5-public)(?:-|$)/i.test(version)) return "Public V5";
-  return version;
+  return version.length > 32 ? `${version.slice(0, 29)}...` : version;
 }
 
 export function runDataset(run: ValidationPerformance) {
@@ -54,8 +55,6 @@ export function CatalogStatus({ catalog, error, loading, refresh, showCoverage =
         {!loading && (catalog || error) && <details className="mt-1 text-xs">
           <summary className="w-fit cursor-pointer">{error ? "Chi tiết lỗi" : "Nguồn dữ liệu"}</summary>
           {error ? <p className="mt-1 break-words">{error}</p> : catalog && <>
-            <p className="mt-1 break-all font-mono" translate="no">{catalog.dataset_version}</p>
-            <p className="break-all font-mono" translate="no">{mixed ? "Public V5 · " : ""}Release {catalog.release_sha256} · Split {catalog.split_version} · CV {catalog.cv_version}</p>
             <p>Model được chọn tạm thời từ grouped CV trên Train.</p>
           </>}
         </details>}
@@ -68,7 +67,7 @@ export function CatalogStatus({ catalog, error, loading, refresh, showCoverage =
 export function RunDetails({ run }: { run: ValidationPerformance }) {
   return <details className="text-[11px]">
     <summary className="cursor-pointer">Chi tiết run</summary>
-    <div className="break-all font-mono" translate="no">{[...new Set([runDataset(run), run.model_version, run.feature_id, run.run_id].filter(Boolean))].join(" · ")}</div>
+    <div>{datasetLabel(runDataset(run))} · {run.feature_id}</div>
     {run.model_version?.includes("baseline-demo") && <div className="font-semibold">Baseline demo, chưa phải cấu hình tuning chính thức</div>}
     <div>Train: {run.train_count ?? "—"} · Validation: {run.evaluation_count ?? "—"}</div>
     <div>Synthetic dose: {run.synthetic_percent == null ? "—" : `${run.synthetic_percent}%`} · Context: {run.context_required ? "có" : "không"}</div>

@@ -46,10 +46,12 @@ test("shows observed metrics and keeps model provenance in the expanded row", as
   assert.equal(await forest.getByRole("cell", { name: "80.00%", exact: true }).count(), 1);
   const toggle = forest.getByRole("button", { name: /Random Forest/ });
   assert.equal(await toggle.getAttribute("aria-expanded"), "false");
-  const details = table.getByText("fixture-random_forest", { exact: true });
+  const details = table.getByText("fixture", { exact: true });
   assert.equal(await details.isVisible(), false);
   await toggle.click();
   await details.waitFor();
+  assert.equal(await table.getByText("fixture-random_forest", { exact: true }).count(), 0);
+  assert.equal(await page.getByText(/fixture-release|fixture-split|fixture-cv/).count(), 0);
   assert.equal(await toggle.getAttribute("aria-expanded"), "true");
   await table.getByText("65.45%", { exact: true }).waitFor();
   await table.getByText("0%", { exact: true }).waitFor();
@@ -161,7 +163,7 @@ test("mobile dark theme keeps tabs reachable and the table scroll within its reg
   const tableRegion = page.getByRole("region", { name: "Post Topic" });
   assert.ok(await tableRegion.evaluate(node => node.scrollWidth > node.clientWidth));
   await tableRegion.getByRole("button", { name: "Xem chi tiết · Random Forest" }).click();
-  await tableRegion.getByText("fixture-random_forest", { exact: true }).waitFor();
+  await tableRegion.getByText("fixture", { exact: true }).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.equal(requests.length, 1);
 });

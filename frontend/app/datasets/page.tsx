@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { fetchPosts } from "../../lib/apiClient";
+import { datasetLabel } from "../../components/V5ModelComparison";
 import { type SampleRecord } from "../../mocks/uteInsightMock";
 
 export default function DatasetsPage() {
@@ -58,12 +59,8 @@ export default function DatasetsPage() {
       <div className="flex flex-col gap-1">
         <h1 className="font-headline text-[28px] font-bold">Dataset</h1>
         <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          {status === "loading" ? "Loading..." : status === "error" ? "Data unavailable" : `${version ?? ""} · Train + Validation`} · Test locked
+          {status === "loading" ? "Loading..." : status === "error" ? "Data unavailable" : `${datasetLabel(version) ?? ""} · Train + Validation`} · Test locked
         </p>
-        <details className="text-sm">
-          <summary className="w-fit cursor-pointer">Nguồn dữ liệu</summary>
-          <p className="break-all font-mono text-xs" translate="no">{version ?? "-"}</p>
-        </details>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
