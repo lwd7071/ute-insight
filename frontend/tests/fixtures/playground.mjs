@@ -48,5 +48,17 @@ export function fixtureResponse(request) {
       tie: false,
     };
   }
+  if (request.implementation && request.implementation !== "optimized") {
+    const score = request.implementation === "manual" ? .52 : .68;
+    return { ...identity, registry_profile: "v6_paired", implementation: request.implementation,
+      entity_type: request.entity_type, errors, agreement_by_task,
+      predictions: predictions.map(p=>({
+        ...p, implementation: request.implementation, context_used: false,
+        ...(p.status === "ok" ? {
+          validation: {...p.validation, macro_f1: score, accuracy: score, cv_macro_f1: null},
+        } : {}),
+      })),
+    };
+  }
   return { ...identity, entity_type: request.entity_type, predictions, errors, agreement_by_task };
 }

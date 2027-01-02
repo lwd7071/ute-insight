@@ -1,26 +1,37 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { fetchV5Models, type V5ModelsResponse, type ValidationPerformance } from "../lib/apiClient";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { fetchV5Models, type V5ModelsResponse, type ValidationPerformance, type ModelImplementation } from "../lib/apiClient";
 import { MODEL_MATRIX, TASK_LIST } from "../mocks/uteInsightMock";
 
 export const modelName = (id: string) => MODEL_MATRIX.find(m => m.id === id)?.name ?? id;
 export const taskName = (id: string) => TASK_LIST.find(t => t.id === id)?.label ?? id;
 export const percent = (value: number | null | undefined) => value == null ? "—" : `${(value * 100).toFixed(2)}%`;
 
-export function useV5Catalog() {
+export function useV5Catalog(implementation: ModelImplementation = "optimized") {
   const [catalog, setCatalog] = useState<V5ModelsResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [resolved, setResolved] = useState<ModelImplementation | null>(null);
+  const requestId = useRef(0);
   const refresh = useCallback(async () => {
+    const id = ++requestId.current;
     setLoading(true);
-    const response = await fetchV5Models();
-    setCatalog(response.data);
-    setError(response.ok ? null : response.error ?? "Backend offline");
+    const response = await fetchV5Models(implementation);
+    if (id !== requestId.current) return;
+    const matches = response.data && (response.data.implementation ?? "optimized") === implementation;
+    setCatalog(matches ? response.data : null);
+    setError(response.ok && matches ? null : response.error ?? "Không tải được bộ mô hình đã chọn.");
+    setResolved(implementation);
     setLoading(false);
-  }, []);
-  useEffect(() => { void refresh(); }, [refresh]);
-  return { catalog, error, loading, refresh };
+  }, [implementation]);
+  useEffect(() => {
+    void refresh();
+    return () => { requestId.current += 1; };
+  }, [refresh]);
+  return { catalog: resolved === implementation ? catalog : null,
+    error: resolved === implementation ? error : null,
+    loading: resolved !== implementation || loading, refresh };
 }
 
 export function datasetLabel(version?: string | null) {
@@ -48,6 +59,7 @@ export function CatalogStatus({ catalog, error, loading, refresh, showCoverage =
           {loading ? "Đang tải mô hình…" : error ? "Không tải được mô hình. Hãy làm mới." : catalog && <>
             {mixed ? "NB/KNN: V6 local · LR/SVM/DT/RF: Public V5" : datasetLabel(catalog.dataset_version)}
             {catalog.registry_profile === "demo_baseline" && " · Baseline demo"}
+            {catalog.registry_profile === "v6_paired" && " · Đối chứng"}
             {showCoverage && ` · ${catalog.selected_count}/36 cặp có mô hình`}
             {" · Test khóa"}
           </>}
@@ -59,7 +71,7 @@ export function CatalogStatus({ catalog, error, loading, refresh, showCoverage =
               <p>36 mô hình dùng chung Validation V6 gồm 266 bài viết và 1.205 bình luận. Chỉ 7 bài có nhãn tích cực. Nhóm đã xem kết quả này nhiều lần khi chọn phiên bản.</p>
               <p>Dữ liệu huấn luyện và cách chia nhóm CV khác nhau giữa các lần chạy. KNN và SVM cho cảm xúc bài viết dùng 759 bài thật và 18 lượt lặp từ lớp tích cực.</p>
               <p>Validation dùng mã nhóm gốc. Với bài nhập mới, hệ thống tạo mã nhóm từ văn bản. Điều này có thể làm thay đổi dự đoán cảm xúc của LR, DT và RF.</p>
-            </div> : <p>Model được chọn tạm thời từ grouped CV trên Train.</p>}
+            </div> : catalog.registry_profile === "v6_paired" ? <p>Dữ liệu thật V6, đặc trưng và cấu hình đối chứng. Không tinh chỉnh trên Validation, không dùng Test.</p> : <p>Model được chọn tạm thời từ grouped CV trên Train.</p>}
           </>}
         </details>}
       </div>

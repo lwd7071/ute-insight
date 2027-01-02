@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { datasetLabel } from "../../components/V5ModelComparison";
-import { compareSearch, type ModelSearchHit, type ModelSearchResponse, type ModelSearchLists } from "../../lib/apiClient";
+import { ImplementationSelector, implementationLabel } from "../../components/ImplementationSelector";
+import { compareSearch, type ModelSearchHit, type ModelSearchResponse, type ModelSearchLists, type ModelImplementation } from "../../lib/apiClient";
 
 const MODELS = [{id:"naive_bayes",label:"NB"},{id:"knn",label:"KNN"},{id:"logistic_regression",label:"LR"},
   {id:"svm",label:"SVM"},{id:"decision_tree",label:"DT"},{id:"random_forest",label:"RF"}];
@@ -40,6 +41,8 @@ function Hit({item,rank,judgments,onJudge}:{item:ModelSearchHit;rank:number;judg
 
 export default function SmartSearchPage() {
   const [input,setInput]=useState("");
+  const [implementation,setImplementation]=useState<ModelImplementation>("optimized");
+  const [stale,setStale]=useState(false);
   const [mode,setMode]=useState<Mode>("post_and_comment");
   const [topK,setTopK]=useState(5);
   const [hideSpam,setHideSpam]=useState(true);
@@ -50,12 +53,20 @@ export default function SmartSearchPage() {
   const [error,setError]=useState<string|null>(null);
   const [judgments,setJudgments]=useState<Judgments>({});
   const [submittedMode,setSubmittedMode]=useState<Mode>("post_and_comment");
+  function invalidate() {
+    if(result) setStale(true);
+    setResult(null);setError(null);setJudgments({});
+  }
   async function search(raw:string) {
     const query=raw.trim();if(!query||loading)return;
-    setInput(query);setLoading(true);setError(null);setResult(null);setJudgments({});setActive("naive_bayes");setSubmittedMode(mode);
+    setInput(query);setLoading(true);setError(null);setStale(false);setResult(null);setJudgments({});setActive("naive_bayes");setSubmittedMode(mode);
     try {
-      const res=await compareSearch({query,top_k:topK,mode,filters:{hide_spam:hideSpam,prefer_answers:preferAnswers},label_source:"gold",model_ids:MODELS.map(m=>m.id)});
-      if(res.ok&&res.data)setResult(res.data);else setError("Không truy xuất được dữ liệu hoặc mô hình. Hãy kiểm tra backend rồi thử lại.");
+      const res=await compareSearch({query,top_k:topK,mode,filters:{hide_spam:hideSpam,prefer_answers:preferAnswers},label_source:"gold",model_ids:MODELS.map(m=>m.id), ...(implementation!=="optimized"?{implementation}:{})});
+      if(res.ok&&res.data) {
+        const matches=(res.data.implementation??"optimized")===implementation &&
+          res.data.models.every(m=>(m.implementation??"optimized")===implementation);
+        if(matches)setResult(res.data);else setError("Backend không trả đúng cách cài đặt đã chọn.");
+      } else setError("Không truy xuất được dữ liệu hoặc mô hình. Hãy kiểm tra backend rồi thử lại.");
     } finally {setLoading(false);}
   }
   const selected=result?.models.find(m=>m.model_id===active);
@@ -63,26 +74,28 @@ export default function SmartSearchPage() {
   const available=result?.models.filter(m=>m.status==="ok").length??0;
   const judge=(key:string,value:boolean)=>setJudgments(old=>({...old,[key]:value}));
   return <div className="max-w-6xl mx-auto flex flex-col gap-5">
-    <header><h1 className="font-headline text-3xl font-bold">Smart Search</h1><p className="mt-1 text-xs opacity-75">Xếp hạng từ bộ mô hình đang hoạt động.</p></header>
+    <header><h1 className="font-headline text-3xl font-bold">Smart Search</h1></header>
     <form className={surface+" p-4 flex flex-col gap-3"} onSubmit={e=>{e.preventDefault();void search(input);}}>
+      <ImplementationSelector value={implementation} disabled={loading} onChange={value=>{setImplementation(value);invalidate();}}/>
       <label className="text-sm font-medium" htmlFor="search-query">Tìm bài viết và bình luận</label>
-      <div className="flex gap-2"><input id="search-query" className="min-w-0 flex-1 rounded-xl px-3 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant" value={input} maxLength={1000} onChange={e=>setInput(e.target.value)} placeholder="Ví dụ: học môn nhập môn lập trình thế nào?" /><button type="submit" disabled={!input.trim()||loading} className="rounded-xl px-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-semibold disabled:opacity-50">{loading?"Đang tìm…":"Tìm kiếm"}</button></div>
+      <div className="flex gap-2"><input id="search-query" className="min-w-0 flex-1 rounded-xl px-3 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant" value={input} disabled={loading} maxLength={1000} onChange={e=>{setInput(e.target.value);invalidate();}} placeholder="Ví dụ: học môn nhập môn lập trình thế nào?" /><button type="submit" disabled={!input.trim()||loading} className="rounded-xl px-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-semibold disabled:opacity-50">{loading?"Đang tìm…":"Tìm kiếm"}</button></div>
       <div className="flex flex-wrap gap-2">{PROMPTS.map(p=><button type="button" key={p} disabled={loading} onClick={()=>void search(p)} className="rounded-full px-3 py-1.5 text-xs bg-light-surface-container dark:bg-dark-surface-container">{p}</button>)}</div>
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <div className="flex gap-1 rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-1" role="group" aria-label="Nguồn">
-          {([{value:"post_and_comment",text:"Tất cả"},{value:"post_only",text:"Bài viết"},{value:"comment_only",text:"Bình luận"}] as const).map(x=><button type="button" disabled={loading} aria-pressed={mode===x.value} key={x.value} onClick={()=>setMode(x.value)} className={"rounded-md px-3 py-1.5 "+(mode===x.value?"bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary":"")}>{x.text}</button>)}
+          {([{value:"post_and_comment",text:"Tất cả"},{value:"post_only",text:"Bài viết"},{value:"comment_only",text:"Bình luận"}] as const).map(x=><button type="button" disabled={loading} aria-pressed={mode===x.value} key={x.value} onClick={()=>{if(mode!==x.value){setMode(x.value);invalidate();}}} className={"rounded-md px-3 py-1.5 "+(mode===x.value?"bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary":"")}>{x.text}</button>)}
         </div>
-        <label>Top <select disabled={loading} value={topK} onChange={e=>setTopK(Number(e.target.value))} className="rounded-lg bg-light-surface dark:bg-dark-surface px-2 py-1.5">{[3,5,10].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
-        <label className="flex gap-1.5 items-center"><input type="checkbox" checked={hideSpam} disabled={loading} onChange={e=>setHideSpam(e.target.checked)}/>Ẩn spam</label>
-        <label className="flex gap-1.5 items-center"><input type="checkbox" checked={preferAnswers} disabled={loading} onChange={e=>setPreferAnswers(e.target.checked)}/>Ưu tiên trả lời</label>
+        <label>Top <select disabled={loading} value={topK} onChange={e=>{setTopK(Number(e.target.value));invalidate();}} className="rounded-lg bg-light-surface dark:bg-dark-surface px-2 py-1.5">{[3,5,10].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+        <label className="flex gap-1.5 items-center"><input type="checkbox" checked={hideSpam} disabled={loading} onChange={e=>{setHideSpam(e.target.checked);invalidate();}}/>Ẩn spam</label>
+        <label className="flex gap-1.5 items-center"><input type="checkbox" checked={preferAnswers} disabled={loading} onChange={e=>{setPreferAnswers(e.target.checked);invalidate();}}/>Ưu tiên trả lời</label>
       </div>
     </form>
+    {stale&&!loading&&!error&&<p role="status" className={muted+" text-sm"}>Đầu vào hoặc lựa chọn đã đổi. Tìm lại để xem kết quả.</p>}
     {error&&<p role="alert" className={surface+" p-4"}>{error}</p>}
     {loading&&<p role="status" className={muted}>Đang xếp hạng bằng sáu mô hình…</p>}
     {result&&<section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-headline text-xl font-semibold">Kết quả: {result.query}</h2>
-        <span className="text-xs font-medium">{available}/6 mô hình · Top {result.top_k} mỗi loại · {datasetLabel(result.corpus_version)}</span>
+        <span className="text-xs font-medium">{implementationLabel[result.implementation??"optimized"]} · {available}/6 mô hình · Top {result.top_k} mỗi loại · {datasetLabel(result.corpus_version)}</span>
       </div>
       <details className={muted+" text-xs"}><summary className="cursor-pointer">Cách xếp hạng và đánh giá</summary>
         <p className="mt-1">TF-IDF + cosine lấy tối đa 100 ứng viên mỗi loại. Sáu mô hình Topic xếp hạng lại trên cùng tập Train + Validation.</p>
@@ -97,7 +110,7 @@ export default function SmartSearchPage() {
         </table><p className={muted+" text-xs px-2 mt-1"}>* Tỷ lệ liên quan trên danh sách đã trả về, chỉ hiện khi đánh giá đủ; không phải benchmark chung.</p>
       </div>
       {active!=="baseline"&&selected?.status!=="ok"?<p className="text-sm">{selected?.error??"Mô hình chưa sẵn sàng."}</p>:current&&<>
-        <div className="flex flex-wrap gap-2 justify-between items-center"><h3 className="font-semibold">{tabs.find(t=>t.id===active)?.label} {selected?.query_topic&&"· "+selected.query_topic}</h3><span className={muted+" text-xs"}>{active==="baseline"?"TF-IDF thuần":datasetLabel(selected?.model_version)}</span></div>
+        <div className="flex flex-wrap gap-2 justify-between items-center"><h3 className="font-semibold">{tabs.find(t=>t.id===active)?.label} {selected?.query_topic&&"· "+selected.query_topic}</h3><span className={muted+" text-xs"}>{active==="baseline"?"TF-IDF thuần":implementationLabel[result.implementation??"optimized"]+" · "+(datasetLabel(selected?.model_version)??"")}</span></div>
         <div className={submittedMode==="post_and_comment"?"grid lg:grid-cols-2 gap-4":"grid gap-4"}>
           {(["post","comment"] as const).filter(kind=>submittedMode==="post_and_comment"||submittedMode===kind+"_only").map(kind=><section key={kind} className="min-w-0 flex flex-col gap-3"><h4 className="font-semibold">{kind==="post"?"Bài viết":"Bình luận"} · {current[kind].length}</h4>{current[kind].length===0?<p className={muted+" text-sm"}>Không tìm thấy kết quả phù hợp.</p>:current[kind].map((item,i)=><Hit key={hitKey(item)} item={item} rank={i+1} judgments={judgments} onJudge={judge}/>)}</section>)}
         </div>
