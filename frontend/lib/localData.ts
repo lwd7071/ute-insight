@@ -158,6 +158,8 @@ export function safeProcessedText(value: string): string {
 }
 
 export function loadProcessedRecords(): ProcessedRecord[] {
+  // Never read the legacy mixed-split corpus in the V6 launcher.
+  if (process.env.UTE_V6_SOURCE_ROOT) return [];
   if (cachedRecords) return cachedRecords;
   const root = resolveRepoRoot();
   const postsPath = path.join(root, "data", "processed", "posts_processed.csv");
@@ -592,7 +594,7 @@ export function loadLocalOverview(): LocalOverviewPayload {
   const root = resolveRepoRoot();
   const auditPath = path.join(root, "reports", "data_audit.json");
   const splitPath = path.join(root, "reports", "split_report.json");
-  if (!fs.existsSync(auditPath) || !fs.existsSync(splitPath)) {
+  if (process.env.UTE_V6_SOURCE_ROOT || !fs.existsSync(auditPath) || !fs.existsSync(splitPath)) {
     return {
       available: false,
       dataset_version: "unknown",

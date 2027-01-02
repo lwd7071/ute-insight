@@ -1,10 +1,22 @@
-# UTE Insight — Data preparation
+# UTE Insight
 
-Đặc tả: `PROJECT_SPEC.md`. Data preparation đã hoàn thành; nhóm đang triển khai huấn luyện sáu thuật toán phân loại theo phân công trong `TASKS.md`. Đánh giá cuối cùng trên Test chỉ thực hiện sau khi cả nhóm freeze cấu hình.
+## Chạy web với 36 cặp mô hình V6 đã chốt
 
-[Kết quả V6 của cả nhóm và hướng dẫn kiểm tra 36 cặp](reports/team_v6_retained/README.md). Mặc định web vẫn chạy V5 công khai. Test vẫn khóa.
+Cài Python 3.12 và Node.js 22.12+ LTS kèm npm (khuyến nghị Node 24). Sau khi clone, chỉ cần chạy lệnh cuối trong thư mục dự án.
 
-## Bắt đầu trên máy thành viên
+```powershell
+git clone https://github.com/lwd7071/ute-insight.git
+cd ute-insight
+python run_local.py
+```
+
+Mở [Playground](http://127.0.0.1:5173/playground) khi xuất hiện `v6_local | v6-bc07ac9143f6 | 36/36 | Test locked` và Vite đã sẵn sàng. Lần đầu cần mạng để cài thư viện và tải khoảng 1,13 GB mô hình công khai. Lần sau dùng lại các tệp đã kiểm tra. Không cần đăng nhập GitHub hoặc huấn luyện. Nếu thiếu hoặc sai tệp, launcher dừng. Test vẫn khóa.
+
+[Hướng dẫn cài đặt, đổi cổng và kiểm tra đúng V6](reports/team_v6_retained/INFERENCE.md) · [Kết quả Validation 36 cặp](reports/team_v6_retained/README.md) · [Gói suy luận V6](https://github.com/lwd7071/ute-insight/releases/tag/v6-94e63928)
+
+## Chuẩn bị dữ liệu và chạy lại các thử nghiệm cũ
+
+Các bước dưới đây dành cho luồng tiền xử lý và huấn luyện theo `PROJECT_SPEC.md`. Có thể bỏ qua khi chỉ dùng web.
 
 Clone repository hoặc chạy `git pull origin main` trong bản clone hiện có, sau đó cài dependencies:
 
@@ -112,40 +124,12 @@ Dữ liệu V5 gồm Train và Validation thật, kèm pool synthetic tách riê
 Chạy đủ 12 cặp bằng `python -m ml.training.v5_tree_forest --jobs 0 --trials 32 --output artifacts/v5_registry`.
 Không fit/tune/evaluate Test; kết quả chọn theo CV Macro F1 và báo Accuracy. Registry V5 tách khỏi snapshot cũ; nhập bundle A/B/C của cùng bản public V5 bằng `python -m ml.registry.v5 --import-bundle <directory>`.
 
-## Chạy UTE Insight từ một bản clone mới (V5, cả 6 thuật toán)
+## Demo V5 tùy chọn
 
-Yêu cầu Python 3.12 (hoặc có uv để tự tạo môi trường) và Node.js 22.12+ / khuyến nghị Node 24.
-Từ thư mục gốc, chạy một lệnh:
-
-```bash
-python run_local.py
-```
-
-Trên Linux có thể dùng `python3 run_local.py`; trên Windows có thể dùng `py -3.12 run_local.py`.
-Script tự tạo/cập nhật `.venv` theo requirements đã pin, cài frontend theo
-`package-lock.json`, xác minh registry Public V5, chạy backend và frontend trên
-loopback. Mở http://localhost:5173/playground; Swagger http://localhost:8000/docs.
-Ctrl+C dừng hai server do script khởi tạo. Nếu cổng đang được dùng, dừng ứng dụng
-đang chạy hoặc dùng `--api-port 8001 --frontend-port 3000`. Chỉ chuẩn bị môi
-trường/artifact mà không bật server: `python run_local.py --setup-only`.
-
-**Model đã train và trạng thái chính thức:** `artifacts/v5_registry/` là registry
-các cấu hình được chọn provisional của nhóm. Nếu có đủ 36 cặp hợp lệ, script
-dùng trực tiếp registry này. Nếu thiếu, script tái lập lựa chọn LR/SVM đã chốt
-của Trí khi chưa có B, và tạo/bổ sung **baseline demo** cho cặp còn thiếu trên
-Train/CV/Validation Public V5. Demo được lưu riêng tại `artifacts/v5_playground_demo/`
-(hoặc thư mục mới nếu cần cập nhật), giao diện có nhãn DEMO. Không mở Test,
-không tuning thay nhóm, không ghi đè registry chính thức. Lần đầu chưa có bundle
-cần thời gian refit; những lần sau tái sử dụng artifact đã kiểm tra.
-
-Bundle inference cần `pipeline.joblib`, `metadata.json`, `metrics.json` theo
-run và `provisional_config_*.json` tương ứng. Chúng có thể được phân phối qua
-kênh riêng của nhóm sau khi xác minh quyền truy cập; `predictions.csv` không cần
-cho inference và vẫn bị Git ignore. Không load joblib không tin cậy.
-Các mô hình baseline demo không phải kết quả tuning chính thức.
+Chỉ dùng `python run_local.py --v5` nếu cần chạy phiên bản trước. V5 sử dụng `artifacts/v5_registry/` và có thể tạo thêm baseline demo khi thiếu cặp mô hình. Các baseline được lưu riêng. Chạy V6 mặc định không kích hoạt bước này.
 
 ## Smart Search: model-assisted retrieval
 
-`POST /api/v1/v5/model-search` compares selected post-topic pipelines on one real Train/Validation corpus, with a TF-IDF cosine baseline. The lexical index is fit on real Train only. Each model independently predicts relative topic profiles for the query and the parent posts of the same top 100 lexical candidates per entity; the ranking multiplies lexical similarity (with optional answer boost) by `0.65 + 0.35 * topic_affinity`. Topic affinity averages query preference for the parent's gold topic and cosine similarity between the model's query/parent topic profiles. SVM margins are normalized within each profile, not treated as calibrated probabilities. Zero lexical matches are never fabricated. Results show original dataset labels, not classifier predictions. Top K is per entity; Test and synthetic rows are not searched. Public checkout uses the public V5 release and available verified registry pipelines. The local demo may inject private V6 visible data and locally verified topic pipelines without publishing them. Mixed dataset versions are identified per model; these are classifier-assisted rankings, not six independently trained retrieval models. Manual relevance judgments are query-specific and do not establish an independent relevance benchmark.
+`POST /api/v1/v5/model-search` compares selected post-topic pipelines on one real Train/Validation corpus, with a TF-IDF cosine baseline. The lexical index is fit on real Train only. Each model independently predicts relative topic profiles for the query and the parent posts of the same top 100 lexical candidates per entity; the ranking multiplies lexical similarity (with optional answer boost) by `0.65 + 0.35 * topic_affinity`. Topic affinity averages query preference for the parent's gold topic and cosine similarity between the model's query/parent topic profiles. SVM margins are normalized within each profile, not treated as calibrated probabilities. Zero lexical matches are never fabricated. Results show original dataset labels, not classifier predictions. Top K is per entity; Test and synthetic rows are not searched. The default launcher uses the public V6 Train/Validation texts and retained V6 topic models. Masking can change the ranking relative to the original corpus. Mixed dataset versions are identified per model; these are classifier-assisted rankings, not six independently trained retrieval models. Manual relevance judgments are query-specific and do not establish an independent relevance benchmark.
 
 `GET /api/v1/v5/search-stats` summarizes the same searchable real corpus, per-split counts and visible gold label distributions. Test counts are null unless an aggregate audit is supplied; no Test payload is opened.

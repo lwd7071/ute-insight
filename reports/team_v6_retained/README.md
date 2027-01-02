@@ -1,6 +1,6 @@
 # UTE Insight V6 · 36 cặp đã chốt
 
-**36/36 cặp vượt 60% Macro F1 trên Validation gốc**. Trung bình không trọng số là 73,39%. Điểm thấp nhất là 60,69% của Decision Tree phân loại chủ đề bài viết. Các điểm này thuộc bộ V6 nội bộ. Lệnh `python run_local.py` mặc định vẫn sử dụng registry V5 công khai.
+**36/36 cặp vượt 60% Macro F1 trên Validation gốc**. Trung bình không trọng số là 73,39%. Điểm thấp nhất là 60,69% của Decision Tree phân loại chủ đề bài viết. Điểm thuộc lần đánh giá V6 gốc. Chạy `python run_local.py` để tải và dùng bộ suy luận V6 đã chốt.
 
 ## Macro F1 trên cùng Validation (%)
 
@@ -31,7 +31,7 @@ Các số là % Macro F1. [CV trung bình và độ lệch chuẩn](repeat_summa
 
 LR mới không lặp và SVM mới có lặp đều [thắng 12/12 fold](repeat_contrasts.csv) so với công thức cũ. Độ lệch chuẩn giảm với SVM, tăng nhẹ với LR. [Validation ứng viên](repeat_validation.csv) chỉ để đối chiếu. Bộ đã chốt vẫn giữ cả hai phiên bản cũ.
 
-[Hướng dẫn bật worker V6 nội bộ và kiểm tra API](INFERENCE.md)
+[Hướng dẫn chạy V6 từ bản clone và kiểm tra API](INFERENCE.md)
 
 ## Kiểm tra và phạm vi tái lập
 
@@ -41,7 +41,7 @@ Từ thư mục gốc, dùng Python 3.12 và cài `requirements-data.txt` cùng 
 python -m pytest -q tests/test_v6os36.py tests/test_v6_aggregates.py
 ```
 
-Mã nguồn đi kèm hỗ trợ đọc bộ tham số đã huấn luyện và chạy lại thí nghiệm đối chứng. GitHub không chứa dữ liệu riêng, mô hình V6, mã nhóm từng dòng, dự đoán từng dòng hoặc bộ nhớ đệm encoder. Chỉ với bản công khai thì chưa thể tái tạo mô hình đã chốt. Không thay dữ liệu bằng V5 để tuyên bố tái lập V6.
+Gói công khai phục vụ dự đoán trên văn bản mới. Muốn tái lập huấn luyện cần thêm các đầu vào lịch sử, bao gồm phép ánh xạ nhóm gốc, đặc trưng đã lưu và dự đoán cũ. Các tệp đó không nằm trong gói suy luận.
 
 Bộ đã chốt có SHA-256 `94e63928687d39f0bf1286f1eb3075ee60f69a3ec37d343c5913f5d779624f37`. Trong môi trường nội bộ độc lập cần có kho Train/Validation đã xác minh, manifest nhóm, các tệp lựa chọn và dự đoán gốc, vector đã đóng băng cùng các báo cáo lịch sử tương ứng dưới `artifacts/` và `reports/`. Giữ kiểm tra assert của Python. Các bước sau chỉ dành cho người có đủ đầu vào tin cậy, ở bản sao nội bộ mới và không ghi đè bộ cũ.
 

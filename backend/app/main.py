@@ -24,8 +24,18 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "/api/v1"
 
 def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
+    worker_url = os.environ.get("UTE_V6_WORKER_URL")
+    source = os.environ.get("UTE_V6_SOURCE_ROOT")
+    if bool(worker_url) != bool(source):
+        raise ValueError("Set both UTE_V6_WORKER_URL and UTE_V6_SOURCE_ROOT, or neither")
+    team = bool(source and (Path(source) / "runtime.json").is_file())
+
     @asynccontextmanager
     async def lifespan(app):
+        if team:
+            # The legacy corpus is a combined snapshot. Do not open it in team mode.
+            yield
+            return
         corpus = Corpus(root)
         app.state.corpus = corpus
         app.state.prediction = PredictionService(root, corpus.version)
@@ -49,6 +59,26 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
     @app.exception_handler(HTTPException)
     async def safe_http_error(request: Request, exc: HTTPException):
         return JSONResponse(status_code=exc.status_code, content={"code": "not_found" if exc.status_code == 404 else "invalid_request", "message": str(exc.detail), "details": []})
+
+    if team:
+        from ml.inference.v6_release_check import private_root
+        from ml.team_v6 import team_manifest
+        from .routes_v5 import v6_client
+        _, verified_catalog = v6_client(worker_url)
+        team_manifest(private_root())
+        app.include_router(v5_router(root, worker_url=worker_url))
+        app.include_router(model_search_router(
+            root, public_v6=True, private_topic_url=worker_url.rstrip("/") + "/topic-affinity"
+        ))
+
+        @app.get(BASE + "/health", response_model=HealthResponse)
+        def team_health():
+            data = verified_catalog()
+            count = len(data["items"])
+            return HealthResponse(dataset_version=data["dataset_version"], registry_runs=count,
+                                  selected_runs=count, search_ready=True)
+
+        return app
 
     @app.get(BASE + "/health", response_model=HealthResponse)
     def health(request: Request):
@@ -121,10 +151,6 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
     configured = os.environ.get("UTE_V5_BUNDLE_DIR")
     if v5_bundle_dir is None and configured:
         v5_bundle_dir = root / configured
-    worker_url = os.environ.get("UTE_V6_WORKER_URL")
-    source = os.environ.get("UTE_V6_SOURCE_ROOT")
-    if bool(worker_url) != bool(source):
-        raise ValueError("Set both UTE_V6_WORKER_URL and UTE_V6_SOURCE_ROOT, or neither")
     app.include_router(v5_router(root, v5_bundle_dir, worker_url=worker_url))
     if source:
         from ml.inference.v6_release_check import private_root
