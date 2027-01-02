@@ -144,14 +144,14 @@ export default function DatasetsPage() {
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-xs">
           <span className={muted}>Split</span>
-          <select className={filterClass} value={split} onChange={e => { setSplit(e.target.value as typeof split); setPage(0); }}>
+          <select aria-label="Split" className={filterClass} value={split} onChange={e => { setSplit(e.target.value as typeof split); setPage(0); }}>
             <option value="all">Tất cả</option>
             <option value="train">train</option><option value="validation">validation</option>
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs">
           <span className={muted}>Topic / Role</span>
-          <select className={filterClass} value={topicRole} onChange={e => { setTopicRole(e.target.value); setPage(0); }}>
+          <select aria-label="Topic / Role" className={filterClass} value={topicRole} onChange={e => { setTopicRole(e.target.value); setPage(0); }}>
             <option value="">Tất cả</option>
             {entityFilter !== "comment" && <optgroup label="Post Topic">{TOPICS.map(x => <option key={x} value={`topic:${x}`}>{x}</option>)}</optgroup>}
             {entityFilter !== "post" && <optgroup label="Comment Role">{ROLES.map(x => <option key={x} value={`role:${x}`}>{x}</option>)}</optgroup>}
@@ -159,14 +159,14 @@ export default function DatasetsPage() {
         </label>
         <label className="flex flex-col gap-1 text-xs">
           <span className={muted}>Sentiment</span>
-          <select className={filterClass} value={sentiment} onChange={e => { setSentiment(e.target.value); setPage(0); }}>
+          <select aria-label="Sentiment" className={filterClass} value={sentiment} onChange={e => { setSentiment(e.target.value); setPage(0); }}>
             <option value="">Tất cả</option>
             {["positive", "neutral", "negative"].map(x => <option key={x} value={x}>{x}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs">
           <span className={muted}>Spam</span>
-          <select className={filterClass} value={spam} onChange={e => { setSpam(e.target.value); setPage(0); }}>
+          <select aria-label="Spam" className={filterClass} value={spam} onChange={e => { setSpam(e.target.value); setPage(0); }}>
             <option value="">Tất cả</option><option value="0">0</option><option value="1">1</option>
           </select>
         </label>
