@@ -1395,6 +1395,23 @@
         ],
         "summary": "Models",
         "operationId": "models_api_v1_v5_models_get",
+        "parameters": [
+          {
+            "name": "implementation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "optimized",
+                "library",
+                "manual"
+              ],
+              "type": "string",
+              "default": "optimized",
+              "title": "Implementation"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1402,6 +1419,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/V5ModelsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -2725,6 +2752,16 @@
             "title": "Offset",
             "default": 0
           },
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "optimized",
+              "library",
+              "manual"
+            ],
+            "title": "Implementation",
+            "default": "optimized"
+          },
           "model_ids": {
             "items": {
               "type": "string",
@@ -2953,6 +2990,16 @@
       },
       "PredictRequest": {
         "properties": {
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "optimized",
+              "library",
+              "manual"
+            ],
+            "title": "Implementation",
+            "default": "optimized"
+          },
           "text": {
             "type": "string",
             "maxLength": 10000,
@@ -3040,6 +3087,16 @@
       },
       "PredictResponse": {
         "properties": {
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "optimized",
+              "library",
+              "manual"
+            ],
+            "title": "Implementation",
+            "default": "optimized"
+          },
           "request_id": {
             "type": "string",
             "title": "Request Id"
@@ -3106,6 +3163,16 @@
       },
       "PredictionItem": {
         "properties": {
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "optimized",
+              "library",
+              "manual"
+            ],
+            "title": "Implementation",
+            "default": "optimized"
+          },
           "model_id": {
             "type": "string",
             "enum": [
@@ -4369,6 +4436,16 @@
       },
       "V5ModelsResponse": {
         "properties": {
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "optimized",
+              "library",
+              "manual"
+            ],
+            "title": "Implementation",
+            "default": "optimized"
+          },
           "roster_sha256": {
             "anyOf": [
               {
@@ -4393,7 +4470,8 @@
             "enum": [
               "provisional",
               "demo_baseline",
-              "v6_local"
+              "v6_local",
+              "v6_paired"
             ],
             "title": "Registry Profile",
             "default": "provisional"
@@ -4437,6 +4515,16 @@
       },
       "V5PredictResponse": {
         "properties": {
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "optimized",
+              "library",
+              "manual"
+            ],
+            "title": "Implementation",
+            "default": "optimized"
+          },
           "request_id": {
             "type": "string",
             "title": "Request Id"
@@ -4501,7 +4589,8 @@
             "enum": [
               "provisional",
               "demo_baseline",
-              "v6_local"
+              "v6_local",
+              "v6_paired"
             ],
             "title": "Registry Profile",
             "default": "provisional"
@@ -4533,6 +4622,16 @@
       },
       "V5PredictionItem": {
         "properties": {
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "optimized",
+              "library",
+              "manual"
+            ],
+            "title": "Implementation",
+            "default": "optimized"
+          },
           "model_id": {
             "type": "string",
             "enum": [

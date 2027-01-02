@@ -49,3 +49,18 @@ python -m pytest tests/test_manual_classifiers.py tests/test_manual_results.py -
 ```
 
 Có thể thêm `--model-dir` trỏ vào thư mục lưu artifact riêng để lưu hai nhánh đã fit. Không commit artifact đó: KNN mang theo vector các mẫu Train. Bộ nạp local sử dụng `word`, `char`, `selector`, `model` và `labels`: normalize(hstack(word.transform(text_clean), char.transform(text_clean))), nếu có selector thì transform rồi chuyển dense float32, gọi model.predict và giải mã bằng labels. Chỉ có bảng tổng hợp an toàn được đưa vào báo cáo/web.
+
+## Chọn cách cài đặt khi demo
+
+Playground và Smart Search có ba lựa chọn: `optimized` (mặc định, roster tối ưu), `library` và `manual` (hai nhánh đối chứng cố định). API nhận `implementation` trong request `POST /api/v1/v5/predict`, `POST /api/v1/v5/model-search`, và query của `GET /api/v1/v5/models`. Kết quả luôn ghi nhánh đang chạy và run ID riêng. Không sử dụng mô hình tối ưu thay thế khi nhánh đối chứng thiếu artifact. Bản đối chứng comment-only nên không yêu cầu nội dung post cha. Điểm lớp là xác suất chưa hiệu chuẩn từ NB/KNN/LR/DT/RF hoặc margin từ SVM, không phải độ chính xác.
+
+Smart Search dùng cùng ứng viên TF-IDF của V6 Train/Validation và cùng công thức rerank cho cả ba nhánh. Mỗi thuật toán thực sự dùng bộ phân lớp Topic của nhánh hiện tại để tạo hồ sơ điểm lớp cho truy vấn và bài cha ứng viên; hồ sơ được min-max theo từng văn bản, chỉ có ý nghĩa ưu tiên tương đối. Nhãn vàng đã lưu để lọc/hiển thị và tạo độ tương hợp topic như trước, không đưa nhãn vàng vào hàm dự đoán. Không đọc Test.
+
+Máy demo V6 đã cấu hình phải có 72 file private `<task>/<model>/<manual|library>/pipeline.joblib`. Backend lấy từ thư mục `UTE_V6_MANUAL_ROOT` tuyệt đối do quản trị máy chỉ định, mặc định `artifacts/v6_manual` dưới `UTE_V6_SOURCE_ROOT`. Không đổi launcher V6 tối ưu. Ví dụ trên máy có sẵn bundle riêng:
+
+```powershell
+$env:UTE_V6_MANUAL_ROOT = 'D:\ML\mlproject\artifacts\v6_manual'
+# Giữ nguyên UTE_V6_SOURCE_ROOT và UTE_V6_WORKER_URL của demo V6.
+```
+
+Mô hình sẽ chỉ được giải tuần tự sau kiểm SHA256 theo `artifact_checksums.json`, manifest liên kết đúng báo cáo và dictionary tiền xử lý. File aggregate và các checksum được lưu Git, còn file mô hình chứa vector Train ở máy được phép, không nằm Git. Máy chưa có private paired archive vẫn xem được bảng Evaluation, nhưng trạng thái dự đoán/tìm kiếm của hai nhánh sẽ là unavailable; khả năng suy luận tối ưu hiện tại giữ nguyên. Không dùng ZIP roster tối ưu để giả định có đủ 72 artifact đối chứng. Trình chạy mặc định public V5 cũng không phép ghép mô hình V6 với corpus V5.
