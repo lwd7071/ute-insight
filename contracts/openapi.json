@@ -5,6 +5,24 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/evaluation/manual-comparison": {
+      "get": {
+        "summary": "Manual Comparison",
+        "operationId": "manual_comparison_api_v1_evaluation_manual_comparison_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparisonResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/health": {
       "get": {
         "summary": "Health",
@@ -1431,6 +1449,246 @@
           }
         }
       }
+    },
+    "/api/v1/v5/search-stats": {
+      "get": {
+        "tags": [
+          "Model-assisted search"
+        ],
+        "summary": "Stats",
+        "operationId": "stats_api_v1_v5_search_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/v5/dataset-records": {
+      "get": {
+        "tags": [
+          "Model-assisted search"
+        ],
+        "summary": "Dataset Records",
+        "operationId": "dataset_records_api_v1_v5_dataset_records_get",
+        "parameters": [
+          {
+            "name": "entity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "post",
+                "comment"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Entity"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "train",
+                "validation"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Split"
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "academic_affairs",
+                    "study",
+                    "buying_selling",
+                    "daily_life",
+                    "events",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Topic"
+            }
+          },
+          {
+            "name": "comment_role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "answer",
+                    "follow_up_question",
+                    "other_opinion",
+                    "thank_you"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Comment Role"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "negative",
+                    "neutral",
+                    "positive"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sentiment"
+            }
+          },
+          {
+            "name": "is_spam",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "0",
+                    "1"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Spam"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 60,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/v5/model-search": {
+      "post": {
+        "tags": [
+          "Model-assisted search"
+        ],
+        "summary": "Search",
+        "operationId": "search_api_v1_v5_model_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1700,6 +1958,46 @@
         ],
         "title": "BatchRow"
       },
+      "ClassMetric": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "precision": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Precision"
+          },
+          "recall": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Recall"
+          },
+          "f1": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "F1"
+          },
+          "support": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Support"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "precision",
+          "recall",
+          "f1",
+          "support"
+        ],
+        "title": "ClassMetric"
+      },
       "CommentsResponse": {
         "properties": {
           "dataset_version": {
@@ -1741,6 +2039,264 @@
           "offset"
         ],
         "title": "CommentsResponse"
+      },
+      "ComparisonResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "unavailable"
+            ],
+            "title": "Status",
+            "default": "unavailable"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "protocol_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol Summary"
+          },
+          "protocol_feature": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol Feature"
+          },
+          "split": {
+            "type": "string",
+            "const": "validation",
+            "title": "Split",
+            "default": "validation"
+          },
+          "test_locked": {
+            "type": "boolean",
+            "const": true,
+            "title": "Test Locked",
+            "default": true
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ComparisonRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "title": "ComparisonResponse"
+      },
+      "ComparisonRow": {
+        "properties": {
+          "task": {
+            "type": "string",
+            "enum": [
+              "post_topic",
+              "post_sentiment",
+              "post_spam",
+              "comment_role",
+              "comment_sentiment",
+              "comment_spam"
+            ],
+            "title": "Task"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "naive_bayes",
+              "knn",
+              "logistic_regression",
+              "svm",
+              "decision_tree",
+              "random_forest"
+            ],
+            "title": "Model"
+          },
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "library",
+              "manual"
+            ],
+            "title": "Implementation"
+          },
+          "macro_f1": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Macro F1"
+          },
+          "accuracy": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Accuracy"
+          },
+          "precision_macro": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Precision Macro"
+          },
+          "recall_macro": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Recall Macro"
+          },
+          "fit_seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fit Seconds"
+          },
+          "predict_seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Predict Seconds"
+          },
+          "train_count": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Train Count"
+          },
+          "validation_count": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Validation Count"
+          },
+          "feature_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feature Count"
+          },
+          "pair_label_agreement": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pair Label Agreement"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "confusion_matrix": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Confusion Matrix"
+          },
+          "per_class": {
+            "items": {
+              "$ref": "#/components/schemas/ClassMetric"
+            },
+            "type": "array",
+            "title": "Per Class"
+          },
+          "config": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Config"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task",
+          "model",
+          "implementation",
+          "macro_f1",
+          "accuracy",
+          "precision_macro",
+          "recall_macro",
+          "fit_seconds",
+          "predict_seconds",
+          "train_count",
+          "validation_count",
+          "labels",
+          "confusion_matrix"
+        ],
+        "title": "ComparisonRow"
       },
       "CoverageRow": {
         "properties": {
@@ -2106,6 +2662,93 @@
           "dataset_version"
         ],
         "title": "HealthResponse"
+      },
+      "ModelSearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Query"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 10
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "post_and_comment",
+              "post_only",
+              "comment_only"
+            ],
+            "title": "Mode",
+            "default": "post_and_comment"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/SearchFilters"
+          },
+          "label_source": {
+            "type": "string",
+            "enum": [
+              "gold",
+              "predicted"
+            ],
+            "title": "Label Source",
+            "default": "gold"
+          },
+          "prediction_model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "naive_bayes",
+                  "knn",
+                  "logistic_regression",
+                  "svm",
+                  "decision_tree",
+                  "random_forest"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction Model Id"
+          },
+          "offset": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Offset",
+            "default": 0
+          },
+          "model_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "naive_bayes",
+                "knn",
+                "logistic_regression",
+                "svm",
+                "decision_tree",
+                "random_forest"
+              ]
+            },
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Model Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "ModelSearchRequest"
       },
       "Page": {
         "properties": {
@@ -2836,6 +3479,39 @@
             ],
             "title": "Model Version"
           },
+          "dataset_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Version"
+          },
+          "macro_precision": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Macro Precision"
+          },
+          "macro_recall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Macro Recall"
+          },
           "feature_id": {
             "type": "string",
             "title": "Feature Id"
@@ -2931,6 +3607,61 @@
               }
             ],
             "title": "Synthetic Percent"
+          },
+          "labels": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Labels"
+          },
+          "per_class": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "object"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Per Class"
+          },
+          "confusion_matrix": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confusion Matrix"
           }
         },
         "type": "object",
@@ -3638,6 +4369,17 @@
       },
       "V5ModelsResponse": {
         "properties": {
+          "roster_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roster Sha256"
+          },
           "dataset_version": {
             "type": "string",
             "title": "Dataset Version"
@@ -3650,7 +4392,8 @@
             "type": "string",
             "enum": [
               "provisional",
-              "demo_baseline"
+              "demo_baseline",
+              "v6_local"
             ],
             "title": "Registry Profile",
             "default": "provisional"
@@ -3757,7 +4500,8 @@
             "type": "string",
             "enum": [
               "provisional",
-              "demo_baseline"
+              "demo_baseline",
+              "v6_local"
             ],
             "title": "Registry Profile",
             "default": "provisional"

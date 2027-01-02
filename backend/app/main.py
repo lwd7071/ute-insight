@@ -13,6 +13,7 @@ from .prediction import PredictionService
 from .routes_b import router as b_router
 from .routes_v5 import create_router as v5_router
 from .model_search import create_router as model_search_router
+from .manual_comparison import create_router as manual_comparison_router
 from .search import SearchService
 from .schemas import (HealthResponse, PostsResponse, PredictRequest, PredictResponse, SearchRequest, SearchResponse, ValidationErrorResponse)
 
@@ -46,6 +47,8 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
                        allow_origins=["http://localhost:5173", "http://localhost:3000",
                                       "http://127.0.0.1:5173", "http://127.0.0.1:3000"],
                        allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type"])
+
+    app.include_router(manual_comparison_router(root))
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError):

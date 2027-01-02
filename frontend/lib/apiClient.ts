@@ -322,3 +322,36 @@ export interface ModelSearchResponse {
 export function compareSearch(body: SearchRequest & {model_ids:string[]}) {
   return requestJson<ModelSearchResponse>("/v5/model-search",{method:"POST",body:JSON.stringify(body)},120000);
 }
+export type ComparisonImplementation = "manual" | "library";
+export interface ComparisonRow {
+  task: string;
+  model: string;
+  implementation: ComparisonImplementation;
+  macro_f1: number;
+  accuracy: number;
+  precision_macro: number;
+  recall_macro: number;
+  fit_seconds: number;
+  predict_seconds: number;
+  train_count: number;
+  validation_count: number;
+  feature_count?: number | null;
+  pair_label_agreement?: number | null;
+  labels: string[];
+  confusion_matrix: number[][];
+  per_class: Array<{label: string; precision: number; recall: number; f1: number; support: number}>;
+  config: Record<string, string | number | boolean | null | Array<string | number | boolean | null>>;
+}
+export interface ManualComparisonResponse {
+  status: "ready" | "unavailable";
+  version: string | null;
+  protocol_summary?: string | null;
+  protocol_feature?: string | null;
+  rows: ComparisonRow[];
+  split: "validation";
+  test_locked: true;
+}
+
+export function fetchManualComparison() {
+  return requestJson<ManualComparisonResponse>("/evaluation/manual-comparison", {method: "GET"}, 10000);
+}

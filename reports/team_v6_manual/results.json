@@ -1,0 +1,5677 @@
+{
+  "version": "v6-bc07ac9143f6",
+  "protocol": {
+    "summary": "V6 real-only: same frozen Train and Validation for both implementations. Fixed matched features and hyperparameters. No synthetic augmentation, no tuning on Validation, Test locked. This is a controlled teaching benchmark, not the retained optimized roster.",
+    "feature": "text_clean; comment-only (no gold or predicted parent labels); Train-fitted word + char TF-IDF, equal block weights and final L2 normalization; DT/RF use shared train-only chi-square top 256 features.",
+    "word_tfidf": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 2500,
+      "sublinear_tf": true
+    },
+    "char_tfidf": {
+      "analyzer": "char",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "max_features": 2500,
+      "sublinear_tf": true
+    },
+    "tree_feature_limit": 256,
+    "random_seed": 42,
+    "sentiment_fit_gate": "sentiment_eligible=1 only for fit; all original real Validation rows scored",
+    "metrics": "Accuracy, macro Precision/Recall/F1 using all configured labels and zero_division=0; confusion rows=true, columns=predicted.",
+    "timing": "Fit and predict wall seconds for classifier only (shared feature transformation excluded); single process, library KNN/RF single job.",
+    "test_scored": false,
+    "synthetic_count": 0,
+    "sklearn_version": "1.9.1"
+  },
+  "rows": [
+    {
+      "task": "post_topic",
+      "model": "naive_bayes",
+      "implementation": "manual",
+      "macro_f1": 0.48292930211526536,
+      "accuracy": 0.6541353383458647,
+      "precision_macro": 0.4874527385283843,
+      "recall_macro": 0.4975810437042174,
+      "fit_seconds": 0.00738660000206437,
+      "predict_seconds": 0.0007564000006823335,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          47,
+          2,
+          10,
+          0,
+          1,
+          11
+        ],
+        [
+          0,
+          36,
+          10,
+          0,
+          4,
+          7
+        ],
+        [
+          6,
+          1,
+          23,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          2,
+          3
+        ],
+        [
+          12,
+          3,
+          4,
+          2,
+          1,
+          66
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.6619718309859155,
+          "recall": 0.6619718309859155,
+          "f1": 0.6619718309859155,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.8372093023255814,
+          "recall": 0.631578947368421,
+          "f1": 0.72,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.4339622641509434,
+          "recall": 0.7419354838709677,
+          "f1": 0.5476190476190477,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.7415730337078652,
+          "recall": 0.75,
+          "f1": 0.7457627118644068,
+          "support": 88
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_topic",
+      "model": "naive_bayes",
+      "implementation": "library",
+      "macro_f1": 0.48292930211526536,
+      "accuracy": 0.6541353383458647,
+      "precision_macro": 0.4874527385283843,
+      "recall_macro": 0.4975810437042174,
+      "fit_seconds": 0.007714000003034016,
+      "predict_seconds": 0.0018510000008973293,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          47,
+          2,
+          10,
+          0,
+          1,
+          11
+        ],
+        [
+          0,
+          36,
+          10,
+          0,
+          4,
+          7
+        ],
+        [
+          6,
+          1,
+          23,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          2,
+          3
+        ],
+        [
+          12,
+          3,
+          4,
+          2,
+          1,
+          66
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.6619718309859155,
+          "recall": 0.6619718309859155,
+          "f1": 0.6619718309859155,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.8372093023255814,
+          "recall": 0.631578947368421,
+          "f1": 0.72,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.4339622641509434,
+          "recall": 0.7419354838709677,
+          "f1": 0.5476190476190477,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.7415730337078652,
+          "recall": 0.75,
+          "f1": 0.7457627118644068,
+          "support": 88
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_topic",
+      "model": "knn",
+      "implementation": "manual",
+      "macro_f1": 0.5983434639140636,
+      "accuracy": 0.7518796992481203,
+      "precision_macro": 0.6927827911467617,
+      "recall_macro": 0.5742189142354139,
+      "fit_seconds": 0.019199900001694914,
+      "predict_seconds": 0.06737180000345688,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          56,
+          5,
+          0,
+          1,
+          0,
+          9
+        ],
+        [
+          1,
+          51,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          7,
+          5,
+          12,
+          0,
+          1,
+          6
+        ],
+        [
+          5,
+          0,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          4,
+          3
+        ],
+        [
+          7,
+          3,
+          2,
+          0,
+          0,
+          76
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.7272727272727273,
+          "recall": 0.7887323943661971,
+          "f1": 0.7567567567567568,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.796875,
+          "recall": 0.8947368421052632,
+          "f1": 0.8429752066115702,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.7058823529411765,
+          "recall": 0.3870967741935484,
+          "f1": 0.5,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.5,
+          "recall": 0.1111111111111111,
+          "f1": 0.18181818181818182,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.76,
+          "recall": 0.8636363636363636,
+          "f1": 0.8085106382978723,
+          "support": 88
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_topic",
+      "model": "knn",
+      "implementation": "library",
+      "macro_f1": 0.5983434639140636,
+      "accuracy": 0.7518796992481203,
+      "precision_macro": 0.6927827911467617,
+      "recall_macro": 0.5742189142354139,
+      "fit_seconds": 0.0020140000015089754,
+      "predict_seconds": 0.020903599997836864,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          56,
+          5,
+          0,
+          1,
+          0,
+          9
+        ],
+        [
+          1,
+          51,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          7,
+          5,
+          12,
+          0,
+          1,
+          6
+        ],
+        [
+          5,
+          0,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          4,
+          3
+        ],
+        [
+          7,
+          3,
+          2,
+          0,
+          0,
+          76
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.7272727272727273,
+          "recall": 0.7887323943661971,
+          "f1": 0.7567567567567568,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.796875,
+          "recall": 0.8947368421052632,
+          "f1": 0.8429752066115702,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.7058823529411765,
+          "recall": 0.3870967741935484,
+          "f1": 0.5,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.5,
+          "recall": 0.1111111111111111,
+          "f1": 0.18181818181818182,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.76,
+          "recall": 0.8636363636363636,
+          "f1": 0.8085106382978723,
+          "support": 88
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_topic",
+      "model": "logistic_regression",
+      "implementation": "manual",
+      "macro_f1": 0.5681909963567454,
+      "accuracy": 0.7368421052631579,
+      "precision_macro": 0.570850875379851,
+      "recall_macro": 0.5712813418787378,
+      "fit_seconds": 0.8589256999985082,
+      "predict_seconds": 0.0004555000014079269,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          55,
+          2,
+          6,
+          1,
+          0,
+          7
+        ],
+        [
+          1,
+          50,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          5,
+          4,
+          18,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          2,
+          2
+        ],
+        [
+          4,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          9,
+          3,
+          4,
+          1,
+          2,
+          69
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.7236842105263158,
+          "recall": 0.7746478873239436,
+          "f1": 0.7482993197278912,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.847457627118644,
+          "recall": 0.8771929824561403,
+          "f1": 0.8620689655172413,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.5625,
+          "recall": 0.5806451612903226,
+          "f1": 0.5714285714285714,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.2,
+          "recall": 0.1111111111111111,
+          "f1": 0.14285714285714285,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.25,
+          "recall": 0.3,
+          "f1": 0.2727272727272727,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.8414634146341463,
+          "recall": 0.7840909090909091,
+          "f1": 0.8117647058823529,
+          "support": 88
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_converged": true,
+      "optimizer_iterations": 106,
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_topic",
+      "model": "logistic_regression",
+      "implementation": "library",
+      "macro_f1": 0.5681909963567454,
+      "accuracy": 0.7368421052631579,
+      "precision_macro": 0.570850875379851,
+      "recall_macro": 0.5712813418787378,
+      "fit_seconds": 0.7395236000011209,
+      "predict_seconds": 0.0007888000000093598,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          55,
+          2,
+          6,
+          1,
+          0,
+          7
+        ],
+        [
+          1,
+          50,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          5,
+          4,
+          18,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          2,
+          2
+        ],
+        [
+          4,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          9,
+          3,
+          4,
+          1,
+          2,
+          69
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.7236842105263158,
+          "recall": 0.7746478873239436,
+          "f1": 0.7482993197278912,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.847457627118644,
+          "recall": 0.8771929824561403,
+          "f1": 0.8620689655172413,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.5625,
+          "recall": 0.5806451612903226,
+          "f1": 0.5714285714285714,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.2,
+          "recall": 0.1111111111111111,
+          "f1": 0.14285714285714285,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.25,
+          "recall": 0.3,
+          "f1": 0.2727272727272727,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.8414634146341463,
+          "recall": 0.7840909090909091,
+          "f1": 0.8117647058823529,
+          "support": 88
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_iterations": [
+        106
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_topic",
+      "model": "svm",
+      "implementation": "manual",
+      "macro_f1": 0.574577326180088,
+      "accuracy": 0.7518796992481203,
+      "precision_macro": 0.5812040780502484,
+      "recall_macro": 0.5738292841774513,
+      "fit_seconds": 0.6815855999993801,
+      "predict_seconds": 0.0003509999987727497,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          57,
+          1,
+          5,
+          1,
+          0,
+          7
+        ],
+        [
+          1,
+          51,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          7,
+          4,
+          16,
+          0,
+          3,
+          1
+        ],
+        [
+          4,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          3,
+          0,
+          2,
+          1,
+          3,
+          1
+        ],
+        [
+          7,
+          3,
+          4,
+          1,
+          1,
+          72
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.7215189873417721,
+          "recall": 0.8028169014084507,
+          "f1": 0.76,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.864406779661017,
+          "recall": 0.8947368421052632,
+          "f1": 0.8793103448275862,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.5714285714285714,
+          "recall": 0.5161290322580645,
+          "f1": 0.5423728813559322,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.2,
+          "recall": 0.1111111111111111,
+          "f1": 0.14285714285714285,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.2727272727272727,
+          "recall": 0.3,
+          "f1": 0.2857142857142857,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.8571428571428571,
+          "recall": 0.8181818181818182,
+          "f1": 0.8372093023255814,
+          "support": 88
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_converged": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "optimizer_iterations": [
+        72,
+        100,
+        110,
+        72,
+        70,
+        106
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_topic",
+      "model": "svm",
+      "implementation": "library",
+      "macro_f1": 0.574577326180088,
+      "accuracy": 0.7518796992481203,
+      "precision_macro": 0.5812040780502484,
+      "recall_macro": 0.5738292841774513,
+      "fit_seconds": 0.18637890000172774,
+      "predict_seconds": 0.0007913000008556992,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          57,
+          1,
+          5,
+          1,
+          0,
+          7
+        ],
+        [
+          1,
+          51,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          7,
+          4,
+          16,
+          0,
+          3,
+          1
+        ],
+        [
+          4,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          3,
+          0,
+          2,
+          1,
+          3,
+          1
+        ],
+        [
+          7,
+          3,
+          4,
+          1,
+          1,
+          72
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.7215189873417721,
+          "recall": 0.8028169014084507,
+          "f1": 0.76,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.864406779661017,
+          "recall": 0.8947368421052632,
+          "f1": 0.8793103448275862,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.5714285714285714,
+          "recall": 0.5161290322580645,
+          "f1": 0.5423728813559322,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.2,
+          "recall": 0.1111111111111111,
+          "f1": 0.14285714285714285,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.2727272727272727,
+          "recall": 0.3,
+          "f1": 0.2857142857142857,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.8571428571428571,
+          "recall": 0.8181818181818182,
+          "f1": 0.8372093023255814,
+          "support": 88
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_iterations": [
+        13
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_topic",
+      "model": "decision_tree",
+      "implementation": "manual",
+      "macro_f1": 0.4035560964705158,
+      "accuracy": 0.5075187969924813,
+      "precision_macro": 0.44579004601756694,
+      "recall_macro": 0.45634711313619225,
+      "fit_seconds": 0.611289400003443,
+      "predict_seconds": 0.0009279999976570252,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          32,
+          4,
+          11,
+          2,
+          16,
+          6
+        ],
+        [
+          4,
+          33,
+          3,
+          1,
+          13,
+          3
+        ],
+        [
+          2,
+          0,
+          14,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          0,
+          4,
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          7,
+          1
+        ],
+        [
+          12,
+          4,
+          9,
+          1,
+          13,
+          49
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.6153846153846154,
+          "recall": 0.4507042253521127,
+          "f1": 0.5203252032520326,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.8048780487804879,
+          "recall": 0.5789473684210527,
+          "f1": 0.673469387755102,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.3333333333333333,
+          "recall": 0.45161290322580644,
+          "f1": 0.3835616438356164,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.1044776119402985,
+          "recall": 0.7,
+          "f1": 0.18181818181818182,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.8166666666666667,
+          "recall": 0.5568181818181818,
+          "f1": 0.6621621621621622,
+          "support": 88
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9887218045112782
+    },
+    {
+      "task": "post_topic",
+      "model": "decision_tree",
+      "implementation": "library",
+      "macro_f1": 0.4087191786590852,
+      "accuracy": 0.5150375939849624,
+      "precision_macro": 0.4511678143241637,
+      "recall_macro": 0.46116502913831886,
+      "fit_seconds": 0.02729130000079749,
+      "predict_seconds": 0.00039850000030128285,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          32,
+          4,
+          11,
+          2,
+          16,
+          6
+        ],
+        [
+          4,
+          34,
+          3,
+          1,
+          13,
+          2
+        ],
+        [
+          2,
+          0,
+          14,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          0,
+          4,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          7,
+          2
+        ],
+        [
+          11,
+          4,
+          9,
+          1,
+          13,
+          50
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.64,
+          "recall": 0.4507042253521127,
+          "f1": 0.5289256198347108,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.8095238095238095,
+          "recall": 0.5964912280701754,
+          "f1": 0.6868686868686869,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.3333333333333333,
+          "recall": 0.45161290322580644,
+          "f1": 0.3835616438356164,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.1044776119402985,
+          "recall": 0.7,
+          "f1": 0.18181818181818182,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.819672131147541,
+          "recall": 0.5681818181818182,
+          "f1": 0.6711409395973155,
+          "support": 88
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9887218045112782
+    },
+    {
+      "task": "post_topic",
+      "model": "random_forest",
+      "implementation": "manual",
+      "macro_f1": 0.5374868483996413,
+      "accuracy": 0.6353383458646616,
+      "precision_macro": 0.5519165270316181,
+      "recall_macro": 0.563568940438605,
+      "fit_seconds": 1.1431133999976737,
+      "predict_seconds": 0.015081999998074025,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          39,
+          3,
+          3,
+          3,
+          15,
+          8
+        ],
+        [
+          2,
+          45,
+          3,
+          0,
+          4,
+          3
+        ],
+        [
+          2,
+          4,
+          16,
+          2,
+          7,
+          0
+        ],
+        [
+          2,
+          0,
+          3,
+          3,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          5,
+          1
+        ],
+        [
+          14,
+          3,
+          2,
+          1,
+          7,
+          61
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.639344262295082,
+          "recall": 0.5492957746478874,
+          "f1": 0.5909090909090909,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.8035714285714286,
+          "recall": 0.7894736842105263,
+          "f1": 0.7964601769911505,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.5714285714285714,
+          "recall": 0.5161290322580645,
+          "f1": 0.5423728813559322,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.3333333333333333,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.1282051282051282,
+          "recall": 0.5,
+          "f1": 0.20408163265306123,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.8356164383561644,
+          "recall": 0.6931818181818182,
+          "f1": 0.7577639751552795,
+          "support": 88
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.849624060150376
+    },
+    {
+      "task": "post_topic",
+      "model": "random_forest",
+      "implementation": "library",
+      "macro_f1": 0.48041797095995725,
+      "accuracy": 0.5827067669172933,
+      "precision_macro": 0.5061584617744038,
+      "recall_macro": 0.5210038151024904,
+      "fit_seconds": 0.05366119999962393,
+      "predict_seconds": 0.0024981000024126843,
+      "feature_seconds": 0.7289610000007087,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "academic_affairs",
+        "buying_selling",
+        "daily_life",
+        "events",
+        "other",
+        "study"
+      ],
+      "confusion_matrix": [
+        [
+          33,
+          3,
+          2,
+          9,
+          15,
+          9
+        ],
+        [
+          2,
+          44,
+          4,
+          0,
+          5,
+          2
+        ],
+        [
+          3,
+          3,
+          13,
+          5,
+          7,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2,
+          5,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          6,
+          1
+        ],
+        [
+          15,
+          3,
+          4,
+          1,
+          8,
+          57
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "academic_affairs",
+          "precision": 0.5892857142857143,
+          "recall": 0.4647887323943662,
+          "f1": 0.5196850393700787,
+          "support": 71
+        },
+        {
+          "label": "buying_selling",
+          "precision": 0.8148148148148148,
+          "recall": 0.7719298245614035,
+          "f1": 0.7927927927927928,
+          "support": 57
+        },
+        {
+          "label": "daily_life",
+          "precision": 0.5652173913043478,
+          "recall": 0.41935483870967744,
+          "f1": 0.48148148148148145,
+          "support": 31
+        },
+        {
+          "label": "events",
+          "precision": 0.1111111111111111,
+          "recall": 0.2222222222222222,
+          "f1": 0.14814814814814814,
+          "support": 9
+        },
+        {
+          "label": "other",
+          "precision": 0.13043478260869565,
+          "recall": 0.6,
+          "f1": 0.21428571428571427,
+          "support": 10
+        },
+        {
+          "label": "study",
+          "precision": 0.8260869565217391,
+          "recall": 0.6477272727272727,
+          "f1": 0.7261146496815286,
+          "support": 88
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.849624060150376
+    },
+    {
+      "task": "post_sentiment",
+      "model": "naive_bayes",
+      "implementation": "manual",
+      "macro_f1": 0.46079127699410954,
+      "accuracy": 0.7669172932330827,
+      "precision_macro": 0.4456719629261834,
+      "recall_macro": 0.49923956366687633,
+      "fit_seconds": 0.004157900002610404,
+      "predict_seconds": 0.0006465000005846377,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          19,
+          1
+        ],
+        [
+          24,
+          190,
+          13
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3157894736842105,
+          "recall": 0.375,
+          "f1": 0.34285714285714286,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8962264150943396,
+          "recall": 0.8370044052863436,
+          "f1": 0.8656036446469249,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.125,
+          "recall": 0.2857142857142857,
+          "f1": 0.17391304347826086,
+          "support": 7
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_sentiment",
+      "model": "naive_bayes",
+      "implementation": "library",
+      "macro_f1": 0.46079127699410954,
+      "accuracy": 0.7669172932330827,
+      "precision_macro": 0.4456719629261834,
+      "recall_macro": 0.49923956366687633,
+      "fit_seconds": 0.005159299998922506,
+      "predict_seconds": 0.0015029000023787376,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          19,
+          1
+        ],
+        [
+          24,
+          190,
+          13
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3157894736842105,
+          "recall": 0.375,
+          "f1": 0.34285714285714286,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8962264150943396,
+          "recall": 0.8370044052863436,
+          "f1": 0.8656036446469249,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.125,
+          "recall": 0.2857142857142857,
+          "f1": 0.17391304347826086,
+          "support": 7
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_sentiment",
+      "model": "knn",
+      "implementation": "manual",
+      "macro_f1": 0.33151642208245985,
+      "accuracy": 0.8195488721804511,
+      "precision_macro": 0.3392820512820513,
+      "recall_macro": 0.3380139500734214,
+      "fit_seconds": 0.018294100002094638,
+      "predict_seconds": 0.07240969999838853,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          29,
+          1
+        ],
+        [
+          9,
+          216,
+          2
+        ],
+        [
+          2,
+          5,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.15384615384615385,
+          "recall": 0.0625,
+          "f1": 0.08888888888888889,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.864,
+          "recall": 0.9515418502202643,
+          "f1": 0.9056603773584906,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_sentiment",
+      "model": "knn",
+      "implementation": "library",
+      "macro_f1": 0.33151642208245985,
+      "accuracy": 0.8195488721804511,
+      "precision_macro": 0.3392820512820513,
+      "recall_macro": 0.3380139500734214,
+      "fit_seconds": 0.002430200001981575,
+      "predict_seconds": 0.022896200000104727,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          29,
+          1
+        ],
+        [
+          9,
+          216,
+          2
+        ],
+        [
+          2,
+          5,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.15384615384615385,
+          "recall": 0.0625,
+          "f1": 0.08888888888888889,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.864,
+          "recall": 0.9515418502202643,
+          "f1": 0.9056603773584906,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_sentiment",
+      "model": "logistic_regression",
+      "implementation": "manual",
+      "macro_f1": 0.45106350259027517,
+      "accuracy": 0.8082706766917294,
+      "precision_macro": 0.4374080021410411,
+      "recall_macro": 0.47678046989720996,
+      "fit_seconds": 0.41743550000319374,
+      "predict_seconds": 0.0003949000019929372,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          18,
+          11,
+          3
+        ],
+        [
+          26,
+          197,
+          4
+        ],
+        [
+          3,
+          4,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3829787234042553,
+          "recall": 0.5625,
+          "f1": 0.45569620253164556,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.9292452830188679,
+          "recall": 0.8678414096916299,
+          "f1": 0.89749430523918,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_converged": true,
+      "optimizer_iterations": 70,
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_sentiment",
+      "model": "logistic_regression",
+      "implementation": "library",
+      "macro_f1": 0.45106350259027517,
+      "accuracy": 0.8082706766917294,
+      "precision_macro": 0.4374080021410411,
+      "recall_macro": 0.47678046989720996,
+      "fit_seconds": 0.426239300002635,
+      "predict_seconds": 0.000792799997725524,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          18,
+          11,
+          3
+        ],
+        [
+          26,
+          197,
+          4
+        ],
+        [
+          3,
+          4,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3829787234042553,
+          "recall": 0.5625,
+          "f1": 0.45569620253164556,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.9292452830188679,
+          "recall": 0.8678414096916299,
+          "f1": 0.89749430523918,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_iterations": [
+        70
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_sentiment",
+      "model": "svm",
+      "implementation": "manual",
+      "macro_f1": 0.4419447640966629,
+      "accuracy": 0.8045112781954887,
+      "precision_macro": 0.42886158558918525,
+      "recall_macro": 0.4663638032305433,
+      "fit_seconds": 0.5610437000032107,
+      "predict_seconds": 0.0003133000027446542,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          17,
+          12,
+          3
+        ],
+        [
+          27,
+          197,
+          3
+        ],
+        [
+          3,
+          4,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3617021276595745,
+          "recall": 0.53125,
+          "f1": 0.43037974683544306,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.9248826291079812,
+          "recall": 0.8678414096916299,
+          "f1": 0.8954545454545455,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_converged": [
+        true,
+        true,
+        true
+      ],
+      "optimizer_iterations": [
+        117,
+        107,
+        88
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_sentiment",
+      "model": "svm",
+      "implementation": "library",
+      "macro_f1": 0.4419447640966629,
+      "accuracy": 0.8045112781954887,
+      "precision_macro": 0.42886158558918525,
+      "recall_macro": 0.4663638032305433,
+      "fit_seconds": 0.1703592000012577,
+      "predict_seconds": 0.0007743999995000195,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          17,
+          12,
+          3
+        ],
+        [
+          27,
+          197,
+          3
+        ],
+        [
+          3,
+          4,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3617021276595745,
+          "recall": 0.53125,
+          "f1": 0.43037974683544306,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.9248826291079812,
+          "recall": 0.8678414096916299,
+          "f1": 0.8954545454545455,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_iterations": [
+        14
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_sentiment",
+      "model": "decision_tree",
+      "implementation": "manual",
+      "macro_f1": 0.5127657363601912,
+      "accuracy": 0.8082706766917294,
+      "precision_macro": 0.4997848669248264,
+      "recall_macro": 0.5615428990979652,
+      "fit_seconds": 0.4849426000000676,
+      "predict_seconds": 0.0005171000011614524,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          17,
+          3
+        ],
+        [
+          16,
+          200,
+          11
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.41379310344827586,
+          "recall": 0.375,
+          "f1": 0.39344262295081966,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.9090909090909091,
+          "recall": 0.8810572687224669,
+          "f1": 0.8948545861297539,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.17647058823529413,
+          "recall": 0.42857142857142855,
+          "f1": 0.25,
+          "support": 7
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9924812030075187
+    },
+    {
+      "task": "post_sentiment",
+      "model": "decision_tree",
+      "implementation": "library",
+      "macro_f1": 0.5046998313898295,
+      "accuracy": 0.8007518796992481,
+      "precision_macro": 0.4933149070081087,
+      "recall_macro": 0.558606041535557,
+      "fit_seconds": 0.018607599999086233,
+      "predict_seconds": 0.00043279999954393134,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          17,
+          3
+        ],
+        [
+          16,
+          198,
+          13
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.41379310344827586,
+          "recall": 0.375,
+          "f1": 0.39344262295081966,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.908256880733945,
+          "recall": 0.8722466960352423,
+          "f1": 0.8898876404494382,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.15789473684210525,
+          "recall": 0.42857142857142855,
+          "f1": 0.23076923076923078,
+          "support": 7
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9924812030075187
+    },
+    {
+      "task": "post_sentiment",
+      "model": "random_forest",
+      "implementation": "manual",
+      "macro_f1": 0.4348351765584439,
+      "accuracy": 0.8345864661654135,
+      "precision_macro": 0.4370763336280578,
+      "recall_macro": 0.43337004405286345,
+      "fit_seconds": 1.1562377999980527,
+      "predict_seconds": 0.008720100002392428,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          18,
+          2
+        ],
+        [
+          16,
+          210,
+          1
+        ],
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.41379310344827586,
+          "recall": 0.375,
+          "f1": 0.39344262295081966,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8974358974358975,
+          "recall": 0.9251101321585903,
+          "f1": 0.911062906724512,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.8571428571428571
+    },
+    {
+      "task": "post_sentiment",
+      "model": "random_forest",
+      "implementation": "library",
+      "macro_f1": 0.47443241689817034,
+      "accuracy": 0.7593984962406015,
+      "precision_macro": 0.45610001084944124,
+      "recall_macro": 0.5514015628277743,
+      "fit_seconds": 0.06313810000210651,
+      "predict_seconds": 0.0035408000003371853,
+      "feature_seconds": 0.653669200000877,
+      "train_count": 1021,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          13,
+          15,
+          4
+        ],
+        [
+          25,
+          186,
+          16
+        ],
+        [
+          3,
+          1,
+          3
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3170731707317073,
+          "recall": 0.40625,
+          "f1": 0.3561643835616438,
+          "support": 32
+        },
+        {
+          "label": "neutral",
+          "precision": 0.9207920792079208,
+          "recall": 0.8193832599118943,
+          "f1": 0.8671328671328671,
+          "support": 227
+        },
+        {
+          "label": "positive",
+          "precision": 0.13043478260869565,
+          "recall": 0.42857142857142855,
+          "f1": 0.2,
+          "support": 7
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.8571428571428571
+    },
+    {
+      "task": "post_spam",
+      "model": "naive_bayes",
+      "implementation": "manual",
+      "macro_f1": 0.8444940476190477,
+      "accuracy": 0.9172932330827067,
+      "precision_macro": 0.866598893030611,
+      "recall_macro": 0.8263448969331322,
+      "fit_seconds": 0.008408400000917027,
+      "predict_seconds": 0.0009807999995246064,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          213,
+          8
+        ],
+        [
+          14,
+          31
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9383259911894273,
+          "recall": 0.9638009049773756,
+          "f1": 0.9508928571428571,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.7948717948717948,
+          "recall": 0.6888888888888889,
+          "f1": 0.7380952380952381,
+          "support": 45
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_spam",
+      "model": "naive_bayes",
+      "implementation": "library",
+      "macro_f1": 0.8444940476190477,
+      "accuracy": 0.9172932330827067,
+      "precision_macro": 0.866598893030611,
+      "recall_macro": 0.8263448969331322,
+      "fit_seconds": 0.006487099999503698,
+      "predict_seconds": 0.0027810999999928754,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          213,
+          8
+        ],
+        [
+          14,
+          31
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9383259911894273,
+          "recall": 0.9638009049773756,
+          "f1": 0.9508928571428571,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.7948717948717948,
+          "recall": 0.6888888888888889,
+          "f1": 0.7380952380952381,
+          "support": 45
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_spam",
+      "model": "knn",
+      "implementation": "manual",
+      "macro_f1": 0.915301148749602,
+      "accuracy": 0.9511278195488722,
+      "precision_macro": 0.9051987767584098,
+      "recall_macro": 0.9263448969331323,
+      "fit_seconds": 0.020472300002438715,
+      "predict_seconds": 0.08039240000289283,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          213,
+          8
+        ],
+        [
+          5,
+          40
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9770642201834863,
+          "recall": 0.9638009049773756,
+          "f1": 0.9703872437357631,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.8333333333333334,
+          "recall": 0.8888888888888888,
+          "f1": 0.8602150537634409,
+          "support": 45
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_spam",
+      "model": "knn",
+      "implementation": "library",
+      "macro_f1": 0.915301148749602,
+      "accuracy": 0.9511278195488722,
+      "precision_macro": 0.9051987767584098,
+      "recall_macro": 0.9263448969331323,
+      "fit_seconds": 0.004042500000650762,
+      "predict_seconds": 0.04061500000170781,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          213,
+          8
+        ],
+        [
+          5,
+          40
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9770642201834863,
+          "recall": 0.9638009049773756,
+          "f1": 0.9703872437357631,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.8333333333333334,
+          "recall": 0.8888888888888888,
+          "f1": 0.8602150537634409,
+          "support": 45
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_spam",
+      "model": "logistic_regression",
+      "implementation": "manual",
+      "macro_f1": 0.9295194508009152,
+      "accuracy": 0.9586466165413534,
+      "precision_macro": 0.9130555555555555,
+      "recall_macro": 0.9485671191553544,
+      "fit_seconds": 0.08556230000249343,
+      "predict_seconds": 0.00014229999942472205,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          213,
+          8
+        ],
+        [
+          3,
+          42
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9861111111111112,
+          "recall": 0.9638009049773756,
+          "f1": 0.9748283752860412,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.84,
+          "recall": 0.9333333333333333,
+          "f1": 0.8842105263157894,
+          "support": 45
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_converged": true,
+      "optimizer_iterations": 39,
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_spam",
+      "model": "logistic_regression",
+      "implementation": "library",
+      "macro_f1": 0.9295194508009152,
+      "accuracy": 0.9586466165413534,
+      "precision_macro": 0.9130555555555555,
+      "recall_macro": 0.9485671191553544,
+      "fit_seconds": 0.08849530000225059,
+      "predict_seconds": 0.0004748999999719672,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          213,
+          8
+        ],
+        [
+          3,
+          42
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9861111111111112,
+          "recall": 0.9638009049773756,
+          "f1": 0.9748283752860412,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.84,
+          "recall": 0.9333333333333333,
+          "f1": 0.8842105263157894,
+          "support": 45
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_iterations": [
+        39
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_spam",
+      "model": "svm",
+      "implementation": "manual",
+      "macro_f1": 0.9413623337497244,
+      "accuracy": 0.9661654135338346,
+      "precision_macro": 0.9306192660550459,
+      "recall_macro": 0.9530920060331824,
+      "fit_seconds": 0.11145240000041667,
+      "predict_seconds": 0.0001244000013684854,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          215,
+          6
+        ],
+        [
+          3,
+          42
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9862385321100917,
+          "recall": 0.9728506787330317,
+          "f1": 0.979498861047836,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.875,
+          "recall": 0.9333333333333333,
+          "f1": 0.9032258064516129,
+          "support": 45
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_converged": [
+        true
+      ],
+      "optimizer_iterations": [
+        67
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_spam",
+      "model": "svm",
+      "implementation": "library",
+      "macro_f1": 0.9413623337497244,
+      "accuracy": 0.9661654135338346,
+      "precision_macro": 0.9306192660550459,
+      "recall_macro": 0.9530920060331824,
+      "fit_seconds": 0.05537480000202777,
+      "predict_seconds": 0.000609200000326382,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          215,
+          6
+        ],
+        [
+          3,
+          42
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9862385321100917,
+          "recall": 0.9728506787330317,
+          "f1": 0.979498861047836,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.875,
+          "recall": 0.9333333333333333,
+          "f1": 0.9032258064516129,
+          "support": 45
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_iterations": [
+        9
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "post_spam",
+      "model": "decision_tree",
+      "implementation": "manual",
+      "macro_f1": 0.8448690134602375,
+      "accuracy": 0.9060150375939849,
+      "precision_macro": 0.8237246680642907,
+      "recall_macro": 0.8726495726495727,
+      "fit_seconds": 0.3722407999994175,
+      "predict_seconds": 0.000552999998035375,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          204,
+          17
+        ],
+        [
+          8,
+          37
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9622641509433962,
+          "recall": 0.9230769230769231,
+          "f1": 0.9422632794457275,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.6851851851851852,
+          "recall": 0.8222222222222222,
+          "f1": 0.7474747474747475,
+          "support": 45
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9774436090225563
+    },
+    {
+      "task": "post_spam",
+      "model": "decision_tree",
+      "implementation": "library",
+      "macro_f1": 0.8374635073664201,
+      "accuracy": 0.8984962406015038,
+      "precision_macro": 0.8107592838196287,
+      "recall_macro": 0.8769733534439417,
+      "fit_seconds": 0.022252599999774247,
+      "predict_seconds": 0.00037400000292109326,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          201,
+          20
+        ],
+        [
+          7,
+          38
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9663461538461539,
+          "recall": 0.9095022624434389,
+          "f1": 0.9370629370629371,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.6551724137931034,
+          "recall": 0.8444444444444444,
+          "f1": 0.7378640776699029,
+          "support": 45
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9774436090225563
+    },
+    {
+      "task": "post_spam",
+      "model": "random_forest",
+      "implementation": "manual",
+      "macro_f1": 0.8928309041355611,
+      "accuracy": 0.9360902255639098,
+      "precision_macro": 0.8729331416247305,
+      "recall_macro": 0.9172951231774761,
+      "fit_seconds": 0.8934737999989011,
+      "predict_seconds": 0.013124799999786774,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          209,
+          12
+        ],
+        [
+          5,
+          40
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9766355140186916,
+          "recall": 0.9457013574660633,
+          "f1": 0.960919540229885,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.7692307692307693,
+          "recall": 0.8888888888888888,
+          "f1": 0.8247422680412371,
+          "support": 45
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.9586466165413534
+    },
+    {
+      "task": "post_spam",
+      "model": "random_forest",
+      "implementation": "library",
+      "macro_f1": 0.8586234387456817,
+      "accuracy": 0.9097744360902256,
+      "precision_macro": 0.8263094762095162,
+      "recall_macro": 0.910306686777275,
+      "fit_seconds": 0.04883989999871119,
+      "predict_seconds": 0.0023934999990160577,
+      "feature_seconds": 0.9449340999999549,
+      "train_count": 1241,
+      "validation_count": 266,
+      "feature_count": 256,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          201,
+          20
+        ],
+        [
+          4,
+          41
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9804878048780488,
+          "recall": 0.9095022624434389,
+          "f1": 0.9436619718309859,
+          "support": 221
+        },
+        {
+          "label": "1",
+          "precision": 0.6721311475409836,
+          "recall": 0.9111111111111111,
+          "f1": 0.7735849056603774,
+          "support": 45
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.9586466165413534
+    },
+    {
+      "task": "comment_role",
+      "model": "naive_bayes",
+      "implementation": "manual",
+      "macro_f1": 0.645146946768859,
+      "accuracy": 0.6390041493775933,
+      "precision_macro": 0.6628870712323346,
+      "recall_macro": 0.6357277622735913,
+      "fit_seconds": 0.0065496999995957594,
+      "predict_seconds": 0.0009471000012126751,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          168,
+          25,
+          158,
+          2
+        ],
+        [
+          31,
+          93,
+          79,
+          1
+        ],
+        [
+          88,
+          44,
+          485,
+          2
+        ],
+        [
+          0,
+          1,
+          4,
+          24
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.5853658536585366,
+          "recall": 0.47592067988668557,
+          "f1": 0.525,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.5705521472392638,
+          "recall": 0.45588235294117646,
+          "f1": 0.5068119891008175,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.6680440771349863,
+          "recall": 0.7835218093699515,
+          "f1": 0.7211895910780669,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.8275862068965517,
+          "recall": 0.8275862068965517,
+          "f1": 0.8275862068965517,
+          "support": 29
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_role",
+      "model": "naive_bayes",
+      "implementation": "library",
+      "macro_f1": 0.645146946768859,
+      "accuracy": 0.6390041493775933,
+      "precision_macro": 0.6628870712323346,
+      "recall_macro": 0.6357277622735913,
+      "fit_seconds": 0.007837000001018168,
+      "predict_seconds": 0.0018607999991218094,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          168,
+          25,
+          158,
+          2
+        ],
+        [
+          31,
+          93,
+          79,
+          1
+        ],
+        [
+          88,
+          44,
+          485,
+          2
+        ],
+        [
+          0,
+          1,
+          4,
+          24
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.5853658536585366,
+          "recall": 0.47592067988668557,
+          "f1": 0.525,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.5705521472392638,
+          "recall": 0.45588235294117646,
+          "f1": 0.5068119891008175,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.6680440771349863,
+          "recall": 0.7835218093699515,
+          "f1": 0.7211895910780669,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.8275862068965517,
+          "recall": 0.8275862068965517,
+          "f1": 0.8275862068965517,
+          "support": 29
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_role",
+      "model": "knn",
+      "implementation": "manual",
+      "macro_f1": 0.663215102380483,
+      "accuracy": 0.6630705394190871,
+      "precision_macro": 0.6727407068652479,
+      "recall_macro": 0.6584566410630445,
+      "fit_seconds": 0.022444300000643125,
+      "predict_seconds": 0.6132561000013084,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          188,
+          23,
+          140,
+          2
+        ],
+        [
+          39,
+          99,
+          64,
+          2
+        ],
+        [
+          83,
+          46,
+          488,
+          2
+        ],
+        [
+          0,
+          2,
+          3,
+          24
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.6064516129032258,
+          "recall": 0.5325779036827195,
+          "f1": 0.5671191553544495,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.5823529411764706,
+          "recall": 0.4852941176470588,
+          "f1": 0.5294117647058824,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.702158273381295,
+          "recall": 0.7883683360258481,
+          "f1": 0.7427701674277016,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.8,
+          "recall": 0.8275862068965517,
+          "f1": 0.8135593220338984,
+          "support": 29
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 0.9402489626556016
+    },
+    {
+      "task": "comment_role",
+      "model": "knn",
+      "implementation": "library",
+      "macro_f1": 0.6358397186763021,
+      "accuracy": 0.6107883817427386,
+      "precision_macro": 0.6401832955077437,
+      "recall_macro": 0.6342297284240902,
+      "fit_seconds": 0.0036419000025489368,
+      "predict_seconds": 0.21743360000255052,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          192,
+          23,
+          136,
+          2
+        ],
+        [
+          40,
+          99,
+          63,
+          2
+        ],
+        [
+          150,
+          46,
+          421,
+          2
+        ],
+        [
+          0,
+          2,
+          3,
+          24
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.5026178010471204,
+          "recall": 0.5439093484419264,
+          "f1": 0.5224489795918368,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.5823529411764706,
+          "recall": 0.4852941176470588,
+          "f1": 0.5294117647058824,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.6757624398073836,
+          "recall": 0.6801292407108239,
+          "f1": 0.677938808373591,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.8,
+          "recall": 0.8275862068965517,
+          "f1": 0.8135593220338984,
+          "support": 29
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 0.9402489626556016
+    },
+    {
+      "task": "comment_role",
+      "model": "logistic_regression",
+      "implementation": "manual",
+      "macro_f1": 0.7413654099244926,
+      "accuracy": 0.7062240663900415,
+      "precision_macro": 0.7347151630267077,
+      "recall_macro": 0.7505462080340889,
+      "fit_seconds": 2.2514092000019446,
+      "predict_seconds": 0.0006359999970300123,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          238,
+          19,
+          95,
+          1
+        ],
+        [
+          28,
+          147,
+          28,
+          1
+        ],
+        [
+          116,
+          62,
+          440,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          26
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.6230366492146597,
+          "recall": 0.6742209631728046,
+          "f1": 0.6476190476190476,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.6391304347826087,
+          "recall": 0.7205882352941176,
+          "f1": 0.6774193548387096,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.7801418439716312,
+          "recall": 0.7108239095315024,
+          "f1": 0.7438715131022823,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.896551724137931,
+          "recall": 0.896551724137931,
+          "f1": 0.896551724137931,
+          "support": 29
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_converged": true,
+      "optimizer_iterations": 195,
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_role",
+      "model": "logistic_regression",
+      "implementation": "library",
+      "macro_f1": 0.7413654099244926,
+      "accuracy": 0.7062240663900415,
+      "precision_macro": 0.7347151630267077,
+      "recall_macro": 0.7505462080340889,
+      "fit_seconds": 2.74533270000029,
+      "predict_seconds": 0.004580799999530427,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          238,
+          19,
+          95,
+          1
+        ],
+        [
+          28,
+          147,
+          28,
+          1
+        ],
+        [
+          116,
+          62,
+          440,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          26
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.6230366492146597,
+          "recall": 0.6742209631728046,
+          "f1": 0.6476190476190476,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.6391304347826087,
+          "recall": 0.7205882352941176,
+          "f1": 0.6774193548387096,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.7801418439716312,
+          "recall": 0.7108239095315024,
+          "f1": 0.7438715131022823,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.896551724137931,
+          "recall": 0.896551724137931,
+          "f1": 0.896551724137931,
+          "support": 29
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_iterations": [
+        208
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_role",
+      "model": "svm",
+      "implementation": "manual",
+      "macro_f1": 0.7378062319728983,
+      "accuracy": 0.700414937759336,
+      "precision_macro": 0.7300927691100638,
+      "recall_macro": 0.7489665541045741,
+      "fit_seconds": 1.5385244999997667,
+      "predict_seconds": 0.00047789999734959565,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          234,
+          20,
+          98,
+          1
+        ],
+        [
+          28,
+          150,
+          25,
+          1
+        ],
+        [
+          118,
+          66,
+          434,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          26
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.6157894736842106,
+          "recall": 0.6628895184135978,
+          "f1": 0.6384720327421555,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.6302521008403361,
+          "recall": 0.7352941176470589,
+          "f1": 0.6787330316742082,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.7777777777777778,
+          "recall": 0.7011308562197092,
+          "f1": 0.7374681393372983,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.896551724137931,
+          "recall": 0.896551724137931,
+          "f1": 0.896551724137931,
+          "support": 29
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_converged": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "optimizer_iterations": [
+        191,
+        138,
+        174,
+        100
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_role",
+      "model": "svm",
+      "implementation": "library",
+      "macro_f1": 0.7378062319728983,
+      "accuracy": 0.700414937759336,
+      "precision_macro": 0.7300927691100638,
+      "recall_macro": 0.7489665541045741,
+      "fit_seconds": 0.49392169999919133,
+      "predict_seconds": 0.0009988999991037417,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          234,
+          20,
+          98,
+          1
+        ],
+        [
+          28,
+          150,
+          25,
+          1
+        ],
+        [
+          118,
+          66,
+          434,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          26
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.6157894736842106,
+          "recall": 0.6628895184135978,
+          "f1": 0.6384720327421555,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.6302521008403361,
+          "recall": 0.7352941176470589,
+          "f1": 0.6787330316742082,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.7777777777777778,
+          "recall": 0.7011308562197092,
+          "f1": 0.7374681393372983,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.896551724137931,
+          "recall": 0.896551724137931,
+          "f1": 0.896551724137931,
+          "support": 29
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_iterations": [
+        15
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_role",
+      "model": "decision_tree",
+      "implementation": "manual",
+      "macro_f1": 0.6464059440288455,
+      "accuracy": 0.6215767634854772,
+      "precision_macro": 0.6535065899285933,
+      "recall_macro": 0.6444403115298535,
+      "fit_seconds": 4.61198190000141,
+      "predict_seconds": 0.0020018000031996053,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          157,
+          26,
+          169,
+          1
+        ],
+        [
+          37,
+          98,
+          68,
+          1
+        ],
+        [
+          92,
+          57,
+          468,
+          2
+        ],
+        [
+          0,
+          2,
+          1,
+          26
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.548951048951049,
+          "recall": 0.4447592067988669,
+          "f1": 0.49139280125195617,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.5355191256830601,
+          "recall": 0.4803921568627451,
+          "f1": 0.5064599483204134,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.6628895184135978,
+          "recall": 0.7560581583198708,
+          "f1": 0.7064150943396227,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.8666666666666667,
+          "recall": 0.896551724137931,
+          "f1": 0.8813559322033898,
+          "support": 29
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9983402489626556
+    },
+    {
+      "task": "comment_role",
+      "model": "decision_tree",
+      "implementation": "library",
+      "macro_f1": 0.6359422999701447,
+      "accuracy": 0.6199170124481328,
+      "precision_macro": 0.6496782885593084,
+      "recall_macro": 0.6271989322195086,
+      "fit_seconds": 0.14389760000267415,
+      "predict_seconds": 0.0007322000019485131,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          157,
+          26,
+          169,
+          1
+        ],
+        [
+          37,
+          98,
+          68,
+          1
+        ],
+        [
+          92,
+          57,
+          468,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          24
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.548951048951049,
+          "recall": 0.4447592067988669,
+          "f1": 0.49139280125195617,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.5297297297297298,
+          "recall": 0.4803921568627451,
+          "f1": 0.5038560411311054,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.6628895184135978,
+          "recall": 0.7560581583198708,
+          "f1": 0.7064150943396227,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.8571428571428571,
+          "recall": 0.8275862068965517,
+          "f1": 0.8421052631578947,
+          "support": 29
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9983402489626556
+    },
+    {
+      "task": "comment_role",
+      "model": "random_forest",
+      "implementation": "manual",
+      "macro_f1": 0.6451420606069682,
+      "accuracy": 0.6190871369294606,
+      "precision_macro": 0.6489992932138204,
+      "recall_macro": 0.6432892641179366,
+      "fit_seconds": 5.802278799998021,
+      "predict_seconds": 0.027745900002628332,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          168,
+          29,
+          155,
+          1
+        ],
+        [
+          37,
+          104,
+          62,
+          1
+        ],
+        [
+          98,
+          70,
+          449,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          25
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.5544554455445545,
+          "recall": 0.47592067988668557,
+          "f1": 0.5121951219512195,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.5073170731707317,
+          "recall": 0.5098039215686274,
+          "f1": 0.508557457212714,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.6721556886227545,
+          "recall": 0.7253634894991923,
+          "f1": 0.6977466977466977,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.8620689655172413,
+          "recall": 0.8620689655172413,
+          "f1": 0.8620689655172413,
+          "support": 29
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.8962655601659751
+    },
+    {
+      "task": "comment_role",
+      "model": "random_forest",
+      "implementation": "library",
+      "macro_f1": 0.6303076747045604,
+      "accuracy": 0.6066390041493775,
+      "precision_macro": 0.6292989647172196,
+      "recall_macro": 0.6330316396706739,
+      "fit_seconds": 0.5363450000004377,
+      "predict_seconds": 0.09344309999869438,
+      "feature_seconds": 1.1764984000001277,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "answer",
+        "follow_up_question",
+        "other_opinion",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          165,
+          31,
+          156,
+          1
+        ],
+        [
+          43,
+          100,
+          59,
+          2
+        ],
+        [
+          99,
+          77,
+          441,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          25
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "answer",
+          "precision": 0.5374592833876222,
+          "recall": 0.46742209631728043,
+          "f1": 0.5,
+          "support": 353
+        },
+        {
+          "label": "follow_up_question",
+          "precision": 0.47619047619047616,
+          "recall": 0.49019607843137253,
+          "f1": 0.4830917874396135,
+          "support": 204
+        },
+        {
+          "label": "other_opinion",
+          "precision": 0.6702127659574468,
+          "recall": 0.7124394184168013,
+          "f1": 0.6906812842599843,
+          "support": 619
+        },
+        {
+          "label": "thank_you",
+          "precision": 0.8333333333333334,
+          "recall": 0.8620689655172413,
+          "f1": 0.847457627118644,
+          "support": 29
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.8962655601659751
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "naive_bayes",
+      "implementation": "manual",
+      "macro_f1": 0.482170499859582,
+      "accuracy": 0.678838174273859,
+      "precision_macro": 0.4720827607612268,
+      "recall_macro": 0.5263218132384017,
+      "fit_seconds": 0.006406500000593951,
+      "predict_seconds": 0.0010532000014791265,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          55,
+          53,
+          29
+        ],
+        [
+          95,
+          718,
+          151
+        ],
+        [
+          13,
+          46,
+          45
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3374233128834356,
+          "recall": 0.40145985401459855,
+          "f1": 0.36666666666666664,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8788249694002448,
+          "recall": 0.7448132780082988,
+          "f1": 0.8062886019090398,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.2,
+          "recall": 0.4326923076923077,
+          "f1": 0.2735562310030395,
+          "support": 104
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "naive_bayes",
+      "implementation": "library",
+      "macro_f1": 0.482170499859582,
+      "accuracy": 0.678838174273859,
+      "precision_macro": 0.4720827607612268,
+      "recall_macro": 0.5263218132384017,
+      "fit_seconds": 0.006995500003540656,
+      "predict_seconds": 0.0017662000027485192,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          55,
+          53,
+          29
+        ],
+        [
+          95,
+          718,
+          151
+        ],
+        [
+          13,
+          46,
+          45
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3374233128834356,
+          "recall": 0.40145985401459855,
+          "f1": 0.36666666666666664,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8788249694002448,
+          "recall": 0.7448132780082988,
+          "f1": 0.8062886019090398,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.2,
+          "recall": 0.4326923076923077,
+          "f1": 0.2735562310030395,
+          "support": 104
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "knn",
+      "implementation": "manual",
+      "macro_f1": 0.3915330951534653,
+      "accuracy": 0.7526970954356846,
+      "precision_macro": 0.48361931329198443,
+      "recall_macro": 0.37924557900630834,
+      "fit_seconds": 0.020116299998335307,
+      "predict_seconds": 0.5111452000019199,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          15,
+          121,
+          1
+        ],
+        [
+          72,
+          880,
+          12
+        ],
+        [
+          6,
+          86,
+          12
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.16129032258064516,
+          "recall": 0.10948905109489052,
+          "f1": 0.13043478260869565,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8095676172953082,
+          "recall": 0.9128630705394191,
+          "f1": 0.8581179912237933,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.48,
+          "recall": 0.11538461538461539,
+          "f1": 0.18604651162790697,
+          "support": 104
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 0.941908713692946
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "knn",
+      "implementation": "library",
+      "macro_f1": 0.42123088970026573,
+      "accuracy": 0.8058091286307054,
+      "precision_macro": 0.6493590369897161,
+      "recall_macro": 0.401375592837567,
+      "fit_seconds": 0.0032009000024117995,
+      "predict_seconds": 0.12114429999928689,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          15,
+          121,
+          1
+        ],
+        [
+          8,
+          944,
+          12
+        ],
+        [
+          0,
+          92,
+          12
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.6521739130434783,
+          "recall": 0.10948905109489052,
+          "f1": 0.1875,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8159031979256698,
+          "recall": 0.979253112033195,
+          "f1": 0.8901461574728902,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.48,
+          "recall": 0.11538461538461539,
+          "f1": 0.18604651162790697,
+          "support": 104
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 0.941908713692946
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "logistic_regression",
+      "implementation": "manual",
+      "macro_f1": 0.5515912769696344,
+      "accuracy": 0.7568464730290456,
+      "precision_macro": 0.5355810990428669,
+      "recall_macro": 0.5737508571730336,
+      "fit_seconds": 1.2551827000024787,
+      "predict_seconds": 0.00046549999751732685,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          69,
+          58,
+          10
+        ],
+        [
+          81,
+          803,
+          80
+        ],
+        [
+          16,
+          48,
+          40
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.41566265060240964,
+          "recall": 0.5036496350364964,
+          "f1": 0.45544554455445546,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8833883388338833,
+          "recall": 0.83298755186722,
+          "f1": 0.8574479444741057,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.3076923076923077,
+          "recall": 0.38461538461538464,
+          "f1": 0.3418803418803419,
+          "support": 104
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_converged": true,
+      "optimizer_iterations": 184,
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "logistic_regression",
+      "implementation": "library",
+      "macro_f1": 0.5515912769696344,
+      "accuracy": 0.7568464730290456,
+      "precision_macro": 0.5355810990428669,
+      "recall_macro": 0.5737508571730336,
+      "fit_seconds": 1.086904300002061,
+      "predict_seconds": 0.0008301999987452291,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          69,
+          58,
+          10
+        ],
+        [
+          81,
+          803,
+          80
+        ],
+        [
+          16,
+          48,
+          40
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.41566265060240964,
+          "recall": 0.5036496350364964,
+          "f1": 0.45544554455445546,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8833883388338833,
+          "recall": 0.83298755186722,
+          "f1": 0.8574479444741057,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.3076923076923077,
+          "recall": 0.38461538461538464,
+          "f1": 0.3418803418803419,
+          "support": 104
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_iterations": [
+        206
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "svm",
+      "implementation": "manual",
+      "macro_f1": 0.5396764661087162,
+      "accuracy": 0.750207468879668,
+      "precision_macro": 0.5243098004085868,
+      "recall_macro": 0.5613201008338362,
+      "fit_seconds": 0.8902548000005481,
+      "predict_seconds": 0.00046239999937824905,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          63,
+          60,
+          14
+        ],
+        [
+          91,
+          800,
+          73
+        ],
+        [
+          16,
+          47,
+          41
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.37058823529411766,
+          "recall": 0.45985401459854014,
+          "f1": 0.41042345276872966,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8820286659316428,
+          "recall": 0.8298755186721992,
+          "f1": 0.8551576696953501,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.3203125,
+          "recall": 0.3942307692307692,
+          "f1": 0.35344827586206895,
+          "support": 104
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_converged": [
+        true,
+        true,
+        true
+      ],
+      "optimizer_iterations": [
+        182,
+        212,
+        142
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "svm",
+      "implementation": "library",
+      "macro_f1": 0.5396764661087162,
+      "accuracy": 0.750207468879668,
+      "precision_macro": 0.5243098004085868,
+      "recall_macro": 0.5613201008338362,
+      "fit_seconds": 0.2832890999998199,
+      "predict_seconds": 0.0009159000001091044,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          63,
+          60,
+          14
+        ],
+        [
+          91,
+          800,
+          73
+        ],
+        [
+          16,
+          47,
+          41
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.37058823529411766,
+          "recall": 0.45985401459854014,
+          "f1": 0.41042345276872966,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8820286659316428,
+          "recall": 0.8298755186721992,
+          "f1": 0.8551576696953501,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.3203125,
+          "recall": 0.3942307692307692,
+          "f1": 0.35344827586206895,
+          "support": 104
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_iterations": [
+        14
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "decision_tree",
+      "implementation": "manual",
+      "macro_f1": 0.4476713770871095,
+      "accuracy": 0.775103734439834,
+      "precision_macro": 0.49885773624091384,
+      "recall_macro": 0.42978461755909736,
+      "fit_seconds": 2.491774499998428,
+      "predict_seconds": 0.0015418000002682675,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          32,
+          100,
+          5
+        ],
+        [
+          50,
+          888,
+          26
+        ],
+        [
+          8,
+          82,
+          14
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.35555555555555557,
+          "recall": 0.23357664233576642,
+          "f1": 0.28193832599118945,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8299065420560747,
+          "recall": 0.921161825726141,
+          "f1": 0.8731563421828908,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.3111111111111111,
+          "recall": 0.1346153846153846,
+          "f1": 0.18791946308724833,
+          "support": 104
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9925311203319502
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "decision_tree",
+      "implementation": "library",
+      "macro_f1": 0.4526242863884083,
+      "accuracy": 0.7759336099585062,
+      "precision_macro": 0.504765853533523,
+      "recall_macro": 0.43430501614164574,
+      "fit_seconds": 0.0853741999999329,
+      "predict_seconds": 0.0005969999983790331,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          34,
+          99,
+          4
+        ],
+        [
+          51,
+          887,
+          26
+        ],
+        [
+          8,
+          82,
+          14
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3655913978494624,
+          "recall": 0.24817518248175183,
+          "f1": 0.2956521739130435,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8305243445692884,
+          "recall": 0.9201244813278008,
+          "f1": 0.8730314960629921,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.3181818181818182,
+          "recall": 0.1346153846153846,
+          "f1": 0.1891891891891892,
+          "support": 104
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9925311203319502
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "random_forest",
+      "implementation": "manual",
+      "macro_f1": 0.46810959139782987,
+      "accuracy": 0.7593360995850622,
+      "precision_macro": 0.4869602588734958,
+      "recall_macro": 0.45761255079939395,
+      "fit_seconds": 3.933467399998335,
+      "predict_seconds": 0.013639799999509705,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          43,
+          87,
+          7
+        ],
+        [
+          69,
+          854,
+          41
+        ],
+        [
+          12,
+          74,
+          18
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.3467741935483871,
+          "recall": 0.31386861313868614,
+          "f1": 0.32950191570881227,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8413793103448276,
+          "recall": 0.8858921161825726,
+          "f1": 0.8630621526023244,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.2727272727272727,
+          "recall": 0.17307692307692307,
+          "f1": 0.21176470588235294,
+          "support": 104
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.9070539419087137
+    },
+    {
+      "task": "comment_sentiment",
+      "model": "random_forest",
+      "implementation": "library",
+      "macro_f1": 0.48819503071371134,
+      "accuracy": 0.7302904564315352,
+      "precision_macro": 0.4810029341094584,
+      "recall_macro": 0.4970640610159645,
+      "fit_seconds": 0.10986319999938132,
+      "predict_seconds": 0.003850000000966247,
+      "feature_seconds": 2.1523753000001307,
+      "train_count": 4316,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          54,
+          73,
+          10
+        ],
+        [
+          87,
+          798,
+          79
+        ],
+        [
+          14,
+          62,
+          28
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "negative",
+          "precision": 0.34838709677419355,
+          "recall": 0.39416058394160586,
+          "f1": 0.3698630136986301,
+          "support": 137
+        },
+        {
+          "label": "neutral",
+          "precision": 0.8553054662379421,
+          "recall": 0.8278008298755186,
+          "f1": 0.8413284132841329,
+          "support": 964
+        },
+        {
+          "label": "positive",
+          "precision": 0.23931623931623933,
+          "recall": 0.2692307692307692,
+          "f1": 0.25339366515837103,
+          "support": 104
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.9070539419087137
+    },
+    {
+      "task": "comment_spam",
+      "model": "naive_bayes",
+      "implementation": "manual",
+      "macro_f1": 0.7802575468522052,
+      "accuracy": 0.9136929460580913,
+      "precision_macro": 0.7561462834641642,
+      "recall_macro": 0.8124015717337407,
+      "fit_seconds": 0.006107900000642985,
+      "predict_seconds": 0.0009484999973210506,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1020,
+          67
+        ],
+        [
+          37,
+          81
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9649952696310312,
+          "recall": 0.9383624655013799,
+          "f1": 0.9514925373134329,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.5472972972972973,
+          "recall": 0.6864406779661016,
+          "f1": 0.6090225563909775,
+          "support": 118
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_spam",
+      "model": "naive_bayes",
+      "implementation": "library",
+      "macro_f1": 0.7802575468522052,
+      "accuracy": 0.9136929460580913,
+      "precision_macro": 0.7561462834641642,
+      "recall_macro": 0.8124015717337407,
+      "fit_seconds": 0.0075556000010692514,
+      "predict_seconds": 0.0016872000014700461,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1020,
+          67
+        ],
+        [
+          37,
+          81
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9649952696310312,
+          "recall": 0.9383624655013799,
+          "f1": 0.9514925373134329,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.5472972972972973,
+          "recall": 0.6864406779661016,
+          "f1": 0.6090225563909775,
+          "support": 118
+        }
+      ],
+      "config": {
+        "variant": "Bernoulli",
+        "alpha": 1.0,
+        "fit_prior": false,
+        "binarize": 0.0
+      },
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_spam",
+      "model": "knn",
+      "implementation": "manual",
+      "macro_f1": 0.7358759384075839,
+      "accuracy": 0.9203319502074688,
+      "precision_macro": 0.7889722222222222,
+      "recall_macro": 0.7027622284939111,
+      "fit_seconds": 0.022496800000226358,
+      "predict_seconds": 0.669739799999661,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1058,
+          29
+        ],
+        [
+          67,
+          51
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9404444444444444,
+          "recall": 0.9733210671573137,
+          "f1": 0.9566003616636528,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.6375,
+          "recall": 0.4322033898305085,
+          "f1": 0.5151515151515151,
+          "support": 118
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 0.9991701244813278
+    },
+    {
+      "task": "comment_spam",
+      "model": "knn",
+      "implementation": "library",
+      "macro_f1": 0.7318911554015153,
+      "accuracy": 0.9195020746887966,
+      "precision_macro": 0.7862603143197608,
+      "recall_macro": 0.6985249403583178,
+      "fit_seconds": 0.0032451000006403774,
+      "predict_seconds": 0.19765670000197133,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1058,
+          29
+        ],
+        [
+          68,
+          50
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9396092362344582,
+          "recall": 0.9733210671573137,
+          "f1": 0.956168097605061,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.6329113924050633,
+          "recall": 0.423728813559322,
+          "f1": 0.5076142131979695,
+          "support": 118
+        }
+      ],
+      "config": {
+        "n_neighbors": 7,
+        "metric": "cosine",
+        "weights": "distance"
+      },
+      "pair_label_agreement": 0.9991701244813278
+    },
+    {
+      "task": "comment_spam",
+      "model": "logistic_regression",
+      "implementation": "manual",
+      "macro_f1": 0.7872793354101766,
+      "accuracy": 0.9153526970954357,
+      "precision_macro": 0.7601714399960015,
+      "recall_macro": 0.8246534545397846,
+      "fit_seconds": 0.9264516000002914,
+      "predict_seconds": 0.00023159999909694307,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1019,
+          68
+        ],
+        [
+          34,
+          84
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9677113010446344,
+          "recall": 0.937442502299908,
+          "f1": 0.9523364485981308,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.5526315789473685,
+          "recall": 0.711864406779661,
+          "f1": 0.6222222222222222,
+          "support": 118
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_converged": true,
+      "optimizer_iterations": 84,
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_spam",
+      "model": "logistic_regression",
+      "implementation": "library",
+      "macro_f1": 0.7872793354101766,
+      "accuracy": 0.9153526970954357,
+      "precision_macro": 0.7601714399960015,
+      "recall_macro": 0.8246534545397846,
+      "fit_seconds": 0.33793729999888455,
+      "predict_seconds": 0.0007388999983959366,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1019,
+          68
+        ],
+        [
+          34,
+          84
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9677113010446344,
+          "recall": 0.937442502299908,
+          "f1": 0.9523364485981308,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.5526315789473685,
+          "recall": 0.711864406779661,
+          "f1": 0.6222222222222222,
+          "support": 118
+        }
+      ],
+      "config": {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "multiclass": "softmax"
+      },
+      "optimizer_iterations": [
+        84
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_spam",
+      "model": "svm",
+      "implementation": "manual",
+      "macro_f1": 0.7716594558505014,
+      "accuracy": 0.9112033195020747,
+      "precision_macro": 0.7500975927130774,
+      "recall_macro": 0.7996897073269611,
+      "fit_seconds": 0.3663648000001558,
+      "predict_seconds": 0.00015169999824138358,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1020,
+          67
+        ],
+        [
+          40,
+          78
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9622641509433962,
+          "recall": 0.9383624655013799,
+          "f1": 0.9501630181648812,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.5379310344827586,
+          "recall": 0.6610169491525424,
+          "f1": 0.5931558935361216,
+          "support": 118
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_converged": [
+        true
+      ],
+      "optimizer_iterations": [
+        217
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_spam",
+      "model": "svm",
+      "implementation": "library",
+      "macro_f1": 0.7716594558505014,
+      "accuracy": 0.9112033195020747,
+      "precision_macro": 0.7500975927130774,
+      "recall_macro": 0.7996897073269611,
+      "fit_seconds": 0.09551769999961834,
+      "predict_seconds": 0.0008374000026378781,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 5000,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1020,
+          67
+        ],
+        [
+          40,
+          78
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9622641509433962,
+          "recall": 0.9383624655013799,
+          "f1": 0.9501630181648812,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.5379310344827586,
+          "recall": 0.6610169491525424,
+          "f1": 0.5931558935361216,
+          "support": 118
+        }
+      ],
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 300,
+        "tol": 1e-07,
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "kernel": "linear",
+        "multiclass": "ovr",
+        "solver_manual": "L-BFGS",
+        "solver_library": "liblinear (primal)",
+        "sample_weight": "same global balanced weights per instance for all OvR tasks"
+      },
+      "optimizer_iterations": [
+        9
+      ],
+      "pair_label_agreement": 1.0
+    },
+    {
+      "task": "comment_spam",
+      "model": "decision_tree",
+      "implementation": "manual",
+      "macro_f1": 0.6988452954572067,
+      "accuracy": 0.8813278008298755,
+      "precision_macro": 0.6815385397600163,
+      "recall_macro": 0.7226934651427502,
+      "fit_seconds": 2.639884799998981,
+      "predict_seconds": 0.0016255000009550713,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1000,
+          87
+        ],
+        [
+          56,
+          62
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.946969696969697,
+          "recall": 0.9199632014719411,
+          "f1": 0.9332711152589828,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.4161073825503356,
+          "recall": 0.5254237288135594,
+          "f1": 0.46441947565543074,
+          "support": 118
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9925311203319502
+    },
+    {
+      "task": "comment_spam",
+      "model": "decision_tree",
+      "implementation": "library",
+      "macro_f1": 0.7038594669435791,
+      "accuracy": 0.8821576763485477,
+      "precision_macro": 0.684885290148448,
+      "recall_macro": 0.7307080598132007,
+      "fit_seconds": 0.12790120000136085,
+      "predict_seconds": 0.0008101999992504716,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          999,
+          88
+        ],
+        [
+          54,
+          64
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9487179487179487,
+          "recall": 0.9190432382704692,
+          "f1": 0.9336448598130841,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.42105263157894735,
+          "recall": 0.5423728813559322,
+          "f1": 0.4740740740740741,
+          "support": 118
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "pair_label_agreement": 0.9925311203319502
+    },
+    {
+      "task": "comment_spam",
+      "model": "random_forest",
+      "implementation": "manual",
+      "macro_f1": 0.7505623559609732,
+      "accuracy": 0.9128630705394191,
+      "precision_macro": 0.7534902273633826,
+      "recall_macro": 0.7477273790404316,
+      "fit_seconds": 4.739453300000605,
+      "predict_seconds": 0.030883300001733005,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          1036,
+          51
+        ],
+        [
+          54,
+          64
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9504587155963303,
+          "recall": 0.953081876724931,
+          "f1": 0.9517684887459807,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.5565217391304348,
+          "recall": 0.5423728813559322,
+          "f1": 0.5493562231759657,
+          "support": 118
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.9543568464730291
+    },
+    {
+      "task": "comment_spam",
+      "model": "random_forest",
+      "implementation": "library",
+      "macro_f1": 0.7365614193155168,
+      "accuracy": 0.8904564315352697,
+      "precision_macro": 0.7087039205909297,
+      "recall_macro": 0.7806355542388475,
+      "fit_seconds": 0.14368819999799598,
+      "predict_seconds": 0.004067800000484567,
+      "feature_seconds": 1.1916729000004125,
+      "train_count": 5624,
+      "validation_count": 1205,
+      "feature_count": 256,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          997,
+          90
+        ],
+        [
+          42,
+          76
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "0",
+          "precision": 0.9595765158806545,
+          "recall": 0.9172033118675254,
+          "f1": 0.9379115710253998,
+          "support": 1087
+        },
+        {
+          "label": "1",
+          "precision": 0.4578313253012048,
+          "recall": 0.6440677966101694,
+          "f1": 0.5352112676056338,
+          "support": 118
+        }
+      ],
+      "config": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_estimators": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "aggregation": "mean leaf class probabilities"
+      },
+      "pair_label_agreement": 0.9543568464730291
+    }
+  ]
+}
