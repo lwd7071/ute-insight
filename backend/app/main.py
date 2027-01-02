@@ -124,13 +124,13 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
         raise ValueError("Set both UTE_V6_WORKER_URL and UTE_V6_SOURCE_ROOT, or neither")
     app.include_router(v5_router(root, v5_bundle_dir, worker_url=worker_url))
     if source:
-        private = Path(source)
+        from ml.inference.v6_release_check import private_root
+        private = private_root()
         run = "1a2a9b056bd74156b28c102bb922f09b"
         app.include_router(model_search_router(root, v5_bundle_dir,
             private_dir=private / "artifacts/raw_v6" / run,
             verification=private / "reports/models_a/raw_v6" / run / "verification.json",
-            private_topic_url=worker_url.rstrip("/")+"/topic-affinity",
-            private_audit_report=private / "data/raw/v6_label_audit_20270101/reviewed_v6/audit_report.json"))
+            private_topic_url=worker_url.rstrip("/")+"/topic-affinity"))
     else:
         app.include_router(model_search_router(root, v5_bundle_dir))
     return app

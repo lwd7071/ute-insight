@@ -64,7 +64,10 @@ def visible_rows(root, private_dir=None, verification=None):
                 yield kind, row, pins["dataset_version"]
     else:
         private_dir = Path(private_dir)
-        pins = json.loads(Path(verification).read_text(encoding="utf-8"))["artifacts"]
+        payload = Path(verification).read_bytes()
+        if hashlib.sha256(payload).hexdigest() != "7cdaa314c3dcbfc36502ea1b197ec4546e2cb82b17cf2ee92bfcb1b4c3a3c0c2":
+            raise ValueError("Unexpected V6 corpus manifest")
+        pins = json.loads(payload)["artifacts"]
         for split in ("train", "validation"):
             for kind in ("post", "comment"):
                 rel = f"{split}/{kind}s.csv"
@@ -157,7 +160,7 @@ class ModelSearchIndex:
         return lists
 
 
-def create_router(root, bundle_dir=None, *, private_dir=None, verification=None, private_topic_url=None, private_audit_report=None):
+def create_router(root, bundle_dir=None, *, private_dir=None, verification=None, private_topic_url=None):
     """Default to public data. The machine-local demo may inject a trusted private corpus/provider."""
     router = APIRouter(prefix="/api/v1/v5", tags=["Model-assisted search"])
     root = Path(root)
@@ -178,16 +181,6 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
         test_counts = {kind: None for kind in counts}
         outside_counts = None
         raw_counts = None
-        if private_audit_report:
-            audit = json.loads(Path(private_audit_report).read_text(encoding="utf-8"))
-            if not audit["test_scored"]:
-                cohort = audit["coverage_by_cohort"]
-                test_counts = {kind: cohort["test." + kind] for kind in counts}
-                outside_counts = {kind: sum(n for key,n in cohort.items() if key.endswith("."+kind)
-                                           and not key.startswith(("train.","validation.","test."))) for kind in counts}
-                raw_counts = {kind: counts[kind] + test_counts[kind] + outside_counts[kind] for kind in counts}
-                if sum(raw_counts.values()) != audit["reviewed_real_ids"]:
-                    raise ValueError("Raw inventory aggregate differs from audit")
         splits = {kind: {**{part: sum(row["split"] == part for row in rows) for part in ("train", "validation")},
                          "test": test_counts[kind]} for kind, rows in idx.rows.items()}
         fields = {"post": ("topic", "sentiment", "is_spam"), "comment": ("comment_role", "sentiment", "is_spam")}
@@ -241,9 +234,14 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
             group = {"model_id": model, "status": "unavailable", "results": {"post": [], "comment": []}}
             try:
                 if private_topic_url:
-                    response = httpx.post(private_topic_url, json={"model_id": model, "query": req.query, "texts": docs}, timeout=60)
+                    from ml.inference.v6_live_catalog import expected_runs
+                    run = expected_runs()["post_topic", model]
+                    with httpx.Client(timeout=60, trust_env=False) as client:
+                        response = client.post(private_topic_url, json={"model_id": model, "query": req.query, "texts": docs})
                     response.raise_for_status()
                     profile = response.json()
+                    if any(profile[key] != run[key] for key in ("run_id", "model_version")):
+                        raise ValueError("Unexpected V6 topic run")
                 else:
                     meta = registry().selected(model, "post_topic")
                     if meta is None:

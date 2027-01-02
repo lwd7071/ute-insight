@@ -31,6 +31,8 @@ Các số là % Macro F1. [CV trung bình và độ lệch chuẩn](repeat_summa
 
 LR mới không lặp và SVM mới có lặp đều [thắng 12/12 fold](repeat_contrasts.csv) so với công thức cũ. Độ lệch chuẩn giảm với SVM, tăng nhẹ với LR. [Validation ứng viên](repeat_validation.csv) chỉ để đối chiếu. Bộ đã chốt vẫn giữ cả hai phiên bản cũ.
 
+[Hướng dẫn bật worker V6 nội bộ và kiểm tra API](INFERENCE.md)
+
 ## Kiểm tra và phạm vi tái lập
 
 Từ thư mục gốc, dùng Python 3.12 và cài `requirements-data.txt` cùng `backend/requirements.txt`. Lệnh sau xác minh các phép tính từ ma trận nhầm lẫn và kiểm tra điều kiện chia nhóm mà không cần dữ liệu riêng.
