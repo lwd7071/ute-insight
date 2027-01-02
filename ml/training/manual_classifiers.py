@@ -42,10 +42,17 @@ class ManualBernoulliNB:
         self.coef_ = np.log(probability) - absent
         return self
 
-    def predict(self, X):
+    def joint_log_likelihood(self, X):
         binary = sparse.csr_matrix(X).copy()
         binary.data[:] = binary.data > 0
-        return self.classes_[(binary @ self.coef_.T + self.intercept_).argmax(axis=1)]
+        return binary @ self.coef_.T + self.intercept_
+
+    def predict_proba(self, X):
+        score = self.joint_log_likelihood(X)
+        return np.exp(score - logsumexp(score, axis=1, keepdims=True))
+
+    def predict(self, X):
+        return self.classes_[self.joint_log_likelihood(X).argmax(axis=1)]
 
 
 def unit_rows(X):
@@ -67,9 +74,9 @@ class ManualKNN:
             raise ValueError("Not enough neighbors")
         return self
 
-    def predict(self, X):
+    def vote_weights(self, X):
         X = unit_rows(X)
-        predictions = []
+        blocks = []
         for offset in range(0, X.shape[0], 64):
             distances = np.clip(1. - (X[offset:offset + 64] @ self.X_.T).toarray(), 0., 2.)
             # Stable sorting makes exact distance ties deterministic by training order.
@@ -83,8 +90,15 @@ class ManualKNN:
                 weights = np.ones_like(distances)
             votes = np.zeros((len(index), len(self.classes_)))
             np.add.at(votes, (np.arange(len(index))[:, None], self.y_[index]), weights)
-            predictions.extend(self.classes_[votes.argmax(axis=1)])
-        return np.asarray(predictions)
+            blocks.append(votes)
+        return np.vstack(blocks)
+
+    def predict_proba(self, X):
+        votes = self.vote_weights(X)
+        return votes / votes.sum(axis=1, keepdims=True)
+
+    def predict(self, X):
+        return self.classes_[self.vote_weights(X).argmax(axis=1)]
 
 
 class ManualLogisticRegression:
@@ -128,9 +142,20 @@ class ManualLogisticRegression:
         self.weight_ = result.x.reshape(d + 1, -1)
         return self
 
-    def predict(self, X):
+    def decision_function(self, X):
         scores = X @ self.weight_[:-1] + self.weight_[-1]
-        indices = (scores[:, 0] > 0).astype(int) if len(self.classes_) == 2 else scores.argmax(1)
+        return scores[:, 0] if len(self.classes_) == 2 else scores
+
+    def predict_proba(self, X):
+        scores = self.decision_function(X)
+        if len(self.classes_) == 2:
+            positive = expit(scores)
+            return np.column_stack((1 - positive, positive))
+        return np.exp(scores - logsumexp(scores, axis=1, keepdims=True))
+
+    def predict(self, X):
+        scores = self.decision_function(X)
+        indices = (scores > 0).astype(int) if len(self.classes_) == 2 else scores.argmax(1)
         return self.classes_[indices]
 
 
@@ -165,9 +190,13 @@ class ManualLinearSVM:
         self.weight_ = np.column_stack(models)
         return self
 
-    def predict(self, X):
+    def decision_function(self, X):
         scores = X @ self.weight_[:-1] + self.weight_[-1]
-        indices = (scores[:, 0] > 0).astype(int) if len(self.classes_) == 2 else scores.argmax(1)
+        return scores[:, 0] if len(self.classes_) == 2 else scores
+
+    def predict(self, X):
+        scores = self.decision_function(X)
+        indices = (scores > 0).astype(int) if len(self.classes_) == 2 else scores.argmax(1)
         return self.classes_[indices]
 
 

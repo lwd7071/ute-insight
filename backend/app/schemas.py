@@ -6,6 +6,7 @@ Entity = Literal["post", "comment"]
 ModelId = Literal["naive_bayes", "knn", "logistic_regression", "svm", "decision_tree", "random_forest"]
 TaskId = Literal["post_topic", "post_sentiment", "post_spam", "comment_role", "comment_sentiment", "comment_spam"]
 Topic = Literal["academic_affairs", "study", "buying_selling", "daily_life", "events", "other"]
+Implementation = Literal["optimized", "library", "manual"]
 ScoreType = Literal["probability_uncalibrated", "decision_score", "not_available"]
 
 class RequestModel(BaseModel):
@@ -108,6 +109,7 @@ class SearchResponse(BaseModel):
     errors: list[ApiError] = Field(default_factory=list)
 
 class PredictRequest(RequestModel):
+    implementation: Implementation = "optimized"
     text: str = Field(min_length=1, max_length=10000)
     entity_type: Entity = "post"
     model_ids: list[ModelId] = Field(min_length=1, max_length=6)
@@ -117,6 +119,7 @@ class PredictRequest(RequestModel):
     parent_text: str | None = Field(default=None, max_length=10000)
 
 class PredictionItem(BaseModel):
+    implementation: Implementation = "optimized"
     model_id: ModelId
     task_id: TaskId
     run_id: str | None = None
@@ -135,6 +138,7 @@ class PredictionItem(BaseModel):
     status: Literal["ok", "planned", "unavailable", "error"]
 
 class PredictResponse(BaseModel):
+    implementation: Implementation = "optimized"
     request_id: str
     entity_type: Entity
     predictions: list[PredictionItem]

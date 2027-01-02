@@ -108,7 +108,8 @@ def create():
                 validate_text(parent)
             keys = [t + "/" + m for t in body["task_ids"] for m in body["model_ids"]]
             if (
-                payload.selection != "compare"
+                payload.implementation != "optimized"
+                or payload.selection != "compare"
                 or len(set(keys)) != len(keys)
                 or not all(k in recipes for k in keys)
             ):

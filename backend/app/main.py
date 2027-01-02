@@ -14,6 +14,7 @@ from .routes_b import router as b_router
 from .routes_v5 import create_router as v5_router
 from .model_search import create_router as model_search_router
 from .manual_comparison import create_router as manual_comparison_router
+from .paired_inference import PairedInference
 from .search import SearchService
 from .schemas import (HealthResponse, PostsResponse, PredictRequest, PredictResponse, SearchRequest, SearchResponse, ValidationErrorResponse)
 
@@ -29,6 +30,8 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
     if bool(worker_url) != bool(source):
         raise ValueError("Set both UTE_V6_WORKER_URL and UTE_V6_SOURCE_ROOT, or neither")
     team = bool(source and (Path(source) / "runtime.json").is_file())
+    manual_root = os.environ.get("UTE_V6_MANUAL_ROOT")
+    paired = PairedInference(root, (Path(manual_root) if manual_root else Path(source) / "artifacts/v6_manual") if source and worker_url else None)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -66,9 +69,9 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
         from .routes_v5 import v6_client
         _, verified_catalog = v6_client(worker_url)
         team_manifest(private_root())
-        app.include_router(v5_router(root, worker_url=worker_url))
+        app.include_router(v5_router(root, worker_url=worker_url, paired=paired))
         app.include_router(model_search_router(
-            root, public_v6=True, private_topic_url=worker_url.rstrip("/") + "/topic-affinity"
+            root, public_v6=True, private_topic_url=worker_url.rstrip("/") + "/topic-affinity", paired=paired
         ))
 
         @app.get(BASE + "/health", response_model=HealthResponse)
@@ -145,13 +148,15 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
 
     @app.post(BASE + "/predict", response_model=PredictResponse, responses={422: {"model": ValidationErrorResponse}})
     def predict(body: PredictRequest, request: Request):
+        if body.implementation != "optimized":
+            raise HTTPException(422, "Use /api/v1/v5/predict for paired V6 inference.")
         return request.app.state.prediction.predict(body)
 
     app.include_router(b_router)
     configured = os.environ.get("UTE_V5_BUNDLE_DIR")
     if v5_bundle_dir is None and configured:
         v5_bundle_dir = root / configured
-    app.include_router(v5_router(root, v5_bundle_dir, worker_url=worker_url))
+    app.include_router(v5_router(root, v5_bundle_dir, worker_url=worker_url, paired=paired))
     if source:
         from ml.inference.v6_release_check import private_root
         private = private_root()
@@ -159,9 +164,9 @@ def create_app(root: Path = ROOT, *, v5_bundle_dir: Path | None = None):
         app.include_router(model_search_router(root, v5_bundle_dir,
             private_dir=private / "artifacts/raw_v6" / run,
             verification=private / "reports/models_a/raw_v6" / run / "verification.json",
-            private_topic_url=worker_url.rstrip("/")+"/topic-affinity"))
+            private_topic_url=worker_url.rstrip("/")+"/topic-affinity", paired=paired))
     else:
-        app.include_router(model_search_router(root, v5_bundle_dir))
+        app.include_router(model_search_router(root, v5_bundle_dir, paired=paired))
     return app
 
 app = create_app()
