@@ -8,4 +8,4 @@ data/releases/**/*.csv -text
 
 # Stable manifests on Windows and Linux.
 ml/training/v6*.py text eol=lf
-reports/team_v6_retained/*.csv -text
+reports/team_v6_retained/*.csv -text whitespace=cr-at-eol
