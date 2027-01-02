@@ -53,9 +53,28 @@ def profile_match(query, document):
     return float(np.clip(q @ d / norm, 0, 1)) if norm else 0.
 
 
-def visible_rows(root, private_dir=None, verification=None):
+PUBLIC_V6_PINS = {
+    "post": "d0bb165140cd8ba9bfdc5dd30804f3dab6e62da6de00d1ac46d87edaaf364b9a",
+    "comment": "72b30abbfae50ba664d81a61269eea02f22e657d40e3ef9f380f63b2e1806ba6",
+}
+
+
+def visible_rows(root, private_dir=None, verification=None, *, public_v6=False):
     """Read only known real Train/Validation inputs; never enumerate Test."""
-    if private_dir is None:
+    if public_v6:
+        if private_dir is not None or verification is not None:
+            raise ValueError("Select a single search corpus")
+        version = "ute-insight-v6-public-20270101"
+        for kind, checksum in PUBLIC_V6_PINS.items():
+            path = root / "data/releases/v6-public-20270101" / (kind + "s.csv")
+            if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
+                raise ValueError("Unexpected public V6 search inputs")
+            for row in read_csv(path):
+                if (row["dataset_version"] != version or row["split"] not in ("train", "validation")
+                        or row["is_synthetic"] != "0"):
+                    raise ValueError("Unexpected public V6 search row")
+                yield kind, row, version
+    elif private_dir is None:
         pins = provenance(root)
         for kind in ("post", "comment"):
             for row in read_csv(root / RELEASE / (kind + "s.csv")):
@@ -160,7 +179,7 @@ class ModelSearchIndex:
         return lists
 
 
-def create_router(root, bundle_dir=None, *, private_dir=None, verification=None, private_topic_url=None):
+def create_router(root, bundle_dir=None, *, private_dir=None, verification=None, private_topic_url=None, public_v6=False):
     """Default to public data. The machine-local demo may inject a trusted private corpus/provider."""
     router = APIRouter(prefix="/api/v1/v5", tags=["Model-assisted search"])
     root = Path(root)
@@ -173,7 +192,7 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
     @lru_cache(maxsize=1)
     def index():
         dictionary = independent_seed(load_dictionary(root / "configs/teencode.json"))
-        return ModelSearchIndex(visible_rows(root, private_dir, verification), dictionary)
+        return ModelSearchIndex(visible_rows(root, private_dir, verification, public_v6=public_v6), dictionary)
     @router.get("/search-stats")
     def stats():
         idx = index()

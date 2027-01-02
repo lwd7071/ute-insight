@@ -1,0 +1,7 @@
+-r requirements-data.txt
+-r backend/requirements.txt
+onnxruntime==1.32.0
+transformers==4.57.6
+tokenizers==0.22.2
+safetensors==0.7.0
+torch==2.9.1

@@ -64,6 +64,7 @@ class CoverageRow(BaseModel):
 
 
 class V5ModelsResponse(BaseModel):
+    roster_sha256: str | None = None
     dataset_version: str
     release_sha256: str
     registry_profile: Literal["provisional", "demo_baseline", "v6_local"] = "provisional"
@@ -94,7 +95,7 @@ def identity(registry):
                 split_version=p["split_version"], cv_version=p["cv_version"])
 
 
-def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str | None = None):
+def v6_client(worker_url):
     if worker_url:
         url = urlparse(worker_url)
         if url.scheme != "http" or url.hostname != "127.0.0.1" or url.username or url.password or url.path not in ("", "/") or url.query or url.fragment or not url.port:
@@ -117,7 +118,12 @@ def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str
             raise HTTPException(503, "Unexpected V6 worker roster or metrics.")
         return data.copy()
 
-    router = APIRouter(prefix="/api/v1/v5", tags=["Public V5 models"])
+    return local_v6, verified_catalog
+
+
+def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str | None = None):
+    local_v6, verified_catalog = v6_client(worker_url)
+    router = APIRouter(prefix="/api/v1/v5", tags=["V6 models" if worker_url else "Public V5 models"])
 
     @lru_cache(maxsize=1)
     def service():

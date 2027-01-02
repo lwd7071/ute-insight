@@ -199,7 +199,9 @@ def create():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--port", type=int, choices=[8004, 8014], default=8014)
+    parser.add_argument("--port", type=int, default=8014)
     args = parser.parse_args()
+    if not 1024 <= args.port <= 65535:
+        parser.error("Choose an unprivileged worker port")
     with threadpool_limits(limits=1):
         uvicorn.run(create(), host="127.0.0.1", port=args.port, access_log=False)
