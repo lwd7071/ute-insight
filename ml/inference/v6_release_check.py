@@ -35,6 +35,13 @@ def private_root():
 
 def load_recipes():
     root = private_root()
+    if (root / "runtime.json").exists():
+        from ml.team_v6 import team_manifest
+
+        cfg = team_manifest(root)
+        if not __debug__ or cfg["roster"] != PIN:
+            raise ValueError("Invalid V6 team runtime")
+        return {k: Recipe(root, k, e) for k, e in cfg["pairs"].items()}
     path = root / "artifacts/v6os36/retained.json"
     if not __debug__ or digest(path) != PIN:
         raise ValueError("Require pinned roster and assertions")
@@ -55,7 +62,7 @@ class Recipe:
                 or digest(path) != v
             ):
                 raise ValueError("Invalid local pipeline")
-            if self.source == "v6post5/route":
+            if self.source == "v6post5/route" and "params" not in entry:
                 # Historical two-stage bundles were pickled by python -m.
                 # Only during single-threaded startup, only after SHA verification.
                 import __main__
@@ -73,7 +80,11 @@ class Recipe:
                 self.objects[path.name] = joblib.load(path)
         self.context = False
         name = self.source
-        if name in SEALS:
+        if "params" in entry:
+            self.spec = entry["params"]
+            if name == "v6sem":
+                self.mode = self.spec["mode"]
+        elif name in SEALS:
             cfg = read(
                 checked(root / "artifacts" / name / "selection.json", SEALS[name])
             )
@@ -81,11 +92,6 @@ class Recipe:
                 self.mode = cfg["pairs"][key]["fixed"]["cfg"]["mode"]
             if name == "v6affect":
                 self.spec = cfg["choices"][key]["cfg"]
-                self.context = (
-                    self.spec["mode"] == "context"
-                    or self.spec.get("local_tree", False)
-                    and self.objects["bundle.joblib"][1].repr == "context"
-                )
             if name == "v6post5/route":
                 self.spec = cfg["winners"][self.model]["own"]
             if name == "v6post5":
@@ -95,6 +101,12 @@ class Recipe:
                     and conf["polar"]
                     and self.model == "logistic_regression"
                 )
+        if name == "v6affect":
+            self.context = (
+                self.spec["mode"] == "context"
+                or self.spec.get("local_tree", False)
+                and self.objects["bundle.joblib"][1].repr == "context"
+            )
         if "pipeline.joblib" in self.objects:
             pipe = self.objects["pipeline.joblib"]
             assert pipe["model_id"] == self.model and pipe["task_id"] == self.task
