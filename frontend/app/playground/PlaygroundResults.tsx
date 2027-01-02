@@ -3,6 +3,7 @@
 import { Fragment, useId, useState, type KeyboardEvent } from "react";
 import { datasetLabel, isMixedCatalog, modelName, percent, runDataset, taskName } from "../../components/V5ModelComparison";
 import type { V5PredictionItem } from "../../lib/apiClient";
+import { implementationLabel } from "../../components/ImplementationSelector";
 import type { createPlaygroundResults } from "../../lib/playgroundResults";
 
 type Results = ReturnType<typeof createPlaygroundResults>;
@@ -205,6 +206,7 @@ export function PlaygroundResults({ result }: { result: Results }) {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h2 id="playground-result-heading" className="scroll-mt-16 font-headline text-xl font-bold">Kết quả so sánh</h2>
+          <span className="rounded-md px-2 py-1 text-xs font-semibold bg-light-surface-container dark:bg-dark-surface-container">{implementationLabel[response.implementation ?? "optimized"]}</span>
           {response.registry_profile === "demo_baseline" && <span className={`text-xs ${muted}`}>Registry demo</span>}
         </div>
         <p role="status" className={`text-sm font-medium tabular-nums ${muted}`}>{totalOk}/{tasks.length * models.length} dự đoán thành công</p>
@@ -214,7 +216,7 @@ export function PlaygroundResults({ result }: { result: Results }) {
       <details className={`mt-2 text-xs ${muted}`}>
         <summary className={`w-fit cursor-pointer ${focus}`}>Cách đọc chỉ số</summary>
         <p className="mt-1 max-w-3xl">Accuracy và Macro F1 tính trên Validation. Điểm dự đoán có thể là xác suất chưa hiệu chuẩn hoặc khoảng cách đến biên quyết định. Dấu — cho biết mô hình không trả chỉ số này.</p>
-        {response.entity_type === "comment" && <p className="mt-1 max-w-3xl">Mở chi tiết từng lượt chạy để xem mô hình có dùng bài viết gốc hay không. Lời mỉa mai ngắn có thể bị hiểu theo nghĩa đen.</p>}
+        {response.entity_type === "comment" && <p className="mt-1 max-w-3xl">{(response.implementation ?? "optimized") === "optimized" ? "Mở chi tiết từng lượt chạy để xem mô hình có dùng bài viết gốc hay không. Lời mỉa mai ngắn có thể bị hiểu theo nghĩa đen." : "Bản đối chứng chỉ dùng nội dung bình luận, không dùng bài viết gốc."}</p>}
       </details>
       <div role="tablist" aria-label="Lọc kết quả theo thuật toán" className="mt-3 flex flex-wrap gap-1 border-t border-light-outline-variant pt-2 pb-2 dark:border-dark-outline-variant">
         {tabs.map((tab, index) => <button

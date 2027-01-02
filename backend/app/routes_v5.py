@@ -13,7 +13,8 @@ from pydantic import BaseModel, Field
 from ml.registry import ModelRegistry
 from ml.registry.registry import finite_metric
 from .prediction import PredictionService
-from .schemas import ModelId, TaskId, PredictRequest, PredictResponse, PredictionItem
+from .schemas import ModelId, TaskId, PredictRequest, PredictResponse, PredictionItem, Implementation
+from .paired_inference import PairedInference
 
 
 class RunPerformance(BaseModel):
@@ -64,10 +65,11 @@ class CoverageRow(BaseModel):
 
 
 class V5ModelsResponse(BaseModel):
+    implementation: Implementation = "optimized"
     roster_sha256: str | None = None
     dataset_version: str
     release_sha256: str
-    registry_profile: Literal["provisional", "demo_baseline", "v6_local"] = "provisional"
+    registry_profile: Literal["provisional", "demo_baseline", "v6_local", "v6_paired"] = "provisional"
     split_version: str
     cv_version: str
     test_locked: Literal[True] = True
@@ -81,7 +83,7 @@ class V5PredictionItem(PredictionItem):
 
 class V5PredictResponse(PredictResponse):
     release_sha256: str
-    registry_profile: Literal["provisional", "demo_baseline", "v6_local"] = "provisional"
+    registry_profile: Literal["provisional", "demo_baseline", "v6_local", "v6_paired"] = "provisional"
     split_version: str
     cv_version: str
     test_locked: Literal[True] = True
@@ -121,7 +123,8 @@ def v6_client(worker_url):
     return local_v6, verified_catalog
 
 
-def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str | None = None):
+def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str | None = None, paired: PairedInference | None = None):
+    paired = paired or PairedInference(root, None)
     local_v6, verified_catalog = v6_client(worker_url)
     router = APIRouter(prefix="/api/v1/v5", tags=["V6 models" if worker_url else "Public V5 models"])
 
@@ -134,7 +137,9 @@ def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str
             raise HTTPException(503, "Public V5 registry unavailable.")
 
     @router.get("/models", response_model=V5ModelsResponse)
-    def models():
+    def models(implementation: Implementation = "optimized"):
+        if implementation != "optimized":
+            return V5ModelsResponse(**paired.catalog(implementation))
         if worker_url:
             catalog=verified_catalog()
             rows=[CoverageRow(**row) for row in catalog.pop("items")]
@@ -152,11 +157,15 @@ def create_router(root: Path, bundle_dir: Path | None = None, *, worker_url: str
 
     @router.post("/predict", response_model=V5PredictResponse)
     def predict(body: PredictRequest):
+        if body.implementation != "optimized":
+            if body.selection != "compare" or len(set(body.task_ids)) != len(body.task_ids) or len(set(body.model_ids)) != len(body.model_ids):
+                raise HTTPException(422, "Use compare with unique models and tasks for paired V6 inference.")
+            return V5PredictResponse(**paired.predict_payload(body))
         if worker_url:
             if body.selection!="compare":
                 raise HTTPException(422,"Use compare for this local V6 demo.")
             catalog=verified_catalog(); catalog.pop("items")
-            result=local_v6("/predict",body.model_dump(mode="json"))
+            result=local_v6("/predict",body.model_dump(mode="json", exclude={"implementation"}))
             from ml.inference.v6_live_catalog import verify_runs
             try:
                 verify_runs(result, body)

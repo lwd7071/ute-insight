@@ -18,7 +18,8 @@ from ml.preprocessing.text import independent_seed, load_dictionary, normalize
 from ml.registry import ModelRegistry
 from ml.registry.v5 import RELEASE, provenance
 from .corpus import safe_text
-from .schemas import ModelId, SearchRequest, SearchLabels, Topic, CommentRole, Sentiment, Spam
+from .schemas import ModelId, SearchRequest, SearchLabels, Topic, CommentRole, Sentiment, Spam, Implementation
+from .paired_inference import PairedInference
 
 MODELS = ("naive_bayes", "knn", "logistic_regression", "svm", "decision_tree", "random_forest")
 BASE_WEIGHT = .65
@@ -27,6 +28,7 @@ CANDIDATE_LIMIT = 100
 
 
 class ModelSearchRequest(SearchRequest):
+    implementation: Implementation = "optimized"
     model_ids: list[ModelId] = Field(default_factory=lambda: list(MODELS), min_length=1, max_length=6)
 
 
@@ -179,10 +181,11 @@ class ModelSearchIndex:
         return lists
 
 
-def create_router(root, bundle_dir=None, *, private_dir=None, verification=None, private_topic_url=None, public_v6=False):
+def create_router(root, bundle_dir=None, *, private_dir=None, verification=None, private_topic_url=None, public_v6=False, paired=None):
     """Default to public data. The machine-local demo may inject a trusted private corpus/provider."""
     router = APIRouter(prefix="/api/v1/v5", tags=["Model-assisted search"])
     root = Path(root)
+    paired = paired or PairedInference(root, None)
     @lru_cache(maxsize=1)
     def registry():
         return ModelRegistry(root, dataset="public-v5", bundle_dir=bundle_dir)
@@ -250,9 +253,13 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
         docs = [idx.posts[pid]["text"] for pid in parents]
         groups = []
         for model in dict.fromkeys(req.model_ids):
-            group = {"model_id": model, "status": "unavailable", "results": {"post": [], "comment": []}}
+            group = {"model_id": model, "implementation": req.implementation, "status": "unavailable", "results": {"post": [], "comment": []}}
             try:
-                if private_topic_url:
+                if req.implementation != "optimized":
+                    if not private_topic_url or not (public_v6 or private_dir is not None):
+                        raise ValueError("Paired models require the V6 corpus")
+                    profile = paired.topic_affinity(model, req.implementation, [safe_text(req.query), *docs])
+                elif private_topic_url:
                     from ml.inference.v6_live_catalog import expected_runs
                     run = expected_runs()["post_topic", model]
                     with httpx.Client(timeout=60, trust_env=False) as client:
@@ -278,8 +285,11 @@ def create_router(root, bundle_dir=None, *, private_dir=None, verification=None,
                 groups.append({**group, **profile, "status": "ok", "results": idx.rank(pool, affinity, req.top_k, dict(zip(parents, signatures, strict=True))),
                                "query_topic": max(affinity, key=affinity.get)})
             except Exception:
+                if req.implementation != "optimized":
+                    groups.append({**group, "error": "Paired V6 topic artifact unavailable; no optimized fallback."})
+                    continue
                 groups.append({**group, "error": "Không có pipeline topic phù hợp hoặc inference thất bại."})
-        return dict(query=safe_text(req.query), corpus_version=idx.version, label_source="gold",
+        return dict(query=safe_text(req.query), implementation=req.implementation, corpus_version=idx.version, label_source="gold",
                     corpus_counts={kind: len(rows) for kind, rows in idx.rows.items()},
                     top_k=req.top_k, candidate_counts={kind:len(rows) for kind,rows in candidates.items()},
                     method="tfidf_cosine_topic_rerank_v2", lexical_weight=BASE_WEIGHT, topic_weight=TOPIC_WEIGHT,

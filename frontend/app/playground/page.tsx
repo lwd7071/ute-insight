@@ -1,22 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { predictV5, type PredictRequest } from "../../lib/apiClient";
+import { predictV5, type PredictRequest, type ModelImplementation } from "../../lib/apiClient";
 import { MODEL_MATRIX, TASK_LIST } from "../../mocks/uteInsightMock";
 import { CatalogStatus, useV5Catalog } from "../../components/V5ModelComparison";
 import { createPlaygroundResults, PLAYGROUND_MODELS } from "../../lib/playgroundResults";
 import { PlaygroundResults } from "./PlaygroundResults";
+import { ImplementationSelector } from "../../components/ImplementationSelector";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
 const input = `w-full rounded-xl border border-light-outline-variant bg-light-surface p-3 text-sm dark:border-dark-outline-variant dark:bg-dark-surface ${focus}`;
 
 
 export default function PlaygroundPage() {
-  const catalogState = useV5Catalog();
+  const [implementation, setImplementation] = useState<ModelImplementation>("optimized");
+  const catalogState = useV5Catalog(implementation);
   const [entity, setEntity] = useState<"post" | "comment">("post");
   const [parentText, setParentText] = useState("");
   const [includeExplanation, setIncludeExplanation] = useState(false);
-  const canExplain = !!catalogState.catalog && catalogState.catalog.registry_profile !== "v6_local";
+  const canExplain = implementation === "optimized" && !!catalogState.catalog && catalogState.catalog.registry_profile !== "v6_local";
   const [text, setText] = useState("Mn ơi cho e hỏi khi nào mở đăng ký hp học kỳ hè ạ?");
   const [selectedModels, setSelectedModels] = useState<string[]>(() => PLAYGROUND_MODELS.map(m => m.id));
   const [isRunning, setIsRunning] = useState(false);
@@ -40,11 +42,17 @@ export default function PlaygroundPage() {
     const request: PredictRequest = {
       text: text.trim(), entity_type: entity, model_ids: selectedModels,
       task_ids: tasks.map(t => t.id), selection: "compare", include_explanation: canExplain && includeExplanation,
-      ...(entity === "comment" && parentText.trim() ? { parent_text: parentText.trim() } : {}),
+      ...(implementation !== "optimized" ? { implementation } : {}),
+      ...(implementation === "optimized" && entity === "comment" && parentText.trim() ? { parent_text: parentText.trim() } : {}),
     };
     try {
       const response = await predictV5(request);
-      if (response.ok && response.data) setResult(createPlaygroundResults(request, response.data));
+      if (response.ok && response.data) {
+        const matches = (response.data.implementation ?? "optimized") === implementation &&
+          response.data.predictions.every(p => (p.implementation ?? "optimized") === implementation);
+        if (matches) setResult(createPlaygroundResults(request, response.data));
+        else setError("Backend không trả đúng cách cài đặt đã chọn.");
+      }
       else setError(response.error ?? "Mất kết nối");
     } finally {
       setIsRunning(false);
@@ -54,8 +62,8 @@ export default function PlaygroundPage() {
   return (
     <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
       <h1 className="font-headline text-[28px] font-bold">Playground</h1>
+      <ImplementationSelector value={implementation} disabled={isRunning} onChange={value => { setImplementation(value); invalidate(); }} />
       <CatalogStatus {...catalogState} />
-      <p className="text-xs opacity-75">Dự đoán từ bộ mô hình đang hoạt động. Bản đối chứng tự cài đặt xem tại Evaluation.</p>
       <fieldset aria-label="Cấu hình lượt dự đoán" disabled={isRunning} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-light-outline-variant bg-light-surface-container-low p-4 disabled:opacity-80 sm:p-5 dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
         <div className="flex flex-wrap gap-2">
           {(["post", "comment"] as const).map(kind => <button type="button" key={kind} aria-pressed={entity === kind} onClick={() => { if (entity !== kind) { setEntity(kind); invalidate(); } }} className={`min-h-10 rounded-lg px-3 text-sm font-medium ${focus} ${entity === kind ? "bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary" : "bg-light-surface-container hover:bg-light-surface-container-high dark:bg-dark-surface-container dark:hover:bg-dark-surface-container-high"}`}>{kind === "post" ? "Bài viết" : "Bình luận"}</button>)}
@@ -63,9 +71,10 @@ export default function PlaygroundPage() {
         <label className="grid gap-1.5 text-sm font-medium">{entity === "comment" ? <span>Bình luận cần dự đoán</span> : <span className="sr-only">Văn bản cần dự đoán</span>}
           <textarea placeholder="Nhập văn bản…" name="text" autoComplete="off" maxLength={10000} rows={3} value={text} onChange={e => { setText(e.target.value); invalidate(); }} className={`${input} font-normal`} />
         </label>
-        {entity === "comment" && <label className="grid gap-1.5 text-sm font-medium">Nội dung bài viết gốc (tùy chọn)
+        {entity === "comment" && implementation === "optimized" && <label className="grid gap-1.5 text-sm font-medium">Nội dung bài viết gốc (tùy chọn)
           <textarea name="parent_text" placeholder="Nhập bài viết mà bình luận đang phản hồi…" autoComplete="off" rows={2} maxLength={10000} value={parentText} onChange={e => { setParentText(e.target.value); invalidate(); }} className={`${input} font-normal`} />
         </label>}
+        {entity === "comment" && implementation !== "optimized" && <p className="text-xs opacity-75">Bản đối chứng chỉ dùng nội dung bình luận, không dùng bài viết gốc.</p>}
         <div className="flex justify-between flex-wrap items-center gap-2">
           <span className="text-[13px] font-semibold">Thuật toán · {selectedModels.length}/{PLAYGROUND_MODELS.length} đã chọn</span>
           <button type="button" disabled={selectedModels.length === PLAYGROUND_MODELS.length} onClick={() => { setSelectedModels(PLAYGROUND_MODELS.map(m => m.id)); invalidate(); }} className={`min-h-9 rounded-lg px-2 text-sm font-semibold text-light-primary hover:bg-light-surface-container disabled:opacity-60 dark:text-dark-primary dark:hover:bg-dark-surface-container ${focus}`}>Chọn tất cả</button>

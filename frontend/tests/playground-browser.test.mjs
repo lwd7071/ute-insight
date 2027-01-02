@@ -22,7 +22,10 @@ async function openPlayground(t, viewport = { width: 1440, height: 960 }) {
       requests.push(body);
       await route.fulfill({ json: fixtureResponse(body) });
     } else if (path.endsWith("/v5/models")) {
-      await route.fulfill({ json: { ...identity, selected_count: 0, items: [] } });
+      const implementation = new URL(request.url()).searchParams.get("implementation");
+      await route.fulfill({ json: { ...identity, selected_count: 0, items: [],
+        ...(implementation ? {implementation, registry_profile:"v6_paired"} : {}),
+      } });
     } else {
       await route.fulfill({ json: { status: "ok" } });
     }
@@ -176,4 +179,36 @@ test("mobile dark theme keeps tabs reachable and the table scroll within its reg
   await tableRegion.getByText("fixture", { exact: true }).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.equal(requests.length, 1);
+});
+
+test("switching implementation invalidates results, requests new model and shows paired metrics", async t => {
+  const { page, requests } = await openPlayground(t);
+  await compare(page);
+  const selector = page.getByRole("group", {name:"Cách cài đặt mô hình"});
+  await selector.getByRole("button",{name:"Tự cài đặt",exact:true}).click();
+  assert.equal(await selector.getByRole("button",{name:"Tự cài đặt",exact:true}).getAttribute("aria-pressed"),"true");
+  await page.getByText(/Đầu vào hoặc lựa chọn đã đổi/).waitFor();
+  assert.equal(await page.getByRole("tab").count(),0);
+  assert.equal(requests.length,1);
+  await compare(page);
+  assert.equal(requests[1].implementation,"manual");
+  const result = page.getByRole("region",{name:"Kết quả so sánh"});
+  assert.equal(await result.getByText("Tự cài đặt",{exact:true}).count(),1);
+  const table = page.getByRole("table",{name:"Post Topic"});
+  assert.ok(await table.getByRole("cell",{name:"52.00%",exact:true}).count()>0);
+  const forest = table.getByRole("row").filter({has:page.getByRole("rowheader",{name:"Random Forest"})});
+  const cells = forest.getByRole("cell");
+  assert.equal(await cells.nth(2).innerText(),"52.00%"); // Accuracy, not prediction score.
+  assert.ok((await cells.nth(3).innerText()).startsWith("52.00%"));
+  await page.getByRole("button",{name:"Bình luận",exact:true}).click();
+  await page.getByText("Bản đối chứng chỉ dùng nội dung bình luận, không dùng bài viết gốc.",{exact:true}).waitFor();
+  assert.equal(await page.getByRole("textbox",{name:/Nội dung bài viết gốc/}).count(),0);
+  await selector.getByRole("button",{name:"Gọi thư viện",exact:true}).click();
+  await compare(page);
+  assert.equal(requests[2].implementation,"library");
+  assert.equal(requests[2].entity_type,"comment");
+  assert.equal("parent_text" in requests[2],false);
+  assert.ok(await page.getByRole("table",{name:"Comment Role"}).getByRole("cell",{name:"68.00%",exact:true}).count()>0);
+  await selector.getByRole("button",{name:"Đã tối ưu",exact:true}).click();
+  await page.getByRole("textbox",{name:/Nội dung bài viết gốc/}).waitFor();
 });

@@ -50,7 +50,10 @@ export interface SearchResponse {
   total?: number;
 }
 
+export type ModelImplementation = "optimized" | "library" | "manual";
+
 export interface PredictRequest {
+  implementation?: ModelImplementation;
   text: string;
   entity_type?: "post" | "comment";
   model_ids: string[];
@@ -65,6 +68,7 @@ export type PredictionExplanation =
   | { method: "knn_neighbor_vote"; predicted_label: string; metric: string; weights: string; k: number; neighbors: Array<{ rank: number; label: string; distance: number; vote_share: number }> };
 
 export interface PredictionItem {
+  implementation?: ModelImplementation;
   model_id: string;
   task_id: string;
   run_id: string | null;
@@ -246,7 +250,8 @@ export interface ValidationPerformance {
 export interface V5Identity {
   dataset_version: string;
   release_sha256: string;
-  registry_profile?: "provisional" | "demo_baseline" | "v6_local" | "mixed_versions";
+  registry_profile?: "provisional" | "demo_baseline" | "v6_local" | "mixed_versions" | "v6_paired";
+  implementation?: ModelImplementation;
   split_version: string;
   cv_version: string;
   test_locked: true;
@@ -281,8 +286,8 @@ export interface V5PredictResponse extends V5Identity, Omit<PredictResponse, "pr
   }>;
 }
 
-export function fetchV5Models() {
-  return requestJson<V5ModelsResponse>("/v5/models", { method: "GET" }, 30000);
+export function fetchV5Models(implementation: ModelImplementation = "optimized") {
+  return requestJson<V5ModelsResponse>(implementation === "optimized" ? "/v5/models" : "/v5/models?implementation=" + implementation, { method: "GET" }, 30000);
 }
 
 export function predictV5(body: PredictRequest) {
@@ -301,6 +306,7 @@ export interface ModelSearchHit extends SearchHit {
 }
 export type ModelSearchLists = { post: ModelSearchHit[]; comment: ModelSearchHit[] };
 export interface ModelSearchGroup {
+  implementation?: ModelImplementation;
   model_id: string;
   model_version?: string;
   status: "ok" | "unavailable";
@@ -309,6 +315,7 @@ export interface ModelSearchGroup {
   error?: string;
 }
 export interface ModelSearchResponse {
+  implementation?: ModelImplementation;
   query: string;
   corpus_version: string;
   corpus_counts: {post:number;comment:number};
@@ -319,7 +326,7 @@ export interface ModelSearchResponse {
   models: ModelSearchGroup[];
   test_locked: true;
 }
-export function compareSearch(body: SearchRequest & {model_ids:string[]}) {
+export function compareSearch(body: SearchRequest & {model_ids:string[]; implementation?:ModelImplementation}) {
   return requestJson<ModelSearchResponse>("/v5/model-search",{method:"POST",body:JSON.stringify(body)},120000);
 }
 export type ComparisonImplementation = "manual" | "library";
