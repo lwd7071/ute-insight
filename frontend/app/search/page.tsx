@@ -63,7 +63,7 @@ export default function SmartSearchPage() {
   const available=result?.models.filter(m=>m.status==="ok").length??0;
   const judge=(key:string,value:boolean)=>setJudgments(old=>({...old,[key]:value}));
   return <div className="max-w-6xl mx-auto flex flex-col gap-5">
-    <header><h1 className="font-headline text-3xl font-bold">Smart Search</h1></header>
+    <header><h1 className="font-headline text-3xl font-bold">Smart Search</h1><p className="mt-1 text-xs opacity-75">Xếp hạng từ bộ mô hình đang hoạt động.</p></header>
     <form className={surface+" p-4 flex flex-col gap-3"} onSubmit={e=>{e.preventDefault();void search(input);}}>
       <label className="text-sm font-medium" htmlFor="search-query">Tìm bài viết và bình luận</label>
       <div className="flex gap-2"><input id="search-query" className="min-w-0 flex-1 rounded-xl px-3 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant" value={input} maxLength={1000} onChange={e=>setInput(e.target.value)} placeholder="Ví dụ: học môn nhập môn lập trình thế nào?" /><button type="submit" disabled={!input.trim()||loading} className="rounded-xl px-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-semibold disabled:opacity-50">{loading?"Đang tìm…":"Tìm kiếm"}</button></div>

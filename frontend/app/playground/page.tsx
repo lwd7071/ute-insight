@@ -55,6 +55,7 @@ export default function PlaygroundPage() {
     <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
       <h1 className="font-headline text-[28px] font-bold">Playground</h1>
       <CatalogStatus {...catalogState} />
+      <p className="text-xs opacity-75">Dự đoán từ bộ mô hình đang hoạt động. Bản đối chứng tự cài đặt xem tại Evaluation.</p>
       <fieldset aria-label="Cấu hình lượt dự đoán" disabled={isRunning} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-light-outline-variant bg-light-surface-container-low p-4 disabled:opacity-80 sm:p-5 dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
         <div className="flex flex-wrap gap-2">
           {(["post", "comment"] as const).map(kind => <button type="button" key={kind} aria-pressed={entity === kind} onClick={() => { if (entity !== kind) { setEntity(kind); invalidate(); } }} className={`min-h-10 rounded-lg px-3 text-sm font-medium ${focus} ${entity === kind ? "bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary" : "bg-light-surface-container hover:bg-light-surface-container-high dark:bg-dark-surface-container dark:hover:bg-dark-surface-container-high"}`}>{kind === "post" ? "Bài viết" : "Bình luận"}</button>)}
