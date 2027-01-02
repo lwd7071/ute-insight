@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
-import { RunDetails, datasetLabel, isMixedCatalog, modelName, percent, runDataset, taskName } from "../../components/V5ModelComparison";
+import { Fragment, useId, useState, type KeyboardEvent } from "react";
+import { datasetLabel, isMixedCatalog, modelName, percent, runDataset, taskName } from "../../components/V5ModelComparison";
 import type { V5PredictionItem } from "../../lib/apiClient";
 import type { createPlaygroundResults } from "../../lib/playgroundResults";
 
@@ -12,6 +12,8 @@ type Row = Task["rows"][number];
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
 const muted = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 const surface = "rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low";
+const divider = "border-light-outline-variant/60 dark:border-dark-outline-variant/60";
+const countFormat = new Intl.NumberFormat("vi-VN");
 
 function Explanation({ p }: { p: V5PredictionItem }) {
   if (p.explanation?.method === "nb_log_odds") {
@@ -28,24 +30,50 @@ function Explanation({ p }: { p: V5PredictionItem }) {
   return p.explanation_status === "explanation_failed" ? <span className="text-xs">Không tạo được giải thích.</span> : null;
 }
 
-function RunInfo({ prediction }: { prediction?: V5PredictionItem }) {
-  if (!prediction) return null;
-  return <div className="space-y-1">
-    {prediction.validation && <RunDetails run={prediction.validation} />}
-    {prediction.fallback_used && <div>Dùng mô hình không cần bài viết gốc</div>}
+function RunInfo({ prediction }: { prediction: V5PredictionItem }) {
+  const run = prediction.validation;
+  const identifiers = [
+    { label: "Mã lượt chạy", value: prediction.run_id ?? run?.run_id },
+    { label: "Phiên bản mô hình", value: prediction.model_version ?? run?.model_version },
+    { label: "Phiên bản dữ liệu", value: run?.dataset_version },
+    { label: "Đặc trưng", value: run?.feature_id },
+  ];
+  const stats = [
+    { label: "Mẫu Train", value: run?.train_count == null ? null : countFormat.format(run.train_count) },
+    { label: "Mẫu Validation", value: run?.evaluation_count == null ? null : countFormat.format(run.evaluation_count) },
+    { label: "Liều dữ liệu tổng hợp", value: run?.synthetic_percent == null ? null : `${run.synthetic_percent}%` },
+    { label: "Ngữ cảnh bài viết gốc", value: prediction.context_used == null ? null : prediction.context_used ? "Đã dùng" : "Không dùng" },
+    { label: "Macro F1 CV", value: run?.cv_macro_f1 == null ? null : percent(run.cv_macro_f1) },
+    { label: "Accuracy CV", value: run?.cv_accuracy == null ? null : percent(run.cv_accuracy) },
+  ];
+  return <div className="space-y-3">
+    <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      {identifiers.map(({ label, value }) => value && <div key={label} className="min-w-0">
+        <dt className={muted}>{label}</dt>
+        <dd className="font-mono [overflow-wrap:anywhere]" translate="no">{value}</dd>
+      </div>)}
+    </dl>
+    <dl className={`flex flex-wrap gap-x-6 gap-y-2 border-t pt-3 ${divider}`}>
+      {stats.map(({ label, value }) => value != null && <div key={label}>
+        <dt className={muted}>{label}</dt>
+        <dd className="font-semibold tabular-nums">{value}</dd>
+      </div>)}
+    </dl>
     <Explanation p={prediction} />
   </div>;
 }
 
 function metrics(task: Task, prediction?: V5PredictionItem) {
-  const run = prediction?.validation;
-  const score = prediction?.score_value;
-  const isProbability = prediction?.score_type === "probability_uncalibrated";
+  const successful = prediction?.status === "ok" ? prediction : undefined;
+  const run = successful?.validation;
+  const score = successful?.score_value;
+  const isProbability = successful?.score_type === "probability_uncalibrated";
   return [
-    { label: "Score", value: score == null ? "—" : isProbability ? percent(score) : score.toFixed(4), detail: score == null ? null : isProbability ? "Chưa hiệu chuẩn" : "Margin" },
-    { label: "Accuracy (Val)", value: percent(run?.accuracy) },
-    { label: "Macro F1 (Val)", value: percent(run?.macro_f1), detail: prediction?.status === "ok" && task.scoredCount > 1 && run?.macro_f1 === task.bestF1 ? `Cao nhất trong ${task.scoredCount} model có F1` : null },
-    { label: "Latency", value: prediction?.latency_ms == null ? "—" : `${prediction.latency_ms.toFixed(2)} ms` },
+    { label: "Điểm dự đoán", value: score == null ? "—" : isProbability ? percent(score) : score.toFixed(4), detail: score == null ? null : isProbability ? "Chưa hiệu chuẩn" : "Margin" },
+    { label: "Accuracy", scope: "Validation", value: percent(run?.accuracy) },
+    { label: "Macro F1", scope: "Validation", value: percent(run?.macro_f1),
+      best: task.scoredCount > 1 && run?.macro_f1 != null && run.macro_f1 === task.bestF1 },
+    { label: "Thời gian", value: successful?.latency_ms == null ? "—" : `${successful.latency_ms.toFixed(2)} ms` },
   ];
 }
 
@@ -58,27 +86,71 @@ function Agreement({ task, modelCount }: { task: Task; modelCount: number }) {
 }
 
 function ComparisonTable({ task, modelCount, mixed }: { task: Task; modelCount: number; mixed: boolean }) {
+  const [expandedModel, setExpandedModel] = useState<string | null>(null);
+  const prefix = useId();
   const headingId = `comparison-${task.id}`;
-  return <article className={`${surface} min-w-0 p-4`}>
-    <h3 id={headingId} className="font-semibold">{taskName(task.id)}</h3>
-    <Agreement task={task} modelCount={modelCount} />
-    <div role="region" aria-labelledby={headingId} tabIndex={0} className={`mt-3 overflow-x-auto rounded-md ${focus}`}>
-      <table aria-labelledby={headingId} className="w-full min-w-[720px] text-left text-xs">
-        <thead className="bg-light-surface-container dark:bg-dark-surface-container">
-          <tr>{["Thuật toán", "Nhãn dự đoán", ...metrics(task).map(metric => metric.label), "Run"].map(label =>
-            <th key={label} scope="col" className="p-2.5">{label}</th>,
-          )}</tr>
-        </thead>
-        <tbody>{task.rows.map(({ modelId, prediction, status, issue }) => (
-          <tr key={modelId} className="border-b border-light-outline-variant/60 align-top last:border-b-0 dark:border-dark-outline-variant/60">
-            <th scope="row" className="p-2.5 font-medium">{modelName(modelId)}{mixed && prediction?.validation && <div className={muted}>{datasetLabel(runDataset(prediction.validation))}</div>}</th>
-            <td title={issue?.code} className={`p-2.5 font-semibold ${prediction?.status !== "ok" ? muted : ""}`}>{status}</td>
-            {metrics(task, prediction).map(metric => <td key={metric.label} className="p-2.5 tabular-nums">
-              {metric.value}{metric.detail && <div className={`mt-0.5 text-[11px] ${muted}`}>{metric.detail}</div>}
-            </td>)}
-            <td className="p-2.5"><RunInfo prediction={prediction} /></td>
+  return <article className={`${surface} min-w-0`}>
+    <header className="px-4 py-3.5 sm:px-5">
+      <h3 id={headingId} className="font-headline text-base font-bold">{taskName(task.id)}</h3>
+      <Agreement task={task} modelCount={modelCount} />
+    </header>
+    <div role="region" aria-labelledby={headingId} tabIndex={0} className={`relative overflow-x-auto rounded-b-2xl border-t ${divider} ${focus}`}>
+      <table aria-labelledby={headingId} className="w-full min-w-[720px] text-left text-[13px]">
+        <thead className={`border-b bg-light-surface-container dark:bg-dark-surface-container ${divider}`}>
+          <tr>
+            <th scope="col" className="px-4 py-2.5 sm:pl-5">Thuật toán</th>
+            <th scope="col" className="px-3 py-2.5">Nhãn dự đoán</th>
+            {metrics(task).map(({ label, scope }) => <th key={label} scope="col" className="whitespace-nowrap px-3 py-2.5 text-right">
+              {label}{scope && <span className={`block text-[11px] font-normal ${muted}`}>{scope}</span>}
+            </th>)}
+            <th scope="col" className="w-[7.5rem] px-4 py-2.5 text-right sm:pr-5">Lượt chạy</th>
           </tr>
-        ))}</tbody>
+        </thead>
+        <tbody className="divide-y divide-light-outline-variant/60 bg-light-surface dark:divide-dark-outline-variant/60 dark:bg-dark-surface">
+          {task.rows.map(({ modelId, prediction, status, issue }) => {
+            const name = modelName(modelId);
+            const successful = prediction?.status === "ok" ? prediction : undefined;
+            const expanded = expandedModel === modelId;
+            const detailsId = `${prefix}-run-${modelId}`;
+            const detailsAction = expanded ? "Thu gọn" : "Xem chi tiết";
+            return <Fragment key={modelId}>
+              <tr className="align-top">
+                <th scope="row" className="px-4 py-3 font-semibold sm:pl-5">
+                  {name}
+                  {mixed && successful?.validation && <span className={`block text-xs font-normal ${muted}`}>{datasetLabel(runDataset(successful.validation))}</span>}
+                  {successful?.fallback_used && <span className={`block text-xs font-normal ${muted}`}>Dùng mô hình dự phòng</span>}
+                </th>
+                <td title={issue?.code} className="px-3 py-3">
+                  {successful
+                    ? <span className="inline-block rounded-md bg-light-surface-container px-2 py-0.5 font-medium [overflow-wrap:anywhere] dark:bg-dark-surface-container" translate="no">{status}</span>
+                    : <span className={muted}>{status}</span>}
+                </td>
+                {metrics(task, prediction).map(metric => <td key={metric.label} className="whitespace-nowrap px-3 py-3 text-right tabular-nums">
+                  <span className={metric.best ? "font-bold text-light-primary dark:text-dark-primary" : "font-medium"}>{metric.value}</span>
+                  {metric.detail && <span className={`block text-[11px] ${muted}`}>{metric.detail}</span>}
+                  {metric.best && <span className={`block text-[11px] ${muted}`}>
+                    Cao nhất<span className="sr-only"> trong {task.scoredCount} model có F1</span>
+                  </span>}
+                </td>)}
+                <td className="px-4 py-2 text-right sm:pr-5">
+                  {successful && <button
+                    type="button"
+                    aria-label={`${detailsAction} · ${name}`}
+                    aria-expanded={expanded}
+                    aria-controls={detailsId}
+                    onClick={() => setExpandedModel(expanded ? null : modelId)}
+                    className={`min-h-8 whitespace-nowrap rounded-md px-2 text-xs font-semibold text-light-primary hover:bg-light-surface-container dark:text-dark-primary dark:hover:bg-dark-surface-container ${focus}`}
+                  >{detailsAction}</button>}
+                </td>
+              </tr>
+              {successful && <tr id={detailsId} hidden={!expanded}>
+                <td colSpan={7} className="bg-light-surface-container-low px-4 py-3 text-xs sm:px-5 dark:bg-dark-surface-container-low">
+                  {expanded && <RunInfo prediction={successful} />}
+                </td>
+              </tr>}
+            </Fragment>;
+          })}
+        </tbody>
       </table>
     </div>
   </article>;
@@ -89,16 +161,21 @@ function ModelCard({ task, row, modelCount, mixed }: { task: Task; row: Row; mod
   return <article className={`${surface} min-w-0 p-4 sm:p-5`}>
     <h4 className={`text-sm font-medium ${muted}`}>{taskName(task.id)}</h4>
     <p title={issue?.code} className={`mt-1 break-words font-headline text-lg font-bold ${prediction?.status === "ok" ? "text-light-primary dark:text-dark-primary" : ""}`}>{status}</p>
-    {mixed && prediction?.validation && <p className={`text-xs ${muted}`}>{datasetLabel(runDataset(prediction.validation))}</p>}
     {prediction?.status === "ok" && <>
+      {mixed && prediction.validation && <p className={`text-xs ${muted}`}>{datasetLabel(runDataset(prediction.validation))}</p>}
+      {prediction.fallback_used && <p className={`mt-1 text-xs ${muted}`}>Dùng mô hình dự phòng</p>}
       <dl className="my-3 grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl bg-light-surface p-3 dark:bg-dark-surface">
         {metrics(task, prediction).map(metric => <div key={metric.label}>
-          <dt className={`text-xs ${muted}`}>{metric.label}</dt>
+          <dt className={`text-xs ${muted}`}>{metric.label}{metric.scope && ` · ${metric.scope}`}</dt>
           <dd className="text-sm font-semibold tabular-nums">{metric.value}</dd>
           {metric.detail && <dd className={`text-xs ${muted}`}>{metric.detail}</dd>}
+          {metric.best && <dd className={`text-xs ${muted}`}>Cao nhất trong {task.scoredCount} model có F1</dd>}
         </div>)}
       </dl>
-      <RunInfo prediction={prediction} />
+      <details className="mb-3 text-xs">
+        <summary className={`w-fit cursor-pointer font-semibold text-light-primary dark:text-dark-primary ${focus}`}>Chi tiết lượt chạy</summary>
+        <div className="mt-2"><RunInfo prediction={prediction} /></div>
+      </details>
     </>}
     <Agreement task={task} modelCount={modelCount} />
   </article>;
@@ -135,6 +212,7 @@ export function PlaygroundResults({ result }: { result: Results }) {
         </div>
         <p role="status" className={`text-sm font-medium tabular-nums ${muted}`}>{totalOk}/{tasks.length * models.length} dự đoán thành công</p>
       </div>
+      <p className={`mt-1 text-xs ${muted}`}>Dữ liệu từ API · {mixed ? "Public V5 + V6 local" : datasetLabel(response.dataset_version)}</p>
       {mixed && <p className={`mt-1 text-xs ${muted}`}>Validation khác phiên bản dữ liệu. Chỉ xếp hạng trong cùng phiên bản.</p>}
       <details className={`mt-2 text-xs ${muted}`}>
         <summary className={`w-fit cursor-pointer ${focus}`}>Cách đọc chỉ số</summary>

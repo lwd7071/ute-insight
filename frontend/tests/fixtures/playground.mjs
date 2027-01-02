@@ -22,7 +22,10 @@ export function fixtureResponse(request) {
         const code = model_id === "svm" ? "inference_failed"
           : request.entity_type === "comment" ? "context_required" : "artifact_unavailable";
         errors.push({ model_id, task_id, code, message: "Synthetic failure" });
-        predictions.push({ model_id, task_id, status: model_id === "svm" ? "error" : "unavailable", validation: null });
+        predictions.push({
+          model_id, task_id, status: model_id === "svm" ? "error" : "unavailable",
+          validation: { run_id: "fixture-unavailable", feature_id: "fixture", accuracy: 0.99, macro_f1: 0.99 },
+        });
         continue;
       }
       successful.push(model_id);
@@ -31,7 +34,10 @@ export function fixtureResponse(request) {
       predictions.push({
         model_id, task_id, run_id, status: "ok", label: `Fixture · ${request.text}`,
         score_type: "probability_uncalibrated", score_value: score, latency_ms: 1,
-        validation: { run_id, feature_id: "fixture", accuracy: score, macro_f1: score },
+        validation: {
+          run_id, feature_id: "fixture", accuracy: score, macro_f1: score, cv_macro_f1: 0.6545,
+          cv_accuracy: null, train_count: 1241, evaluation_count: 266, synthetic_percent: 0, context_required: false,
+        },
       });
     }
     agreement_by_task[task_id] = {

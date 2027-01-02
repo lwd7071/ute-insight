@@ -37,6 +37,29 @@ async function compare(page) {
   await page.getByRole("tab", { name: "Tất cả", selected: true }).waitFor();
 }
 
+test("shows observed metrics and keeps model provenance in the expanded row", async t => {
+  const { page, requests } = await openPlayground(t);
+  await page.getByRole("button", { name: "Chọn tất cả" }).click();
+  await compare(page);
+  const table = page.getByRole("table", { name: "Post Topic" });
+  const forest = table.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Random Forest" }) });
+  assert.equal(await forest.getByRole("cell", { name: "80.00%", exact: true }).count(), 1);
+  const toggle = forest.getByRole("button", { name: /Random Forest/ });
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  const details = table.getByText("fixture-random_forest", { exact: true });
+  assert.equal(await details.isVisible(), false);
+  await toggle.click();
+  await details.waitFor();
+  assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+  await table.getByText("65.45%", { exact: true }).waitFor();
+  await table.getByText("0%", { exact: true }).waitFor();
+  assert.equal(await table.getByText("Accuracy CV", { exact: true }).count(), 0);
+  assert.equal(await table.getByText("99.00%", { exact: true }).count(), 0);
+  await toggle.click();
+  await details.waitFor({ state: "hidden" });
+  assert.equal(requests.length, 1);
+});
+
 test("all six result tabs reuse one prediction POST, including keyboard navigation", async t => {
   const { page, requests } = await openPlayground(t);
   const text = "Đầu vào kiểm thử";
@@ -72,7 +95,7 @@ test("all six result tabs reuse one prediction POST, including keyboard navigati
   assert.equal(requests.length, 1);
   assert.deepEqual(requests[0], {
     text, entity_type: "post", model_ids: modelIds,
-    task_ids: postTasks, selection: "compare", include_explanation: true,
+    task_ids: postTasks, selection: "compare", include_explanation: false,
   });
   if (process.env.PLAYGROUND_TEST_SCREENSHOTS) {
     await page.getByRole("heading", { name: "Kết quả so sánh" }).evaluate(node => node.scrollIntoView());
@@ -104,13 +127,13 @@ test("form edits invalidate the previous run, with a new subset and context on r
   await expectStale(3);
   await compare(page);
   assert.equal(requests[3].parent_text, "Bài viết gốc mới");
-  await page.getByRole("button", { name: /Decision Tree/ }).click();
+  await page.getByRole("group", { name: "Cấu hình lượt dự đoán" }).getByRole("button", { name: /Decision Tree/ }).click();
   await expectStale(4);
   await compare(page);
   assert.deepEqual(await page.getByRole("tab").allTextContents(), ["Tất cả", "RF"]);
   assert.deepEqual(requests[4].model_ids, ["random_forest"]);
   await page.getByText("Tùy chọn nâng cao", { exact: true }).click();
-  await page.getByRole("checkbox", { name: /Giải thích NB\/KNN/ }).uncheck();
+  await page.getByRole("checkbox", { name: /Giải thích NB\/KNN/ }).check();
   await expectStale(5);
 });
 
@@ -137,6 +160,8 @@ test("mobile dark theme keeps tabs reachable and the table scroll within its reg
   await all.click();
   const tableRegion = page.getByRole("region", { name: "Post Topic" });
   assert.ok(await tableRegion.evaluate(node => node.scrollWidth > node.clientWidth));
+  await tableRegion.getByRole("button", { name: "Xem chi tiết · Random Forest" }).click();
+  await tableRegion.getByText("fixture-random_forest", { exact: true }).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.equal(requests.length, 1);
 });
